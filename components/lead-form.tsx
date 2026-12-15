@@ -206,7 +206,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </p>
           </div>
 
-          <div className="grid gap-2 min-[480px]:grid-cols-3">
+          <div className="grid auto-rows-fr gap-2 min-[480px]:grid-cols-3">
             {choices.map(({ value, label, icon: Icon }) => (
               <button
                 key={value}
