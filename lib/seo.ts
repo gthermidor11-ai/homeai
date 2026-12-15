@@ -12,7 +12,14 @@ export function pageMetadata(path: string, locale: Locale, title: string, descri
     "fr-CA": siteUrl + localizedPath(path, "fr"),
     "en-CA": siteUrl + localizedPath(path, "en"),
   }
-  const images = [{ url: "/og-image.jpg", width: 1024, height: 1024, alt: siteName }]
+  const images = [{
+    url: `${siteUrl}/share-${locale}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: locale === "fr"
+      ? "Chauffe-eau électriques dans le Grand Montréal : jusqu’à 3 soumissions gratuites selon les disponibilités locales"
+      : "Electric water heaters in Greater Montreal: up to 3 free quotes depending on local availability",
+  }]
   return {
     title: { absolute: title },
     description,
@@ -25,7 +32,7 @@ export function pageMetadata(path: string, locale: Locale, title: string, descri
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": organizationId, name: siteName, url: siteUrl },
+    { "@type": "Organization", "@id": organizationId, name: siteName, url: siteUrl, logo: `${siteUrl}/apple-icon.png` },
     { "@type": "WebSite", name: siteName, url: siteUrl, inLanguage: ["fr-CA", "en-CA"], publisher: { "@id": organizationId } },
   ],
 }
