@@ -32,6 +32,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     notFound()
   }
 
+  const location = locale === "en" ? cityData.displayName
+    : `${city === "rivenord" || city === "rivesud" ? "sur la" : "à"} ${cityData.displayName}`
   const jsonLd = quoteService(cityData.displayName, `/${cityData.slug}`, locale === "en")
   const otherCities = cityList.filter((c) => c.slug !== cityData.slug)
 
@@ -43,9 +45,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <div className="relative z-10 min-h-screen flex flex-col">
           <main className="flex-1 flex items-center py-4 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl">
-              <div className="text-center mb-4 sm:mb-6 lg:mb-8">
+              <div className="text-center mb-7 lg:mb-8">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-slate-800 mb-2 sm:mb-3 leading-tight px-2">
-                  {t.hero.h1City} {cityData.displayName}
+                  {t.hero.h1City} {location}
                 </h1>
                 <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-cyan-600 font-bold px-4">
                   {t.hero.subtitle}
@@ -99,15 +101,15 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
                 <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 border-2 border-slate-200">
                   <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">
-                    {t.hero.serviceTitle} {cityData.displayName}
+                    {t.hero.serviceTitle} {location}
                   </h2>
-                  <div className="prose prose-slate max-w-none">
+                  <div lang="fr-CA" className="prose prose-slate max-w-none">
                     <p className="text-slate-700 leading-relaxed mb-4 text-base sm:text-lg">{cityData.localInfo}</p>
                     <p className="text-slate-600 leading-relaxed text-base">{cityData.localText}</p>
                   </div>
 
                   {cityData.additionalInfo && cityData.additionalInfo.length > 0 && (
-                    <div className="mt-6 space-y-3">
+                    <div lang="fr-CA" className="mt-6 space-y-3">
                       {cityData.additionalInfo.map((info, index) => (
                         <div key={index} className="flex items-start gap-3">
                           <svg

@@ -23,18 +23,15 @@ export default async function PartenairesPage() {
       h1End: "en chauffe-eau",
       subtitle: "Nous vous envoyons des demandes réelles. Vous gérez vos prix et vos contrats. Aucune publicité à gérer.",
       trust1: "Partenaires licenciés RBQ",
-      trust2: "Vérification effectuée",
+      trust2: "Contact direct",
       trust3: "Plateforme 100% québécoise",
       offerTitle: "Offre de lancement",
       offerDesc: "Recevez vos premières demandes gratuitement pour tester la plateforme",
       offerNote: "Sans engagement - Places limitées",
-      stat1Label: "Demandes/mois",
-      stat2Label: "Temps de réponse",
-      stat3Label: "Taux de satisfaction",
       howTitle: "Comment fonctionne la plateforme?",
       steps: [
         { step: "1", title: "Le client demande", desc: "Le consommateur remplit une seule demande sur notre plateforme" },
-        { step: "2", title: "Analyse automatique", desc: "La demande est analysée et classée selon le secteur et les besoins" },
+        { step: "2", title: "Analyse du projet", desc: "La demande est analysée et classée selon le secteur et les besoins" },
         { step: "3", title: "Vous recevez", desc: "La demande est envoyée uniquement aux partenaires pertinents" },
         { step: "4", title: "Vous contactez", desc: "Vous contactez le client directement et faites votre offre" },
       ],
@@ -72,18 +69,15 @@ export default async function PartenairesPage() {
       h1End: "for water heaters",
       subtitle: "We send you real requests. You manage your prices and contracts. No advertising to manage.",
       trust1: "RBQ licensed partners",
-      trust2: "Verification completed",
+      trust2: "Direct contact",
       trust3: "100% Quebec platform",
       offerTitle: "Launch offer",
       offerDesc: "Receive your first requests free to test the platform",
       offerNote: "No commitment - Limited spots",
-      stat1Label: "Requests/month",
-      stat2Label: "Response time",
-      stat3Label: "Satisfaction rate",
       howTitle: "How does the platform work?",
       steps: [
         { step: "1", title: "Customer requests", desc: "The customer fills out a single request on our platform" },
-        { step: "2", title: "Automatic analysis", desc: "The request is analyzed and classified by sector and needs" },
+        { step: "2", title: "Project review", desc: "The request is analyzed and classified by sector and needs" },
         { step: "3", title: "You receive", desc: "The request is sent only to relevant partners" },
         { step: "4", title: "You contact", desc: "You contact the customer directly and make your offer" },
       ],
@@ -181,20 +175,6 @@ export default async function PartenairesPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 text-center lg:text-left">
-                <div>
-                  <div className="text-2xl lg:text-3xl font-bold text-cyan-400">500+</div>
-                  <div className="text-sm text-slate-400">{c.stat1Label}</div>
-                </div>
-                <div>
-                  <div className="text-2xl lg:text-3xl font-bold text-emerald-400">24h</div>
-                  <div className="text-sm text-slate-400">{c.stat2Label}</div>
-                </div>
-                <div>
-                  <div className="text-2xl lg:text-3xl font-bold text-amber-400">95%</div>
-                  <div className="text-sm text-slate-400">{c.stat3Label}</div>
-                </div>
-              </div>
             </div>
 
             <div>

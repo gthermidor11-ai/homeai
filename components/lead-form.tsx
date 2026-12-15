@@ -22,7 +22,6 @@ import {
   Zap,
   Settings,
   ArrowLeft,
-  Sparkles
 } from "lucide-react"
 
 interface FormData {
@@ -60,7 +59,6 @@ export default function LeadForm() {
   const { locale } = useLocale()
   const t = getTranslation(locale)
   const [step, setStep] = useState(1)
-  const [isCalculating, setIsCalculating] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -85,15 +83,7 @@ export default function LeadForm() {
   }
 
   const goToNextStep = () => {
-    if (step === 5) {
-      setIsCalculating(true)
-      setTimeout(() => {
-        setIsCalculating(false)
-        setStep(step + 1)
-      }, 1500)
-    } else {
-      setStep(step + 1)
-    }
+    setStep(step + 1)
   }
 
   const goToPreviousStep = () => {
@@ -151,25 +141,8 @@ export default function LeadForm() {
     }
   }
 
-  const canProceedStep4 = formData.city !== "" && formData.timeline !== ""
+  const canProceedStep5 = formData.city !== "" && formData.timeline !== ""
   const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== "" && formData.postalCode !== ""
-
-  if (isCalculating) {
-    return (
-      <div className="bg-white rounded-2xl shadow-2xl p-8 sm:p-12 border-4 border-cyan-500">
-        <div className="flex flex-col items-center justify-center min-h-[400px] space-y-6">
-          <div className="relative">
-            <div className="w-20 h-20 border-4 border-cyan-200 rounded-full animate-spin border-t-cyan-600" />
-            <Sparkles className="w-10 h-10 text-cyan-600 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-          </div>
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl font-bold text-slate-800">{t.wizard.calculating}</h3>
-            <p className="text-slate-600">{locale === "fr" ? "Analyse de votre projet en cours..." : "Analyzing your project..."}</p>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 border-4 border-cyan-500 relative">
@@ -183,7 +156,7 @@ export default function LeadForm() {
       <div className="mb-4 sm:mb-6 mt-3 sm:mt-4">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs sm:text-sm font-semibold text-slate-700">
-            {t.wizard.progress} {Math.round(progress)}% {t.wizard.complete}
+            {t.wizard.progress} {step} {t.wizard.complete} {totalSteps}
           </span>
           <span className="text-xs text-slate-500 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-600" />
@@ -488,11 +461,6 @@ export default function LeadForm() {
                     }`}
                   >
                     <span className="block">{t.timelines[key]}</span>
-                    {key === "week" && (
-                      <span className="block text-xs text-emerald-600 font-semibold mt-0.5">
-                        {locale === "fr" ? "Meilleur prix garanti" : "Best price guaranteed"}
-                      </span>
-                    )}
                   </button>
                 ))}
               </div>
@@ -511,9 +479,9 @@ export default function LeadForm() {
             <button
               type="button"
               onClick={goToNextStep}
-              disabled={!canProceedStep4}
+              disabled={!canProceedStep5}
               className={`flex-1 py-4 px-8 rounded-xl font-bold text-lg transition-all duration-200 ${
-                canProceedStep4
+                canProceedStep5
                   ? "bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:shadow-xl hover:scale-105"
                   : "bg-slate-300 text-slate-500 cursor-not-allowed"
               }`}
@@ -591,6 +559,12 @@ export default function LeadForm() {
             </div>
           </div>
 
+          <p className="text-sm text-slate-600">
+            {locale === "fr"
+              ? "Vos coordonnées et les détails du projet sont transmis à Chauffe-Eau SOS pour traiter votre demande. L’envoi du formulaire ne confirme pas un rendez-vous."
+              : "Your contact and project details are sent to Chauffe-Eau SOS to process your request. Submitting this form does not confirm an appointment."}
+          </p>
+
           {error && (
             <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700 text-sm">{error}</div>
           )}
@@ -608,7 +582,7 @@ export default function LeadForm() {
               type="button"
               onClick={handleSubmit}
               disabled={!canSubmit || isSubmitting}
-              className={`flex-1 py-5 px-8 rounded-xl font-black text-xl transition-all duration-200 ${
+              className={`flex-1 py-4 px-3 sm:px-6 rounded-xl font-black text-base sm:text-lg transition-all duration-200 ${
                 canSubmit && !isSubmitting
                   ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:shadow-2xl hover:scale-105"
                   : "bg-slate-300 text-slate-500 cursor-not-allowed"

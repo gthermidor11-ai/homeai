@@ -78,7 +78,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">L'eau est-elle tiède ou complètement froide ?</p>
           <p className="mb-3">Si l'eau est froide et qu'un problème électrique a été exclu, le réservoir pourrait être vide ou un composant défectueux.</p>
-          <p>Si vous n'êtes pas à l'aise avec la plomberie, nos techniciens certifiés peuvent intervenir rapidement.</p>
+          <p>Faites évaluer le problème par un plombier avant de décider de remplacer le réservoir.</p>
         </>
       ),
     },
@@ -97,7 +97,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">Un problème de pression est probable.</p>
           <p className="mb-3">Assurez-vous qu'une soupape de sûreté et un réservoir d'expansion sont installés correctement.</p>
-          <p>Nous pouvons corriger la situation rapidement.</p>
+          <p>Contactez rapidement un plombier.</p>
         </>
       ),
     },
@@ -130,7 +130,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">Is the water lukewarm or completely cold?</p>
           <p className="mb-3">If the water is cold and an electrical problem has been ruled out, the tank may be empty or a component may be defective.</p>
-          <p>If you are not comfortable with plumbing, our certified technicians can intervene quickly.</p>
+          <p>Have a plumber assess the problem before deciding whether to replace the tank.</p>
         </>
       ),
     },
@@ -149,7 +149,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">A pressure problem is likely.</p>
           <p className="mb-3">Make sure a safety valve and expansion tank are properly installed.</p>
-          <p>We can correct the situation quickly.</p>
+          <p>Contact a plumber promptly.</p>
         </>
       ),
     },
@@ -261,14 +261,14 @@ export default function FAQClient() {
             </h2>
             <p className="text-lg text-white/90 mb-6">
               {locale === "fr"
-                ? "Nos techniciens certifiés sont disponibles pour évaluer votre situation et intervenir rapidement."
-                : "Our certified technicians are available to assess your situation and intervene quickly."}
+                ? "Demandez une soumission à un installateur de votre secteur. En cas de fuite active, contactez directement un service d’urgence."
+                : "Request a quote from a local installer. For an active leak, contact an emergency plumbing service directly."}
             </p>
             <Link
-              href="/"
+              href="/#soumission"
               className="inline-flex items-center gap-2 bg-white text-cyan-600 px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
-              {locale === "fr" ? "Contactez-nous" : "Contact Us"}
+              {locale === "fr" ? "Demander une soumission" : "Request a quote"}
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

@@ -14,8 +14,8 @@ const content = {
     diagramCaption: "Schéma conforme - Cliquez sur un composant",
     located: "Localisé sur le diagramme",
     ctaTitle: "Besoin d'une installation professionnelle?",
-    ctaDesc: "Recevez 3 soumissions gratuites d'entrepreneurs certifiés en moins de 24h",
-    ctaButton: "Obtenir mes soumissions gratuites",
+    ctaDesc: "Demandez une soumission gratuite pour votre installation.",
+    ctaButton: "Demander une soumission gratuite",
     components: [
       {
         id: "retention",
@@ -39,7 +39,7 @@ const content = {
     usefulLinks: "Liens Utiles",
     regions: "Régions Desservies",
     contact: "Contact",
-    contactDesc: "Service gratuit de comparaison pour entrepreneurs certifiés RBQ",
+    contactDesc: "Service gratuit de mise en relation avec des installateurs",
   },
   en: {
     backHome: "Back to home",
@@ -48,8 +48,8 @@ const content = {
     diagramCaption: "Compliant diagram - Click on a component",
     located: "Located on the diagram",
     ctaTitle: "Need a professional installation?",
-    ctaDesc: "Receive 3 free quotes from certified contractors in less than 24h",
-    ctaButton: "Get my free quotes",
+    ctaDesc: "Request a free quote for your installation.",
+    ctaButton: "Request a free quote",
     components: [
       {
         id: "retention",
@@ -73,7 +73,7 @@ const content = {
     usefulLinks: "Useful Links",
     regions: "Regions Served",
     contact: "Contact",
-    contactDesc: "Free comparison service for RBQ certified contractors",
+    contactDesc: "Free installer matching service",
   },
 }
 
@@ -224,7 +224,7 @@ export default function InstallationComposantsClient() {
           <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-2xl p-6 md:p-8 text-white shadow-2xl">
             <h2 className="text-xl md:text-2xl font-bold mb-3">{c.ctaTitle}</h2>
             <p className="text-cyan-50 mb-4 text-base">{c.ctaDesc}</p>
-            <Link href="/" className="inline-block bg-white text-cyan-600 px-6 py-3 rounded-lg font-bold text-base hover:bg-cyan-50 transition-all shadow-lg hover:scale-105">
+            <Link href="/#soumission" className="inline-block bg-white text-cyan-600 px-6 py-3 rounded-lg font-bold text-base hover:bg-cyan-50 transition-all shadow-lg hover:scale-105">
               {c.ctaButton}
             </Link>
           </div>

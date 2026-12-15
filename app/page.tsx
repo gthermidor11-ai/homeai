@@ -26,43 +26,27 @@ export default async function HomePage() {
         <div className="relative z-10 flex flex-col">
           <main className="flex items-start pt-1 pb-2 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl w-full">
-              <div className="text-center mb-2 sm:mb-4">
+              <div className="text-center mb-7 sm:mb-8">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-800 mb-1 leading-tight px-2">
                   {t.hero.h1Generic}
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-cyan-600 font-bold px-4 mb-2">
                   {t.hero.subtitle}
                 </p>
-                
-                {/* Trust Badges */}
-                <div className="flex items-center justify-center gap-2 px-2">
-                  <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-full border-2 border-cyan-200 shadow-sm">
-                    <svg className="w-3.5 h-3.5 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
-                    </svg>
-                    <span className="text-xs font-bold text-slate-700">Certifié RBQ</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-full border-2 border-cyan-200 shadow-sm">
-                    <svg className="w-3.5 h-3.5 text-cyan-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/>
-                    </svg>
-                    <span className="text-xs font-bold text-slate-700">Membre CMMTQ</span>
-                  </div>
-                </div>
               </div>
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
                 <div className="hidden lg:flex flex-col items-center justify-center">
                   <img
                     src="/images/hero-bg.jpg"
-                    alt="Chauffe-eau résidentiels Giant Expert Plus, Bradford White et Rheem disponibles pour installation et remplacement dans le Grand Montréal"
+                    alt={locale === "fr" ? "Modèles de chauffe-eau résidentiels" : "Residential water heater models"}
                     className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"
                     loading="eager"
                     fetchPriority="high"
                   />
                 </div>
 
-                <div className="w-full max-w-lg mx-auto lg:mx-0">
+                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
                   <LeadForm />
                 </div>
               </div>
