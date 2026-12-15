@@ -154,6 +154,10 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       })
     }
     if (pair.fr === "/comment-ca-marche") {
+      assert.match(text, lang === "fr" ? /Comment ça marche/ : /How it works/)
+      assert.match(text, lang === "fr" ? /remplissez le formulaire/i : /fill out the form/i)
+      assert.match(text, lang === "fr" ? /transmet aux installateurs disponibles/i : /send it to available installers/i)
+      assert.match(text, lang === "fr" ? /téléphone ou par courriel/i : /phone or email/i)
       assert.match(text, lang === "fr" ? /Prix clé en main : est-il fixe\?.*repartez avec mon ancien chauffe-eau/s : /All-in price: is it fixed\?.*take my old tank away/s)
       assert.match(html, /href="https:\/\/www\.opc\.gouv\.qc\.ca\//)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))

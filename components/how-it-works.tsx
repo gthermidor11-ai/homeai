@@ -1,4 +1,11 @@
-import { ArrowRight, ClipboardList, PhoneCall, BadgeCheck, ChevronDown } from "lucide-react"
+import {
+  ArrowRight,
+  ClipboardList,
+  MapPin,
+  Send,
+  PhoneCall,
+  ChevronDown,
+} from "lucide-react"
 import PageTrail from "@/components/page-trail"
 import { Button } from "@/components/ui/button"
 import { localizedPath } from "@/lib/locale"
@@ -6,8 +13,38 @@ import { getTranslation, type Locale } from "@/lib/translations"
 
 const guide = {
   fr: {
-    title: "Comparer jusqu’à 3 soumissions",
-    lead: "Trois points à confirmer par écrit avant d’accepter.",
+    title: "Comment ça marche",
+    lead: "RemplacementChauffeEau.ca met en relation les propriétaires du Grand Montréal avec des installateurs de chauffe-eau électriques vérifiés.",
+    flowTitle: "Le parcours en 4 étapes",
+    steps: [
+      {
+        icon: ClipboardList,
+        title: "1. Vous remplissez le formulaire",
+        detail:
+          "Vous indiquez vos besoins : installation, remplacement ou réparation, capacité, secteur et comment vous joindre.",
+      },
+      {
+        icon: Send,
+        title: "2. On transmet aux installateurs disponibles",
+        detail:
+          "Nous envoyons votre demande aux partenaires vérifiés (RBQ et CMMTQ) qui desservent votre secteur et peuvent répondre.",
+      },
+      {
+        icon: PhoneCall,
+        title: "3. On vous contacte avec une soumission",
+        detail:
+          "Vous êtes joint par téléphone ou par courriel. Selon les disponibilités, vous pouvez recevoir jusqu’à 3 soumissions gratuites.",
+      },
+      {
+        icon: MapPin,
+        title: "4. Vous choisissez — ou non",
+        detail:
+          "Vous discutez directement avec l’installateur. Aucun engagement : vous pouvez refuser toutes les offres.",
+      },
+    ],
+    followUp: "Premier contact garanti sous 24 h par téléphone ou courriel. Ce délai ne fixe pas la date des travaux.",
+    compareTitle: "Ensuite : comment comparer les offres",
+    compareLead: "Quand vous avez une soumission, confirmez ces points par écrit.",
     questions: [
       [
         "Prix clé en main : est-il fixe?",
@@ -30,12 +67,6 @@ const guide = {
         "Garantie fabricant (cuve/pièces) vs garantie installateur (main-d’œuvre/déplacements).",
       ],
     ],
-    process: "Après votre demande",
-    steps: [
-      { title: "Formulaire", line: "Travaux, capacité, secteur, contact" },
-      { title: "Vérification", line: "Partenaires RBQ + CMMTQ" },
-      { title: "Contact 24 h", line: "Jusqu’à 3 soumissions, sans engagement" },
-    ],
     safety: "Fuite active? Appelez un plombier d’urgence maintenant.",
     sources: "Liens utiles",
     verification: "Vérifier RBQ / CMMTQ",
@@ -44,8 +75,38 @@ const guide = {
     areas: "Secteurs desservis",
   },
   en: {
-    title: "Compare up to 3 quotes",
-    lead: "Three things to confirm in writing before you accept.",
+    title: "How it works",
+    lead: "RemplacementChauffeEau.ca connects Greater Montreal homeowners with verified electric water heater installers.",
+    flowTitle: "The path in 4 steps",
+    steps: [
+      {
+        icon: ClipboardList,
+        title: "1. You fill out the form",
+        detail:
+          "Tell us what you need: installation, replacement or repair, tank size, your area and how to reach you.",
+      },
+      {
+        icon: Send,
+        title: "2. We send it to available installers",
+        detail:
+          "We share your request with verified partners (RBQ and CMMTQ) who serve your area and can respond.",
+      },
+      {
+        icon: PhoneCall,
+        title: "3. You get contacted with a quote",
+        detail:
+          "You’ll hear by phone or email. Depending on availability, you can receive up to 3 free quotes.",
+      },
+      {
+        icon: MapPin,
+        title: "4. You choose — or decline",
+        detail:
+          "You talk directly with the installer. No obligation: you can decline every offer.",
+      },
+    ],
+    followUp: "First contact within 24 hours by phone or email is guaranteed. That doesn’t set a job date.",
+    compareTitle: "Then: how to compare offers",
+    compareLead: "When you have a quote, confirm these points in writing.",
     questions: [
       [
         "All-in price: is it fixed?",
@@ -68,12 +129,6 @@ const guide = {
         "Manufacturer warranty (tank/parts) vs installer warranty (labour/return visits).",
       ],
     ],
-    process: "After you submit",
-    steps: [
-      { title: "Form", line: "Work, capacity, area, contact" },
-      { title: "Checks", line: "RBQ + CMMTQ partners" },
-      { title: "Contact 24 h", line: "Up to 3 quotes, no obligation" },
-    ],
     safety: "Active leak? Call emergency plumbing now.",
     sources: "Useful links",
     verification: "Check RBQ / CMMTQ",
@@ -82,8 +137,6 @@ const guide = {
     areas: "Service areas",
   },
 }
-
-const stepIcons = [ClipboardList, PhoneCall, BadgeCheck]
 
 export default function HowItWorks({ locale }: { locale: Locale }) {
   const copy = guide[locale]
@@ -98,8 +151,37 @@ export default function HowItWorks({ locale }: { locale: Locale }) {
         <h1 className="mt-6 text-balance text-3xl font-black tracking-tight sm:text-4xl">{copy.title}</h1>
         <p className="mt-2 text-base text-slate-600 sm:text-lg">{copy.lead}</p>
 
-        <section className="mt-6">
-          <ul className="space-y-2">
+        <section className="mt-6 rounded-2xl border border-cyan-200 bg-white p-4 sm:p-6">
+          <h2 className="text-lg font-bold sm:text-xl">{copy.flowTitle}</h2>
+          <ol className="mt-5 space-y-4">
+            {copy.steps.map(({ icon: Icon, title, detail }) => (
+              <li key={title} className="flex gap-3 sm:gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 sm:size-12">
+                  <Icon className="size-5 sm:size-6" strokeWidth={1.75} aria-hidden />
+                </span>
+                <div className="min-w-0 pt-0.5">
+                  <h3 className="text-sm font-bold text-slate-900 sm:text-base">{title}</h3>
+                  <p className="mt-1 text-sm leading-snug text-slate-600">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">{copy.followUp}</p>
+          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm">
+            {copy.safety}
+          </p>
+          <Button asChild className="mt-4 h-auto w-full bg-cyan-800 py-3 text-base font-bold text-white hover:bg-cyan-900">
+            <a href={path("/#soumission")}>
+              {t.hero.subtitle}
+              <ArrowRight aria-hidden className="ml-1 size-4" />
+            </a>
+          </Button>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{copy.compareTitle}</h2>
+          <p className="mt-1 text-sm text-slate-600 sm:text-base">{copy.compareLead}</p>
+          <ul className="mt-4 space-y-2">
             {copy.questions.map(([question, detail]) => (
               <li key={question}>
                 <details className="group rounded-2xl border border-slate-200 bg-white open:border-cyan-600">
@@ -116,33 +198,6 @@ export default function HowItWorks({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="mt-8 rounded-2xl border border-cyan-200 bg-white p-5">
-          <h2 className="text-center text-lg font-bold sm:text-xl">{copy.process}</h2>
-          <ol className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-            {copy.steps.map(({ title, line }, i) => {
-              const Icon = stepIcons[i]
-              return (
-                <li key={title} className="flex flex-col items-center text-center">
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 sm:size-12">
-                    <Icon className="size-5 sm:size-6" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <span className="mt-2 text-xs font-bold text-slate-800 sm:text-sm">{title}</span>
-                  <span className="mt-0.5 text-[11px] leading-snug text-slate-500 sm:text-xs">{line}</span>
-                </li>
-              )
-            })}
-          </ol>
-          <p className="mt-5 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm">
-            {copy.safety}
-          </p>
-          <Button asChild className="mt-4 h-auto w-full bg-cyan-800 py-3 text-base font-bold text-white hover:bg-cyan-900">
-            <a href={path("/#soumission")}>
-              {t.hero.subtitle}
-              <ArrowRight aria-hidden className="ml-1 size-4" />
-            </a>
-          </Button>
         </section>
 
         <section className="mt-8 border-t border-slate-200 py-5">
