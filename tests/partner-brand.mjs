@@ -14,7 +14,9 @@ function read(relPath) {
 const customerFacingPaths = [
   "components/lead-form.tsx",
   "components/home-page.tsx",
+  "components/how-it-works.tsx",
   "components/city-page.tsx",
+  "lib/city-data.ts",
   "components/service-area-directory.tsx",
   "components/navigation.tsx",
   "components/partners-page.tsx",

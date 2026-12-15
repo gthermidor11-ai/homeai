@@ -42,19 +42,20 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
   const sitemap = await read("/sitemap.xml")
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
   const paths = new Set(urls.map(url => new URL(url).pathname))
-  assert.equal(paths.size, 38)
-  assert.equal(urls.length, 38)
   const homes = { fr: await read("/"), en: await read("/en") }
   const fixedPairs = {
     "/": "/en",
+    "/comment-ca-marche": "/en/how-it-works",
     "/faq": "/en/faq",
     "/partenaires": "/en/partners",
     "/installation-composants": "/en/installation-components",
   }
-  const pairs = [...paths].filter(path => !path.startsWith("/en"))
-    .map(fr => ({ fr, en: fixedPairs[fr] ?? `/en${fr}` }))
-  assert.equal(pairs.length, 19)
-  for (const path of Object.keys(fixedPairs)) assert.ok(paths.has(path), path)
+  const pairs = [
+    ...Object.entries(fixedPairs).map(([fr, en]) => ({ fr, en })),
+    ...regions.flat().map(slug => ({ fr: `/${slug}`, en: `/en/${slug}` })),
+  ]
+  assert.deepEqual(paths, new Set(pairs.flatMap(({ fr, en }) => [fr, en])))
+  assert.equal(urls.length, paths.size)
   for (const home of Object.values(homes)) {
     for (const id of ["verification", "modeles", "soumission", "secteurs"]) assert.ok(home.includes(`id="${id}"`))
   }
@@ -108,6 +109,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.ok(organization["@id"], pathname)
     if (pair.fr === "/faq") {
       assert.match(text, lang === "fr" ? /Puis-je refuser toutes les offres/ : /Can I decline all offers/)
+      assert.match(text, lang === "fr" ? /Quel âge a votre chauffe-eau\? Est-ce qu’il coule/ : /How old is your water heater\? Is it leaking/)
       assert.match(text, /RBQ.*CMMTQ/s)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
     }
@@ -116,6 +118,31 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.match(text, comparison, pathname)
     assert.doesNotMatch(text, /demandez une soumission|request a (free )?quote\b/i)
     if (["/faq", "/installation-composants"].includes(pair.fr)) continue
+    if (pair.fr !== "/") {
+      const trail = nodes.find(node => node["@type"] === "BreadcrumbList")?.itemListElement
+      const home = lang === "en" ? "/en" : "/"
+      const region = regions.find(group => group.includes(pair.fr.slice(1)))
+      const expected = [site + home]
+      if (region && ["rivenord", "rivesud"].includes(region[0]) && pair.fr !== `/${region[0]}`) {
+        expected.push(`${site}${lang === "en" ? "/en" : ""}/${region[0]}`)
+      }
+      expected.push(url)
+      assert.deepEqual(trail?.map(entry => entry.item), expected, pathname)
+      const visible = html.match(/<nav [^>]*data-slot="breadcrumb".*?<\/nav>/s)?.[0]
+      assert.ok(visible, pathname)
+      trail.forEach(({ position, name }, index) => {
+        assert.equal(position, index + 1)
+        assert.ok(visible.includes(name.replaceAll("'", "&#x27;")), `${pathname}: ${name}`)
+      })
+    }
+    if (pair.fr === "/comment-ca-marche") {
+      assert.match(text, lang === "fr" ? /prix clé en main.*repartez avec mon ancien/s : /all-in price.*take my old tank away/s)
+      assert.match(html, /href="https:\/\/www\.opc\.gouv\.qc\.ca\//)
+      assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
+      continue
+    }
+    assert.match(text, lang === "fr" ? /prix est-il fixe.*ancien chauffe-eau/s : /price fixed.*old tank away/s)
+    assert.ok(html.includes(`href="${lang === "en" ? "/en/how-it-works" : "/comment-ca-marche"}"`))
     checkDirectory(html, pathname, lang)
     assert.match(description, lang === "fr" ? /jusqu’à 3 soumissions/i : /up to 3 (free )?quotes/i)
     assert.match(text, lang === "fr" ? /Chauffe-eau électriques seulement/ : /Electric water heaters only/)
