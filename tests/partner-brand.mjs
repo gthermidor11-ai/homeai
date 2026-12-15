@@ -48,6 +48,16 @@ test("thank-you page repeats no-obligation partner disclosure without naming a p
   assert.match(thankYou, /verified partner installer/)
 })
 
+test("thank-you page has no promotional upsell or priority-line marketing", () => {
+  const thankYou = read("app/merci/thank-you-client.tsx")
+  const promotion =
+    /SoumissionRC|Ligne Prioritaire|Priority Line|OFFRE EXCLUSIVE|EXCLUSIVE OFFER|Guaranteed Savings|Économies Garanties|Tarification Exclusive|Exclusive Pricing|Achat vs Location|Buy vs Rent|tel:\+|APPELER LA LIGNE|CALL PRIORITY|Liberté Totale|Total Freedom|animate-pulse/i
+  assert.doesNotMatch(thankYou, promotion)
+  assert.doesNotMatch(thankYou, /\bhref="tel:/)
+  assert.doesNotMatch(thankYou, /thankYou\.(step|description|whatNext)/)
+  assert.doesNotMatch(thankYou, /showContent|checkmarkScale|useEffect/)
+})
+
 test("customer email templates in submit-lead do not expose partner identity", () => {
   const route = read("app/api/submit-lead/route.ts")
   const adminStart = route.indexOf("// Send immediate admin notification")
