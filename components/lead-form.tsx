@@ -37,14 +37,14 @@ interface FormData {
 }
 
 const GOOGLE_ADS_CONVERSION_SEND_TO = "AW-17876672727/zmjRCLCroOQbENfBocxC"
-const CONVERSION_REDIRECT_FALLBACK_MS = 2000
+const CONVERSION_REDIRECT_FALLBACK_MS = 1000
 
 function isSuccessfulLeadResponse(result: unknown): result is { success: true } {
   return (
     typeof result === "object" &&
     result !== null &&
     "success" in result &&
-    (result as { success: unknown }).success === true
+    result.success === true
   )
 }
 
@@ -142,19 +142,11 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
 
       const result = await response.json()
 
-      if (!response.ok) {
+      if (!response.ok || !isSuccessfulLeadResponse(result)) {
         throw new Error(
           typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
             ? result.error
-            : "Failed to submit form",
-        )
-      }
-
-      if (!isSuccessfulLeadResponse(result)) {
-        throw new Error(
-          typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
-            ? result.error
-            : "Failed to submit form",
+            : locale === "fr" ? "Impossible de confirmer l’envoi. Veuillez réessayer." : "Could not confirm your request. Please try again.",
         )
       }
 
