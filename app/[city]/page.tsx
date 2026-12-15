@@ -57,7 +57,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 <div className="hidden lg:flex flex-col items-center justify-center">
                   <img
                     src="/images/hero-bg.jpg"
-                    alt={locale === "fr" 
+                    width={1024}
+                    height={885}
+                    loading="lazy"
+                    fetchPriority="high"
+                    alt={locale === "fr"
                       ? `Installation de chauffe-eau à ${cityData.name} - Giant Expert Plus, Bradford White et Rheem`
                       : `Water heater installation in ${cityData.name} - Giant Expert Plus, Bradford White and Rheem`}
                     className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"

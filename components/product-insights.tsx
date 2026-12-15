@@ -18,7 +18,8 @@ export default function ProductInsights({ locale = "fr" }: { locale?: Locale }) 
       fuel: locale === "fr" ? "Électrique" : "Electric",
       warranty: locale === "fr" ? "8 ans" : "8 years",
       standout: t.products.giant.standout,
-      image: "/images/40-gl.png",
+      image: "/images/giant.webp",
+      height: 224,
     },
     {
       id: "rheem",
@@ -27,9 +28,10 @@ export default function ProductInsights({ locale = "fr" }: { locale?: Locale }) 
       features: t.products.rheem.features,
       sizes: "~63 gal",
       fuel: locale === "fr" ? "Électrique" : "Electric",
-      warranty: locale === "fr" ? "Longue durée" : "Long life",
+      warranty: locale === "fr" ? "Selon le modèle" : "Varies by model",
       standout: t.products.rheem.standout,
-      image: "/images/screenshot-202026-01-03-20at-203.png",
+      image: "/images/rheem.webp",
+      height: 296,
     },
     {
       id: "bradford",
@@ -38,9 +40,10 @@ export default function ProductInsights({ locale = "fr" }: { locale?: Locale }) 
       features: t.products.bradford.features,
       sizes: locale === "fr" ? "Variés" : "Various",
       fuel: locale === "fr" ? "Électrique" : "Electric",
-      warranty: locale === "fr" ? "Pro réputé" : "Pro reputation",
+      warranty: locale === "fr" ? "Selon le modèle" : "Varies by model",
       standout: t.products.bradford.standout,
-      image: "/images/bradfordphoto.jpg",
+      image: "/images/bradford-white.webp",
+      height: 224,
     },
   ]
 
@@ -65,7 +68,11 @@ export default function ProductInsights({ locale = "fr" }: { locale?: Locale }) 
             >
               <div className="text-center mb-4">
                 <img
-                  src={product.image || "/placeholder.svg"}
+                  src={product.image}
+                  width={224}
+                  height={product.height}
+                  loading="lazy"
+                  decoding="async"
                   alt={product.name}
                   className="w-28 h-auto mx-auto mb-3"
                 />

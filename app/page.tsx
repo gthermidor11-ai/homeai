@@ -41,7 +41,9 @@ export default async function HomePage() {
                     src="/images/hero-bg.jpg"
                     alt={locale === "fr" ? "Modèles de chauffe-eau résidentiels" : "Residential water heater models"}
                     className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"
-                    loading="eager"
+                    width={1024}
+                    height={885}
+                    loading="lazy"
                     fetchPriority="high"
                   />
                 </div>
