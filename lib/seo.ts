@@ -35,8 +35,12 @@ export function quoteService(area: string, path: string, locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: english ? `Water heater quote request – ${area}` : `Demande de soumission pour chauffe-eau – ${area}`,
-    serviceType: english ? "Installer matching" : "Mise en relation avec des installateurs",
+    name: english
+      ? `Compare up to 3 electric water heater quotes – ${area}`
+      : `Comparez jusqu’à 3 soumissions pour un chauffe-eau électrique – ${area}`,
+    serviceType: english
+      ? "Installer matching for electric water heater installation, replacement and repair"
+      : "Mise en relation pour l’installation, le remplacement et la réparation de chauffe-eau électriques",
     provider: { "@id": organizationId },
     areaServed: area,
     url: siteUrl + localizedPath(path, locale),

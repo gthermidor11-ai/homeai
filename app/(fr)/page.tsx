@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/",
   "fr",
-  "Remplacement de chauffe-eau | Soumissions dans le Grand Montréal",
-  "Demandez une soumission gratuite pour remplacer votre chauffe-eau dans le Grand Montréal. Comparez les prix installés, les garanties et les délais.",
+  "Chauffe-eau électrique à Montréal | Jusqu’à 3 soumissions",
+  "Comparez jusqu’à 3 soumissions gratuites pour l’installation, le remplacement ou la réparation d’un chauffe-eau électrique dans le Grand Montréal, sans engagement.",
 )
 
 export default function Page() {
