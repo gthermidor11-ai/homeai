@@ -1,7 +1,9 @@
 # SEO Improvements for RemplacementChauffeEau.ca
 
 ## Overview
-The public site helps homeowners request a quote and find a water heater installer.
+The public site helps Greater Montreal homeowners compare up to 3 free quotes
+for residential electric water heater installation, replacement or repair,
+depending on installer availability.
 Public installation rates are not displayed. The lead handler and email pricing
 are separate from the public page content.
 
@@ -49,8 +51,7 @@ indexing and non-brand clicks after release.
 - Specific page metadata with canonical URL
 - JSON-LD structured data (WebSite schema)
 - Shared model comparison and official RBQ and CMMTQ verification links
-- Deferred image loading and high priority for the visible desktop hero
-- Proper alt text with location keywords
+- Link to the comparison checklist beside the questions about extra labour and disposal
 
 #### City Pages (`components/city-page.tsx`):
 - Dynamic metadata generation per city
@@ -60,7 +61,9 @@ indexing and non-brand clicks after release.
 - Internal linking grid to other cities
 
 #### Other Pages:
-- FAQ: quote requests, declining offers, installer checks and comparing warranties
+- FAQ: tank age and leaks, insurance notices, condo access and partner verification
+- `/comment-ca-marche` and `/en/how-it-works`: how matching works and what to
+  confirm in writing about extra time, old tank removal, repairs and warranties
 - Partners page: B2B-focused keywords
 - Installation page: Technical keywords
 
@@ -75,6 +78,9 @@ indexing and non-brand clicks after release.
 - Service schema per city
 - Organization schema
 - Area served and URL tied to the location
+- The visible navigation trail and `BreadcrumbList` use the same entries.
+  Only cities with a real regional hub have an intermediate link. The comparison
+  guide has a two-level trail in each language.
 
 ### 4. URL Structure
 - Clean, keyword-rich URLs (e.g., `/laval`, `/montreal`)
@@ -84,12 +90,12 @@ indexing and non-brand clicks after release.
 
 ### 5. Sitemap (`app/sitemap.ts`)
 - Automatically generated XML sitemap
-- Homepage, FAQ, partner program and components guide
-- Includes all 15 service areas in each language, for 38 URLs in total
+- Homepage, comparison guide, FAQ, partner program and components guide
+- Includes all 15 service areas in each language, for 40 URLs in total
 - No synthetic modification dates
 
 ### 6. Internal Linking
-- Cross-linking between city pages
+- Crawlable city links with automatic directory prefetches disabled
 - Footer links to all major sections
 - Links to the quote form, installer checks and product comparison
 - Five regional groups on the homepage and local pages, with the current area
@@ -98,16 +104,24 @@ indexing and non-brand clicks after release.
   the homeowner can change it. City values sent to the handler stay in French.
 
 ### 7. Mobile Optimization
-- Responsive meta viewport
+- Responsive meta viewport at normal scale and a single preloaded Geist font
 - Mobile-first CSS approach
 - Touch-friendly form elements
 - Verify real-user load times in Search Console
 
 ### 8. Image Optimization
-- Descriptive alt text with keywords
-- Proper loading attributes (eager/lazy)
-- fetchPriority="high" for hero images
+- Responsive WebP hero at 448 or 896 pixels, with high fetch priority on
+  desktop. Below the desktop breakpoint an inline placeholder avoids the transfer.
 - Presized WebP product thumbnails with explicit dimensions
+
+### 9. Lead measurement
+- The form triggers the Google Ads conversion after an HTTP success with
+  `success: true`. A callback or a short timeout opens the localized confirmation
+  page. Loading that page directly or refreshing it does not fire the event.
+- This measures an accepted request, not email delivery or a booked job.
+  Do not use page views of `/merci` or `/en/thank-you` as extra conversions.
+- For browser checks, intercept the lead API and stub analytics. Verify an error
+  leaves the form retryable and that a successful retry triggers one event.
 
 ## After release
 
