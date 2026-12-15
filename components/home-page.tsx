@@ -112,7 +112,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <div className="border-t border-slate-700 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="text-center md:text-left">
                 <p className="text-sm text-slate-400">© 2025 RemplacementChauffeEau.ca - {t.footer.rights}</p>
-                <p className="text-xs text-slate-500 mt-1">{t.footer.disclaimer}</p>
+                <p className="text-xs text-slate-500 mt-1">
+                  <a href={localizedPath("/confidentialite", locale)} className="text-cyan-400 hover:text-cyan-300">
+                    {t.footer.privacy}
+                  </a>
+                  {" · "}
+                  {t.footer.disclaimer}
+                </p>
               </div>
               <div className="flex items-center gap-4 text-sm">
                 <a href={localizedPath("/partenaires", locale)} className="text-cyan-400 hover:text-cyan-300 transition-colors">

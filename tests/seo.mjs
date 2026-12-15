@@ -49,6 +49,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     "/faq": "/en/faq",
     "/partenaires": "/en/partners",
     "/installation-composants": "/en/installation-components",
+    "/confidentialite": "/en/privacy",
   }
   const pairs = [
     ...Object.entries(fixedPairs).map(([fr, en]) => ({ fr, en })),
@@ -119,6 +120,12 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(title, lang === "fr" ? /électrique/i : /electric water heater/i)
       assert.match(html, /"@type":"FAQPage"/)
       assert.match(html, lang === "fr" ? /Quand va-t-on me contacter après l’envoi du formulaire\?/ : /How soon will I hear back after submitting the form\?/)
+    }
+    if (pair.fr === "/confidentialite") {
+      assert.match(text, lang === "fr" ? /Loi 25/ : /Law 25/)
+      assert.match(text, /RBQ.*CMMTQ/s)
+      assert.match(html, /inforemplacementchauffeeau@gmail\.com/)
+      continue
     }
     if (pair.fr === "/partenaires") continue
     const comparison = lang === "fr" ? /jusqu’à 3 soumissions gratuites/i : /up to 3 free quotes/i

@@ -6,6 +6,7 @@ const englishPaths = new Map([
   ["/comment-ca-marche", "/en/how-it-works"],
   ["/partenaires", "/en/partners"],
   ["/installation-composants", "/en/installation-components"],
+  ["/confidentialite", "/en/privacy"],
   ["/merci", "/en/thank-you"],
 ])
 const frenchPaths = new Map([...englishPaths].map(([fr, en]) => [en, fr]))

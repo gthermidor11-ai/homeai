@@ -91,6 +91,7 @@ export const translations = {
       becomePartner: "Devenir Partenaire",
       partnerSpace: "Espace Partenaires",
       rights: "Tous droits réservés",
+      privacy: "Confidentialité",
       disclaimer: "La plateforme facilite la mise en relation. Les travaux sont réalisés par les installateurs.",
     },
     thankYou: {
@@ -201,6 +202,7 @@ export const translations = {
       becomePartner: "Become a Partner",
       partnerSpace: "Partner Space",
       rights: "All rights reserved",
+      privacy: "Privacy",
       disclaimer: "We connect homeowners with installers. Installers carry out the work.",
     },
     thankYou: {
