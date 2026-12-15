@@ -21,10 +21,10 @@ export default function FAQClient() {
             <strong>Nouvelle installation</strong> : il n’y a pas encore de chauffe-eau au même emplacement (nouvelle construction, agrandissement, ajout d’un réservoir).
           </p>
           <p className="mb-3">
-            <strong>Installation / remplacement</strong> : un réservoir est déjà en place et doit être remplacé (fin de vie, fuite du réservoir, obligation d’assurance, capacité inadéquate). L’installateur retire l’ancien appareil et raccorde le nouveau.
+            <strong>Installation / Remplacement</strong> : vous voulez changer le réservoir en place. Demandez si l’installateur repart avec l’ancien appareil.
           </p>
           <p className="mb-3">
-            <strong>Réparation</strong> : le réservoir est encore utilisable, mais un composant pose problème (thermostat, élément, soupape, anode). Une réparation peut suffire; l’installateur pourra dire si un remplacement vaut mieux selon l’état du réservoir.
+            <strong>Réparation</strong> : l’eau ne chauffe plus comme avant et vous voulez faire vérifier l’appareil. Vous n’avez pas besoin de savoir quelle pièce est en cause pour faire une demande.
           </p>
           <p>
             Dans le{" "}
@@ -37,7 +37,7 @@ export default function FAQClient() {
       ),
     },
     {
-      question: "Comment connaître l'âge de mon chauffe-eau ?",
+      question: "Comment connaître l’âge de mon chauffe-eau?",
       answer: (
         <>
           <p className="mb-3">Pour connaître l&apos;âge de votre chauffe-eau, consultez l&apos;étiquette sur le réservoir (date de fabrication, puissance des éléments, numéro de série). Le fabricant peut aussi déchiffrer l&apos;âge à partir du numéro de série.</p>
@@ -56,14 +56,10 @@ export default function FAQClient() {
             Lisez la lettre ou l&apos;avis de votre assureur : il peut demander une preuve d&apos;âge, une inspection ou un remplacement dans un délai précis. Les critères varient d&apos;un contrat à l&apos;autre; il n&apos;y a pas de règle d&apos;âge identique pour tout le Québec.
           </p>
           <p className="mb-3">
-            Rassemblez la plaque signalétique, la facture d&apos;installation si vous l&apos;avez, et les photos utiles. Après les travaux, conservez la facture finale de l&apos;installateur : c&apos;est souvent ce document que l&apos;assureur veut pour clore le dossier.
+            Gardez une photo de l’étiquette et la facture d’installation si vous l’avez. Avant les travaux, demandez à votre assureur ce qu’il veut voir sur la facture finale, par exemple le numéro de série et la date d’installation.
           </p>
           <p>
-            RemplacementChauffeEau.ca n&apos;est pas le plombier : nous transmettons votre demande à des installateurs partenaires vérifiés qui réalisent les travaux. Pour comparer jusqu&apos;à 3 soumissions gratuites,{" "}
-            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              utilisez le formulaire
-            </Link>{" "}
-            (disponibilité selon votre secteur).
+            Si vous avez une date limite, précisez-la dès le premier échange avec l’installateur.
           </p>
         </>
       ),
@@ -96,10 +92,10 @@ export default function FAQClient() {
             <strong>New installation</strong>: there is no water heater at that location yet (new build, addition, extra tank).
           </p>
           <p className="mb-3">
-            <strong>Installation / replacement</strong>: a tank is already there and must be swapped (end of life, tank leak, insurer requirement, undersized unit). The installer removes the old unit and connects the new one.
+            <strong>Installation / Replacement</strong>: you want to replace an existing tank. Ask if the installer will take the old one away.
           </p>
           <p className="mb-3">
-            <strong>Repair</strong>: the tank is still serviceable but a part is failing (thermostat, element, valve, anode). Repair may be enough; the installer can advise if replacement makes more sense given tank condition.
+            <strong>Repair</strong>: your water isn’t heating as it used to and you’d like someone to check the tank. You don’t need to know which part is at fault.
           </p>
           <p>
             Pick the option that matches your situation in the{" "}
@@ -131,14 +127,10 @@ export default function FAQClient() {
             Read your insurer&apos;s notice carefully. They may ask for proof of age, an inspection or replacement by a set date. Requirements vary by policy; there is no single age rule across Quebec.
           </p>
           <p className="mb-3">
-            Gather the rating label, installation invoice if you have it, and helpful photos. After the work, keep the installer&apos;s final invoice—insurers often need it to close the file.
+            Keep a photo of the label and the installation invoice if you have it. Ask your insurer which details they need on the final invoice, such as the serial number and installation date.
           </p>
           <p>
-            RemplacementChauffeEau.ca connects you with verified partner installers; we are not the plumber doing the work. To compare up to 3 free quotes,{" "}
-            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              use the form
-            </Link>{" "}
-            (availability varies by area).
+            If there’s a deadline, mention it when you first speak to the installer.
           </p>
         </>
       ),
@@ -202,19 +194,16 @@ export default function FAQClient() {
       ),
     },
     {
-      question: "Que comparer dans les soumissions (travaux et garanties)?",
+      question: "Un prix clé en main peut-il changer si les travaux prennent plus de temps?",
       answer: (
         <>
           <p className="mb-3">
-            Pour une <strong>installation ou un remplacement</strong> : même capacité et dimensions, modèle ou équivalent, raccordements, permis si requis, retrait et disposition de l&apos;ancien réservoir, mise en service et tests de sécurité.
+            Demandez à l’installateur de confirmer par écrit si le prix est fixe pour les travaux prévus ou si des heures supplémentaires peuvent vous être facturées. Faites aussi préciser ce qui serait considéré comme un travail en plus.
           </p>
           <p className="mb-3">
-            Pour une <strong>réparation</strong> : diagnostic, pièces, main-d&apos;œuvre, et ce qui se passe si le réservoir doit finalement être remplacé.
+            Posez la question directement : « Est-ce que vous repartez avec mon ancien chauffe-eau, sans frais supplémentaires? » Le débrancher et l’emporter sont deux choses différentes.
           </p>
-          <p className="mb-3">
-            Dans tous les cas : prix total, taxes, date prévue, et ce qui est exclu (travaux électriques majeurs, réparations de plancher, etc.).
-          </p>
-          <p>Séparez la garantie du fabricant sur l&apos;équipement de la garantie de main-d&apos;œuvre de l&apos;installateur, et gardez les soumissions par écrit.</p>
+          <Link href={localizedPath("/comment-ca-marche", locale)} className="font-medium text-cyan-800 underline">{t.hero.checklist}</Link>
         </>
       ),
     },
@@ -223,10 +212,7 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Jusqu&apos;à 3 soumissions gratuites est un maximum, pas une garantie. Le nombre de réponses dépend des installateurs partenaires disponibles dans votre secteur, de la nature des travaux (réparation, urgence, accès difficile) et de leur charge de travail.
-          </p>
-          <p className="mb-3">
-            Une demande très détaillée (type de travaux, capacité, municipalité, photos d&apos;accès) aide les installateurs à évaluer le mandat. En copropriété, précisez les contraintes d&apos;accès dès le départ.
+            Vous pouvez comparer jusqu’à 3 soumissions gratuites. Le nombre de réponses dépend du type de travaux et des disponibilités dans votre secteur.
           </p>
           <p>
             RemplacementChauffeEau.ca transmet votre demande aux partenaires vérifiés; chaque installateur décide s&apos;il répond. Vous pouvez refuser toutes les offres sans frais.
@@ -242,14 +228,10 @@ export default function FAQClient() {
             Vérifiez auprès du syndicat ou de la gestion : règles pour les travaux, réservation d&apos;ascenseur ou de salle mécanique, heures autorisées et assurance responsabilité. Certains immeubles exigent un avis écrit avant l&apos;intervention.
           </p>
           <p className="mb-3">
-            Décrivez l&apos;accès dans le formulaire : étage, dimensions de portes et couloirs, présence d&apos;un bac de rétention, drain et espace pour retirer l&apos;ancien réservoir. Les photos larges de l&apos;emplacement sont souvent plus utiles qu&apos;un gros plan de la plaque.
+            Quand l’installateur vous contacte, indiquez votre étage et le chemin à prendre pour sortir le réservoir. Une photo prise depuis l’entrée du placard peut l’aider à voir l’espace disponible.
           </p>
           <p>
-            Demandez dans chaque soumission si la livraison, la protection des lieux communs et le retrait du vieux réservoir sont inclus. Pour comparer jusqu&apos;à 3 soumissions gratuites,{" "}
-            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              indiquez votre secteur
-            </Link>{" "}
-            (selon les disponibilités des installateurs partenaires).
+            Demandez qui protège les planchers des aires communes et qui s’occupe de sortir le vieux réservoir de l’immeuble.
           </p>
         </>
       ),
@@ -297,19 +279,16 @@ export default function FAQClient() {
       ),
     },
     {
-      question: "What should I compare in quotes (scope and warranties)?",
+      question: "Can an all-in price change if the job takes longer?",
       answer: (
         <>
           <p className="mb-3">
-            For <strong>installation or replacement</strong>: same capacity and dimensions, model or equivalent, connections, permits if required, old tank removal and disposal, startup and safety checks.
+            Ask the installer to confirm in writing whether the price is fixed for the agreed work or whether you could be billed for extra hours. Ask what would count as additional work.
           </p>
           <p className="mb-3">
-            For <strong>repair</strong>: diagnosis, parts, labour, and what happens if the tank must be replaced after all.
+            A useful follow-up is “Will you take my old tank away at no extra charge?” Disconnecting it and hauling it away are separate jobs.
           </p>
-          <p className="mb-3">
-            In every case: total price, taxes, scheduled date, and exclusions (major electrical work, floor repairs, etc.).
-          </p>
-          <p>Separate the manufacturer&apos;s equipment warranty from the installer&apos;s labour warranty, and keep quotes in writing.</p>
+          <Link href={localizedPath("/comment-ca-marche", locale)} className="font-medium text-cyan-800 underline">{t.hero.checklist}</Link>
         </>
       ),
     },
@@ -318,10 +297,7 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Up to 3 free quotes is a maximum, not a guarantee. How many installers respond depends on verified partner availability in your area, the type of job (repair, urgency, difficult access) and their workload.
-          </p>
-          <p className="mb-3">
-            A clear request (work type, capacity, municipality, access photos) helps installers assess the job. In a condo, mention access rules up front.
+            You can compare up to 3 free quotes. How many replies you get depends on the work you need and installer availability in your area.
           </p>
           <p>
             RemplacementChauffeEau.ca forwards your request to verified partners; each installer chooses whether to reply. You can decline all offers at no charge.
@@ -337,14 +313,10 @@ export default function FAQClient() {
             Check with the syndicate or property manager: work rules, elevator or mechanical room booking, allowed hours and liability insurance. Some buildings require written notice before work starts.
           </p>
           <p className="mb-3">
-            Describe access in the form: floor, door and hallway sizes, drip pan, drain and space to remove the old tank. Wide photos of the whole area often help more than a close-up of the label.
+            When you speak with the installer, mention your floor and the route out of the building. A photo taken from the closet doorway can help show how much space there is around the tank.
           </p>
           <p>
-            Ask in each quote whether delivery, protection of common areas and old tank removal are included. To compare up to 3 free quotes,{" "}
-            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              enter your service area
-            </Link>{" "}
-            (depending on partner installer availability).
+            Ask who will protect the floors in common areas and take the old tank out of the building.
           </p>
         </>
       ),
@@ -356,8 +328,8 @@ export default function FAQClient() {
       question: "Il n'y a plus d'eau chaude",
       answer: (
         <>
-          <p className="mb-3">L'eau est-elle tiède ou complètement froide ?</p>
-          <p className="mb-3">Si l'eau est froide et qu'un problème électrique a été exclu, le réservoir pourrait être vide ou un composant défectueux.</p>
+          <p className="mb-3"><strong>Quel âge a votre chauffe-eau? Est-ce qu’il coule?</strong> Ce sont les deux premières questions à préparer pour le plombier. S’il y a une fuite active, éloignez-vous de la zone mouillée et appelez un service de plomberie d’urgence sans attendre de réponse en ligne.</p>
+          <p className="mb-3">S’il n’y a pas de fuite visible, notez si l’eau est tiède ou complètement froide et si le problème touche tous les robinets. Si vous ne connaissez pas l’âge du réservoir, une photo de son étiquette peut aider.</p>
           <p>Faites évaluer la situation par un plombier licencié avant de décider entre réparation et remplacement. Ne démontez pas les éléments ni le panneau électrique vous-même.</p>
         </>
       ),
@@ -366,7 +338,7 @@ export default function FAQClient() {
       question: "L'eau chaude dégage une mauvaise odeur",
       answer: (
         <>
-          <p className="mb-3">Certaines sources d&apos;eau contiennent du soufre, ce qui peut donner une odeur désagréable sans signifier un danger immédiat.</p>
+          <p className="mb-3">Précisez si l’odeur est présente seulement dans l’eau chaude ou aussi dans l’eau froide, et depuis quand vous la remarquez.</p>
           <p>Une anode ou des dépôts dans le réservoir peuvent aussi être en cause. Faites diagnostiquer la situation par un plombier licencié (RBQ) : l&apos;entretien du réservoir et le remplacement d&apos;anode ne sont pas des travaux à entreprendre seul sans formation.</p>
         </>
       ),
@@ -376,7 +348,7 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">Un réservoir déformé ou gonflé indique souvent une surpression ou un problème sérieux. N&apos;essayez pas de réparer ou de percer le réservoir vous-même.</p>
-          <p>Coupez l&apos;alimentation électrique au disjoncteur si vous pouvez le faire en toute sécurité, évitez d&apos;utiliser l&apos;appareil et appelez sans délai un plombier licencié ou, en cas de fuite active, un service d&apos;urgence.</p>
+          <p>Cessez d’utiliser l’appareil, gardez vos distances et appelez sans délai un service de plomberie d’urgence.</p>
         </>
       ),
     },
@@ -394,8 +366,7 @@ export default function FAQClient() {
       question: "Il y a de l'eau au sol ou dans le bac de rétention",
       answer: (
         <>
-          <p className="mb-3">Une fuite peut venir du réservoir, d&apos;un raccord, de la soupape de sûreté ou d&apos;un élément. En cas de fuite importante, contactez un service d&apos;urgence plutôt que d&apos;attendre une réponse en ligne.</p>
-          <p className="mb-3">Si la fuite est lente et que vous savez comment fermer l&apos;arrivée d&apos;eau froide vers le chauffe-eau, vous pouvez le faire pour limiter les dégâts — sans toucher au panneau électrique si l&apos;eau risque d&apos;atteindre le câblage.</p>
+          <p className="mb-3">En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne. Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.</p>
           <p>Faites inspecter l&apos;appareil par un plombier licencié pour confirmer la cause et la marche à suivre (réparation ou remplacement).</p>
         </>
       ),
@@ -407,8 +378,8 @@ export default function FAQClient() {
       question: "There is no more hot water",
       answer: (
         <>
-          <p className="mb-3">Is the water lukewarm or completely cold?</p>
-          <p className="mb-3">If the water is cold and an electrical problem has been ruled out, the tank may be empty or a component may be defective.</p>
+          <p className="mb-3"><strong>How old is your water heater? Is it leaking?</strong> Start with those two details when you call a plumber. If there’s an active leak, stay clear of the wet area and call an emergency plumbing service now. Don’t wait for an online reply.</p>
+          <p className="mb-3">If there’s no visible leak, note whether the water is lukewarm or completely cold and whether every tap is affected. If you’re unsure of the tank’s age, a photo of the label can help.</p>
           <p>Have a licensed plumber assess the situation before choosing repair or replacement. Do not open the electrical cover or remove heating elements on your own.</p>
         </>
       ),
@@ -417,7 +388,7 @@ export default function FAQClient() {
       question: "The hot water has a bad smell",
       answer: (
         <>
-          <p className="mb-3">Some water supplies contain sulfur, which can cause an unpleasant smell without necessarily meaning immediate danger.</p>
+          <p className="mb-3">Tell the plumber whether you notice the smell in hot water only or in cold water too, and when it started.</p>
           <p>The anode or sediment in the tank can also contribute. Have a licensed plumber (RBQ) diagnose it—tank flushing and anode work are not DIY jobs without proper training.</p>
         </>
       ),
@@ -427,7 +398,7 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">A bulging or deformed tank often signals overpressure or a serious failure. Do not try to repair or puncture the tank yourself.</p>
-          <p>Shut off power at the breaker if you can do so safely, stop using the unit, and call a licensed plumber promptly—or emergency service if there is active leaking.</p>
+          <p>Stop using the unit, keep your distance and call an emergency plumbing service right away.</p>
         </>
       ),
     },
@@ -445,8 +416,7 @@ export default function FAQClient() {
       question: "There is water on the floor or in the drip pan",
       answer: (
         <>
-          <p className="mb-3">Leaks can come from the tank, fittings, relief valve or an element. For a major leak, call emergency service rather than waiting for an online quote response.</p>
-          <p className="mb-3">If the leak is slow and you know how to shut off cold water to the heater, you may do that to limit damage—without touching electrical parts if water could reach wiring.</p>
+          <p className="mb-3">For an active leak, call an emergency plumbing service now instead of waiting for an online reply. Stay clear of the water and don’t touch electrical equipment.</p>
           <p>Have a licensed plumber inspect the unit to confirm the cause and whether repair or replacement is appropriate.</p>
         </>
       ),
@@ -459,25 +429,6 @@ export default function FAQClient() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-cyan-50">
-      <header className="py-4 border-b border-slate-200 bg-white/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between">
-            <Link href={localizedPath("/", locale)} className="text-slate-800 font-bold text-lg hover:text-cyan-600 transition-colors">
-              RemplacementChauffeEau.ca
-            </Link>
-            <Link
-              href={localizedPath("/", locale)}
-              className="text-sm text-cyan-600 hover:text-cyan-700 font-medium transition-colors flex items-center gap-1"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-              </svg>
-              {locale === "fr" ? "Retour au site" : "Back to site"}
-            </Link>
-          </div>
-        </div>
-      </header>
-
       <section className="py-12 lg:py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
