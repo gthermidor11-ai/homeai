@@ -30,7 +30,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Laval, préparez les mesures du sous-sol et des accès. Demandez une soumission pour un chauffe-eau adapté à l’espace disponible.",
     englishMetaTitle: "Water Heater Replacement in Laval | Request a Quote",
     englishMetaDescription:
-      "In Laval, from Chomedey to Sainte-Rose, measure basement doorways, stair turns, and height above the drain pan before requesting local replacement quotes. Confirm tank dimensions and whether removal is included.",
+      "Replacing a water heater in Laval? Measure basement access and ask a local installer about tank dimensions, clearance and removal of the old unit.",
     additionalInfo: [
       "Mentionnez le quartier lavallois et les heures où vous êtes joignable pour faciliter les visites.",
       "Demandez par écrit ce qui est inclus : retrait du réservoir, raccordements, mise aux normes et permis éventuels.",
@@ -51,7 +51,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "Remplacez un chauffe-eau à Montréal : accès aux plex, coupure d’eau partagée et règles de copropriété. Préparez votre demande de soumission.",
     englishMetaTitle: "Water Heater Replacement in Montreal | Request a Quote",
     englishMetaDescription:
-      "On Montreal Island, in Rosemont or the Plateau, identify the tank for your unit, secure access to the mechanical room, and coordinate shared shutoffs with neighbours before comparing replacement quotes.",
+      "Request a water heater quote in Montreal. For a duplex or triplex, identify your tank and check access to the mechanical room and shared shutoffs.",
     additionalInfo: [
       "En copropriété, notez les exigences du syndicat (horaires, ascenseur, accès aux espaces communs).",
       "Signalez les logements multiples ou locaux communs si le projet touche plus qu’un logement.",
@@ -72,7 +72,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "Sur la Rive-Sud de Montréal, vérifiez les frais de déplacement, le raccordement du bac et le retrait du réservoir avant de choisir votre installateur.",
     englishMetaTitle: "Water Heater Replacement on Montreal's South Shore | Quote",
     englishMetaDescription:
-      "On Montreal's South Shore, name your municipality up front. In a finished basement, note the nearest drain and ask whether quotes cover the pan, its drain connection, and floor protection.",
+      "Request a water heater quote on Montreal’s South Shore. For a finished basement, ask about the drain pan, drain connection and floor protection.",
     additionalInfo: [
       "Indiquez la municipalité exacte et les contraintes d’accès (allée, garage, condo).",
       "Vérifiez dans chaque soumission le modèle proposé, les raccords et le retrait de l’ancien appareil.",
@@ -93,7 +93,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "Remplacement sur la Rive-Nord de Montréal : préparez les renseignements sur votre garage ou annexe et vérifiez le nombre de visites prévues.",
     englishMetaTitle: "Water Heater Replacement on Montreal's North Shore | Quote",
     englishMetaDescription:
-      "On Montreal's North Shore, ask whether delivery and installation happen on the same visit. For a tank in a garage or outbuilding, say if the space is heated year-round and what extra work quotes include.",
+      "Replacing a tank on Montreal’s North Shore? Note whether your garage is heated and ask if delivery and installation can happen on the same visit.",
     additionalInfo: [
       "Si le chauffe-eau est dans un garage non chauffé, indiquez-le pour une soumission réaliste.",
       "Comparez les options d’isolation ou de protection contre le gel proposées, le cas échéant.",
@@ -114,7 +114,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Longueuil, comparez la capacité proposée après une rénovation et les raccordements inclus dans votre soumission de remplacement.",
     englishMetaTitle: "Water Heater Replacement in Longueuil | Request a Quote",
     englishMetaDescription:
-      "In Saint-Hubert or Vieux-Longueuil on the South Shore, explain which fixtures run hot water at once after renovations. Compare recommended capacity with your current tank and what connections quotes include.",
+      "Renovated your Longueuil home? Describe how many showers run at once so an installer can recommend a tank size and quote the connections you need.",
     additionalInfo: [
       "Précisez l’arrondissement et les créneaux où une visite est possible.",
       "Vérifiez si la soumission couvre le raccordement aux normes en vigueur au moment des travaux.",
@@ -135,7 +135,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Brossard, planifiez le remplacement de votre chauffe-eau en copropriété : accès à l’ascenseur, protection des lieux et retrait de l’ancien appareil.",
     englishMetaTitle: "Water Heater Replacement in Brossard | Request a Quote",
     englishMetaDescription:
-      "In Brossard near Quartier DIX30, confirm delivery hours and reserve the service elevator for both tanks. Check building insurance and hallway protection rules before you request quotes.",
+      "Request a water heater quote for your Brossard condo. Check delivery hours, elevator access and hallway protection rules with building management.",
     additionalInfo: [
       "En copropriété, joignez si possible les consignes du syndicat ou du gestionnaire.",
       "Comparez les propositions pour des réservoirs de capacité et de puissance équivalentes.",
@@ -156,7 +156,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "Panne ou remplacement planifié à Terrebonne? Vérifiez les disponibilités, le modèle offert et le retrait du réservoir avant de choisir.",
     englishMetaTitle: "Water Heater Replacement in Terrebonne | Request a Quote",
     englishMetaDescription:
-      "In Lachenaie, La Plaine, or Vieux-Terrebonne on the North Shore, ask whether the proposed date depends on stock. For an active leak, contact an emergency plumber instead of waiting for an online quote.",
+      "Planning a water heater replacement in Terrebonne? Ask about stock and installation dates. For an active leak, call an emergency plumber directly.",
     additionalInfo: [
       "Mentionnez Lachenaie, La Plaine ou le secteur précis de Terrebonne dans votre demande.",
       "Comparez les marques et modèles proposés, pas seulement le montant total.",
@@ -177,7 +177,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Blainville, préparez les photos et les dimensions utiles pour un chauffe-eau difficile d’accès. Demandez le détail des travaux inclus.",
     englishMetaTitle: "Water Heater Replacement in Blainville | Request a Quote",
     englishMetaDescription:
-      "In Blainville on the North Shore, if the tank is under stairs or behind a removable panel, share a wide photo and a label close-up. Confirm who removes and reinstalls the panels in each quote.",
+      "Is your water heater behind a panel or under the stairs? Request a quote in Blainville and check who will remove and reinstall access panels.",
     additionalInfo: [
       "Indiquez si l’accès se fait par escalier étroit ou trappe de visite.",
       "Demandez le détail de la main-d’œuvre et des pièces dans chaque soumission.",
@@ -198,7 +198,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Mirabel, vérifiez la livraison et la manutention du chauffe-eau jusqu’au bâtiment concerné. Préparez votre demande par secteur.",
     englishMetaTitle: "Water Heater Replacement in Mirabel | Request a Quote",
     englishMetaDescription:
-      "In Mirabel on the North Shore, name your sector such as Saint-Janvier or Domaine-Vert. For a separate building or long driveway, ask whether quotes include carrying both tanks between the building and the truck.",
+      "Request a water heater quote in Mirabel. Mention your sector, driveway length and any detached building so the installer can plan delivery and removal.",
     additionalInfo: [
       "Précisez le secteur de Mirabel et la facilité d’accès pour un camion (entrée, allée longue).",
       "Pour comparer le coût total installé, vérifiez que les appareils ont la même capacité et la même puissance.",
@@ -219,7 +219,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Saint-Eustache, préparez les questions à poser sur le diagnostic, la garantie restante et le remplacement de votre chauffe-eau.",
     englishMetaTitle: "Water Heater Replacement in Saint-Eustache | Request a Quote",
     englishMetaDescription:
-      "In Saint-Eustache on the North Shore, note when lukewarm water started and whether every tap is affected. Ask if installers provide a written diagnosis and credit that visit toward replacement.",
+      "Lukewarm water at every tap in Saint-Eustache? Describe the problem and ask whether a diagnostic visit can be credited toward a new water heater.",
     additionalInfo: [
       "Vérifiez si la visite inclut un diagnostic écrit.",
       "Comparez les délais annoncés et ce qui déclenche des frais supplémentaires éventuels.",
@@ -240,7 +240,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Saint-Jérôme, planifiez la livraison hivernale et les travaux en local non chauffé pour votre remplacement de chauffe-eau.",
     englishMetaTitle: "Water Heater Replacement in Saint-Jérôme | Request a Quote",
     englishMetaDescription:
-      "In Bellefeuille or Saint-Antoine, plan which path to clear for winter delivery through an exterior basement entrance. Tell installers if the tank is in an unheated room and what adaptations quotes cover.",
+      "Plan winter water heater delivery in Saint-Jérôme. Mention exterior basement stairs and unheated rooms when requesting a replacement quote.",
     additionalInfo: [
       "Signalez Bellefeuille ou le secteur précis de Saint-Jérôme dans votre description.",
       "Comparez les recommandations d’isolation ou de protection du réservoir, si proposées.",
@@ -261,7 +261,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "Remplacement de chauffe-eau à Saint-Sauveur : organisez l’accès au chalet, la mise en service et une éventuelle visite de réouverture.",
     englishMetaTitle: "Water Heater Replacement in Saint-Sauveur | Request a Quote",
     englishMetaDescription:
-      "For a seasonal cottage near Saint-Sauveur or Morin-Heights, arrange access and say when the water supply is shut off. Ask whether testing the new tank will need a second visit when the cottage reopens.",
+      "Need a water heater for a Saint-Sauveur cottage? Tell the installer when the water is shut off and ask if testing will require another visit.",
     additionalInfo: [
       "Mentionnez Piedmont, Sainte-Adèle ou Morin-Heights si le projet s’y situe.",
       "Comparez les options de prévention des dégâts d’eau proposées dans chaque soumission.",
@@ -282,7 +282,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Châteauguay, comparez un chauffe-eau de 40 ou 60 gallons selon votre consommation, l’espace disponible et les raccordements nécessaires.",
     englishMetaTitle: "Water Heater Replacement in Châteauguay | Request a Quote",
     englishMetaDescription:
-      "In Châteauguay on the South Shore, note which activities use hot water at the same time before moving from 40 to 60 gallons. Ask whether a larger tank fits your space and if electrical or plumbing changes are needed.",
+      "Compare 40- and 60-gallon water heaters in Châteauguay. Ask a local installer about space, electrical requirements and plumbing changes.",
     additionalInfo: [
       "Précisez si le projet est à Châteauguay, Mercier ou un secteur voisin du Suroît.",
       "Comparez les modèles proposés pour une capacité équivalente à votre usage.",
@@ -303,7 +303,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Saint-Jean-sur-Richelieu, vérifiez les conditions de retour d’un réservoir loué et préparez votre soumission de remplacement.",
     englishMetaTitle: "Water Heater Replacement in Saint-Jean-sur-Richelieu | Quote",
     englishMetaDescription:
-      "In Saint-Luc or Iberville on the South Shore, check rental contracts before booking. Ask where the old rented unit must be returned, who returns it, and whether removal alone ends the rental.",
+      "Replacing a rented water heater in Saint-Jean-sur-Richelieu? Check your rental agreement and ask who returns the old tank before booking.",
     additionalInfo: [
       "Indiquez le quartier précis et les jours où une visite est possible.",
       "Comparez les soumissions ligne par ligne : équipement, main-d’œuvre, extras.",
@@ -324,7 +324,7 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Repentigny, y compris Le Gardeur, préparez le remplacement demandé par votre assureur et vérifiez les pièces justificatives à conserver.",
     englishMetaTitle: "Water Heater Replacement in Repentigny | Request a Quote",
     englishMetaDescription:
-      "In Repentigny or Le Gardeur on the North Shore, share any insurer replacement deadline and ask what proof your insurer accepts. Request an invoice showing the installation date and serial number.",
+      "Request a water heater quote in Repentigny. Note your insurer’s deadline and ask for an invoice showing the installation date and serial number.",
     additionalInfo: [
       "Demandez une facture avec le numéro de série et la date de pose.",
       "Comparez les garanties et la durée de validité de chaque soumission.",
