@@ -5,6 +5,31 @@ import { test } from "node:test"
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:4286"
 const site = "https://www.remplacementchauffeeau.ca"
 
+// Intentionally independent of the service-area data: preserve every original URL.
+const regions = [
+  ["montreal"],
+  ["laval"],
+  ["rivenord", "repentigny", "terrebonne", "blainville", "steustache", "mirabel"],
+  ["stjerome", "stsauveur"],
+  ["rivesud", "longueuil", "brossard", "chateauguay", "stjean"],
+]
+
+function checkDirectory(html, pathname, lang) {
+  const directory = html.match(/<nav id="secteurs".*?<\/nav>/s)?.[0]
+  assert.ok(directory, pathname)
+  const prefix = lang === "fr" ? "/" : "/en/"
+  const groups = directory.split("<h3").slice(1)
+  assert.equal(groups.length, regions.length, pathname)
+  for (const [i, slugs] of regions.entries()) {
+    const destinations = slugs.map(slug => prefix + slug)
+    const links = [...groups[i].matchAll(/href="([^"]+)"/g)].map(match => match[1])
+    assert.deepEqual(links, destinations.filter(path => path !== pathname), pathname)
+    assert.equal(groups[i].includes('aria-current="page"'), destinations.includes(pathname), pathname)
+  }
+  assert.match(directory, /Anjou/)
+  assert.match(directory, lang === "fr" ? /Ouest-de-l’Île/ : /West Island/)
+}
+
 async function read(path) {
   // Old preference cookies must not override a language-specific URL.
   const cookie = path.startsWith("/en") ? "locale=fr" : "locale=en"
@@ -31,7 +56,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
   assert.equal(pairs.length, 19)
   for (const path of Object.keys(fixedPairs)) assert.ok(paths.has(path), path)
   for (const home of Object.values(homes)) {
-    for (const id of ["verification", "modeles", "soumission"]) assert.ok(home.includes(`id="${id}"`))
+    for (const id of ["verification", "modeles", "soumission", "secteurs"]) assert.ok(home.includes(`id="${id}"`))
   }
   const titles = new Set()
   const descriptions = new Set()
@@ -82,11 +107,20 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.equal(organization?.name, "RemplacementChauffeEau.ca", pathname)
     assert.ok(organization["@id"], pathname)
     if (pair.fr === "/faq") {
-      assert.match(text, lang === "fr" ? /Dois-je accepter une soumission/ : /Do I have to accept a quote/)
+      assert.match(text, lang === "fr" ? /Puis-je refuser toutes les offres/ : /Can I decline all offers/)
       assert.match(text, /RBQ.*CMMTQ/s)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
     }
-    if (["/faq", "/partenaires", "/installation-composants"].includes(pair.fr)) continue
+    if (pair.fr === "/partenaires") continue
+    const comparison = lang === "fr" ? /jusqu’à 3 soumissions gratuites/i : /up to 3 free quotes/i
+    assert.match(text, comparison, pathname)
+    assert.doesNotMatch(text, /demandez une soumission|request a (free )?quote\b/i)
+    if (["/faq", "/installation-composants"].includes(pair.fr)) continue
+    checkDirectory(html, pathname, lang)
+    assert.match(description, lang === "fr" ? /jusqu’à 3 soumissions/i : /up to 3 (free )?quotes/i)
+    assert.match(text, lang === "fr" ? /Chauffe-eau électriques seulement/ : /Electric water heaters only/)
+    assert.match(text, lang === "fr" ? /Installation ou remplacement.*Réparation/s : /Installation or replacement.*Repair/s)
+    assert.match(text, lang === "fr" ? /disponibilités locales/ : /local availability/)
     const services = nodes.filter((node) => node["@type"] === "Service")
     assert.equal(services.length, 1)
     assert.equal(services[0].url, url)
@@ -95,6 +129,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.match(text, lang === "fr" ? /Sans engagement/ : /No obligation/)
     assert.match(text, /RBQ.*CMMTQ/s)
     if (pair.fr !== "/") {
+      assert.match(title, lang === "fr" ? /installation de chauffe-eau électrique/i : /electric water heater installation/i)
       const base = lang === "en" ? "/en" : "/"
       assert.ok(html.includes(`href="${base}#modeles"`) && html.includes(`href="${base}#verification"`))
       assert.doesNotMatch(text, /Giant Expert Plus, fabriqués|Tableau Comparatif/)
@@ -113,7 +148,9 @@ test("thank-you pages can be crawled for noindex and are not search destinations
   assert.ok(robots.includes(`Sitemap: ${site}/sitemap.xml`))
   assert.doesNotMatch(robots, /Disallow: \/(merci|en)/)
   for (const path of ["/merci", "/en/thank-you"]) {
-    assert.match(await read(path), /name="robots" content="noindex/)
+    const html = await read(path)
+    assert.match(html, /name="robots" content="noindex/)
+    assert.match(html, path === "/merci" ? /jusqu’à 3 soumissions gratuites/ : /up to 3 free quotes/)
   }
 })
 

@@ -19,7 +19,7 @@ npx tsc --noEmit
 npm run start -- -H 127.0.0.1 -p 4286
 ```
 
-In another terminal run `node --test tests/seo.mjs`. Set `TEST_ORIGIN` if
+In another terminal run `node --test tests/*.mjs`. Set `TEST_ORIGIN` if
 using another local server. The tests read the
 sitemap and public HTML, not Google’s index. Use Search Console to check actual
 indexing and non-brand clicks after release.
@@ -92,7 +92,10 @@ indexing and non-brand clicks after release.
 - Cross-linking between city pages
 - Footer links to all major sections
 - Links to the quote form, installer checks and product comparison
-- "Other cities" grid on each city page
+- Five regional groups on the homepage and local pages, with the current area
+  indicated rather than linked to itself. All 15 existing area URLs are retained.
+- The same groups populate the quote form. A landing page preselects its area;
+  the homeowner can change it. City values sent to the handler stay in French.
 
 ### 7. Mobile Optimization
 - Responsive meta viewport
@@ -132,8 +135,9 @@ indexing and non-brand clicks after release.
 ## Maintaining routes
 - `app/(fr)/` and `app/en/` provide the two language-specific root layouts
   and page entries. Site-wide settings live in `app/site-layout.tsx`.
-- Add a location once in `lib/city-data.ts` with copy in both languages.
-  City routes, the homepage lists and the sitemap use this data.
+- Add a location in `lib/city-data.ts` with copy in both languages and place
+  its slug in `lib/service-areas.ts`. Update the expected groups in `tests/seo.mjs`.
+  A regional heading should link only when there is an actual hub page.
 - For a new non-city page, add both route entries, map any translated slug
   in `lib/locale.ts`, and update `app/sitemap.ts` and `tests/seo.mjs`.
   Use `pageMetadata` for alternates and `localizedPath` for internal links.

@@ -15,6 +15,7 @@ const customerFacingPaths = [
   "components/lead-form.tsx",
   "components/home-page.tsx",
   "components/city-page.tsx",
+  "components/service-area-directory.tsx",
   "components/navigation.tsx",
   "components/partners-page.tsx",
   "components/chat-widget.tsx",
@@ -32,8 +33,8 @@ test("customer-facing UI sources do not name Chauffe-Eau SOS", () => {
 
 test("lead wizard keeps neutral verified-partner disclosure (FR and EN)", () => {
   const translations = read("lib/translations.ts")
-  assert.match(translations, /installateur partenaire vérifié/)
-  assert.match(translations, /verified partner installer/)
+  assert.match(translations, /disclosure:\s*"[^"]*installateur partenaire vérifié[^"]*jusqu’à 3 soumissions/i)
+  assert.match(translations, /disclosure:\s*"[^"]*verified partner installer[^"]*up to 3 free quotes/i)
   assert.doesNotMatch(translations, partnerIdentity)
 
   const leadForm = read("components/lead-form.tsx")
@@ -44,8 +45,8 @@ test("lead wizard keeps neutral verified-partner disclosure (FR and EN)", () => 
 test("thank-you page repeats no-obligation partner disclosure without naming a partner", () => {
   const thankYou = read("app/merci/thank-you-client.tsx")
   assert.doesNotMatch(thankYou, partnerIdentity)
-  assert.match(thankYou, /installateur partenaire vérifié/)
-  assert.match(thankYou, /verified partner installer/)
+  assert.match(thankYou, /installateurs partenaires vérifiés.*disponibilités.*jusqu’à 3 soumissions/)
+  assert.match(thankYou, /verified partner installers.*availability.*up to 3 free quotes/)
 })
 
 test("thank-you page has no promotional upsell or priority-line marketing", () => {
