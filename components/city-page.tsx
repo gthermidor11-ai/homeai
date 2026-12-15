@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
-import { getCityData, getAllCitySlugs, cityList } from "@/lib/city-data"
-import { getLocale } from "@/lib/locale"
-import { getTranslation } from "@/lib/translations"
+import { englishArea, getCityData, getAllCitySlugs, cityList } from "@/lib/city-data"
+import { localizedPath } from "@/lib/locale"
+import { getTranslation, type Locale } from "@/lib/translations"
 import Link from "next/link"
 
 export async function generateStaticParams() {
@@ -13,27 +13,32 @@ export async function generateStaticParams() {
   }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ city: string }> }): Promise<Metadata> {
+export type CityProps = { params: Promise<{ city: string }> }
+
+export async function cityMetadata({ params }: CityProps, locale: Locale): Promise<Metadata> {
   const { city } = await params
   const cityData = getCityData(city)
 
   if (!cityData) notFound()
-  return pageMetadata(`/${cityData.slug}`, cityData.metaTitle, cityData.metaDescription)
+  return locale === "fr"
+    ? pageMetadata(`/${cityData.slug}`, locale, cityData.metaTitle, cityData.metaDescription)
+    : pageMetadata(`/${cityData.slug}`, locale, cityData.englishMetaTitle, cityData.englishMetaDescription)
 }
 
-export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
+export default async function CityPage({ params, locale }: CityProps & { locale: Locale }) {
   const { city } = await params
   const cityData = getCityData(city)
-  const locale = await getLocale()
   const t = getTranslation(locale)
 
   if (!cityData) {
     notFound()
   }
 
-  const location = locale === "en" ? cityData.displayName
-    : `${city === "rivenord" || city === "rivesud" ? "sur la" : "à"} ${cityData.displayName}`
-  const jsonLd = quoteService(cityData.displayName, `/${cityData.slug}`, locale === "en")
+  const shore = city === "rivenord" || city === "rivesud"
+  const location = locale === "en"
+    ? `${shore ? "on" : "in"} ${englishArea(cityData)}`
+    : `${shore ? "sur la" : "à"} ${cityData.displayName}`
+  const jsonLd = quoteService(locale === "fr" ? cityData.displayName : englishArea(cityData), `/${cityData.slug}`, locale)
   const otherCities = cityList.filter((c) => c.slug !== cityData.slug)
 
   return (
@@ -129,10 +134,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                     </div>
                   )}
                   <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-cyan-800 underline underline-offset-4">
-                    <Link href="/#modeles">
+                    <Link href={localizedPath("/#modeles", locale)}>
                       {locale === "fr" ? "Comparer les modèles de chauffe-eau" : "Compare water heater models"}
                     </Link>
-                    <Link href="/#verification">
+                    <Link href={localizedPath("/#verification", locale)}>
                       {locale === "fr" ? "Vérifier un installateur" : "Check an installer’s credentials"}
                     </Link>
                   </div>
@@ -151,11 +156,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               {otherCities.map((city) => (
                 <Link
                   key={city.slug}
-                  href={`/${city.slug}`}
+                  href={localizedPath(`/${city.slug}`, locale)}
                   className="bg-white hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-400 rounded-lg p-4 text-center transition-all hover:shadow-lg group"
                 >
                   <div className="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-cyan-600">
-                    {city.displayName}
+                    {locale === "fr" ? city.displayName : englishArea(city)}
                   </div>
                   {locale === "fr" && <div className="text-xs text-slate-500 mt-1">{city.region}</div>}
                 </Link>
@@ -195,7 +200,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 <h3 className="font-bold mb-3 text-white">{t.footer.partnersTitle}</h3>
                 <p className="text-sm text-slate-300 mb-4">{t.footer.partnersDesc}</p>
                 <a
-                  href="/partenaires"
+                  href={localizedPath("/partenaires", locale)}
                   className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-emerald-500/25 hover:scale-105"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -216,10 +221,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 <p className="text-xs text-slate-500 mt-1">{t.footer.disclaimer}</p>
               </div>
               <div className="flex items-center gap-4 text-sm">
-                <a href="/partenaires" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                <a href={localizedPath("/partenaires", locale)} className="text-cyan-400 hover:text-cyan-300 transition-colors">
                   {t.footer.partnerSpace}
                 </a>
-                <Link href="/" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                <Link href={localizedPath("/", locale)} className="text-cyan-400 hover:text-cyan-300 transition-colors">
                   {t.nav.home}
                 </Link>
               </div>

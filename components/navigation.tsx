@@ -2,14 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState, useTransition } from "react"
-import { setLocale } from "@/app/actions/setLocale"
+import { useState } from "react"
+import { localizedPath } from "@/lib/locale"
 import { getTranslation, type Locale } from "@/lib/translations"
 
 export default function Navigation({ locale }: { locale: Locale }) {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [isPending, startTransition] = useTransition()
   const t = getTranslation(locale)
 
   const navLinks = [
@@ -17,20 +16,33 @@ export default function Navigation({ locale }: { locale: Locale }) {
     { href: "/faq", label: t.nav.faq },
     { href: "/installation-composants", label: t.nav.installation },
     { href: "/partenaires", label: t.nav.partners },
-  ]
+  ].map(({ href, label }) => ({ href: localizedPath(href, locale), label }))
 
-  const handleLocaleChange = (newLocale: Locale) => {
-    startTransition(async () => {
-      await setLocale(newLocale)
-      window.location.reload()
-    })
-  }
+  const languageLinks = (mobile: boolean) => (["fr", "en"] as const).map((language) => (
+    <a
+      key={language}
+      lang={language}
+      hrefLang={`${language}-CA`}
+      href={localizedPath(pathname, language)}
+      aria-current={locale === language ? "page" : undefined}
+      onClick={(event) => {
+        // Retain campaign parameters and in-page destinations when switching languages.
+        event.currentTarget.search = window.location.search
+        event.currentTarget.hash = window.location.hash
+      }}
+      className={`px-3 rounded-md text-sm font-medium transition-all ${
+        mobile ? "flex-1 text-center py-2" : "py-1.5"
+      } ${locale === language ? "bg-cyan-500 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+    >
+      {mobile ? (language === "fr" ? "Français" : "English") : language.toUpperCase()}
+    </a>
+  ))
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href={localizedPath("/", locale)} className="flex items-center gap-2 group">
             <div className="flex items-center gap-2">
               <svg className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" viewBox="0 0 100 100" fill="none">
                 <rect x="30" y="15" width="40" height="70" rx="4" fill="#0891b2" />
@@ -47,7 +59,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -62,35 +74,15 @@ export default function Navigation({ locale }: { locale: Locale }) {
               </Link>
             ))}
             <div className="ml-2 flex items-center gap-1 border-l border-slate-300 pl-2">
-              <button
-                onClick={() => handleLocaleChange("fr")}
-                disabled={isPending}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-                  locale === "fr"
-                    ? "bg-cyan-500 text-white"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
-              >
-                FR
-              </button>
-              <button
-                onClick={() => handleLocaleChange("en")}
-                disabled={isPending}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-                  locale === "en"
-                    ? "bg-cyan-500 text-white"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
-              >
-                EN
-              </button>
+              {languageLinks(false)}
             </div>
           </div>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
-            aria-label="Toggle menu"
+            className="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
+            aria-label={locale === "fr" ? "Menu" : "Toggle menu"}
+            aria-expanded={mobileMenuOpen}
           >
             <svg className="w-6 h-6 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
@@ -104,7 +96,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
 
         {mobileMenuOpen && (
           <>
-            <div className="md:hidden border-t border-slate-200 py-2 space-y-1">
+            <div className="lg:hidden border-t border-slate-200 py-2 space-y-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -120,28 +112,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
                 </Link>
               ))}
               <div className="flex items-center gap-2 px-4 pt-2">
-                <button
-                  onClick={() => handleLocaleChange("fr")}
-                  disabled={isPending}
-                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-all ${
-                    locale === "fr"
-                      ? "bg-cyan-500 text-white"
-                      : "text-slate-600 bg-slate-100"
-                  }`}
-                >
-                  Français
-                </button>
-                <button
-                  onClick={() => handleLocaleChange("en")}
-                  disabled={isPending}
-                  className={`flex-1 px-3 py-2 rounded-md text-sm font-medium transition-all ${
-                    locale === "en"
-                      ? "bg-cyan-500 text-white"
-                      : "text-slate-600 bg-slate-100"
-                  }`}
-                >
-                  English
-                </button>
+                {languageLinks(true)}
               </div>
             </div>
             <div

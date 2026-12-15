@@ -1,12 +1,17 @@
-import { cookies } from "next/headers"
 import type { Locale } from "./translations"
 
-export async function getLocale(): Promise<Locale> {
-  const cookieStore = await cookies()
-  const locale = cookieStore.get("locale")?.value as Locale | undefined
-  return locale || "fr"
-}
+// French keeps its original URLs. City slugs and /faq are shared in both languages.
+const englishPaths = new Map([
+  ["/", "/en"],
+  ["/partenaires", "/en/partners"],
+  ["/installation-composants", "/en/installation-components"],
+  ["/merci", "/en/thank-you"],
+])
+const frenchPaths = new Map([...englishPaths].map(([fr, en]) => [en, fr]))
 
-export function getAlternateLocale(currentLocale: Locale): Locale {
-  return currentLocale === "fr" ? "en" : "fr"
+export function localizedPath(path: string, locale: Locale) {
+  const [pathname, fragment] = path.split("#")
+  const fr = frenchPaths.get(pathname) ?? pathname.replace(/^\/en\//, "/")
+  const translated = locale === "fr" ? fr : englishPaths.get(fr) ?? `/en${fr}`
+  return fragment ? `${translated}#${fragment}` : translated
 }

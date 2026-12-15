@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { getTranslation } from "@/lib/translations"
+import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
 import { Input } from "@/components/ui/input"
 import { 
@@ -128,7 +129,7 @@ export default function LeadForm() {
       }
       
       // Redirect immediately after successful submission
-      window.location.href = "/merci"
+      window.location.href = localizedPath("/merci", locale)
     } catch (err) {
       setError(
         err instanceof Error
@@ -160,7 +161,7 @@ export default function LeadForm() {
           </span>
           <span className="text-xs text-slate-500 flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-600" />
-            <span className="hidden sm:inline">{t.wizard.trust}</span>
+            <span>{t.wizard.trust}</span>
           </span>
         </div>
         <div className="w-full h-2 sm:h-3 bg-slate-200 rounded-full overflow-hidden">
@@ -327,7 +328,7 @@ export default function LeadForm() {
             >
               <Flame className="w-14 h-14 mx-auto mb-4 text-cyan-600" />
               <h3 className="text-2xl font-bold text-slate-800 mb-2">40 Gal</h3>
-              <p className="text-sm text-slate-600">{locale === "fr" ? "2-3 personnes" : "2-3 people"}</p>
+              <p className="text-sm text-slate-600">{locale === "fr" ? "Usage modéré" : "Moderate use"}</p>
             </button>
 
             <button
@@ -344,7 +345,7 @@ export default function LeadForm() {
             >
               <Flame className="w-16 h-16 mx-auto mb-4 text-cyan-600" />
               <h3 className="text-2xl font-bold text-slate-800 mb-2">60 Gal</h3>
-              <p className="text-sm text-slate-600">{locale === "fr" ? "4-6 personnes" : "4-6 people"}</p>
+              <p className="text-sm text-slate-600">{locale === "fr" ? "Usage plus fréquent" : "Higher demand"}</p>
             </button>
 
             <button
@@ -561,8 +562,8 @@ export default function LeadForm() {
 
           <p className="text-sm text-slate-600">
             {locale === "fr"
-              ? "Vos coordonnées et les détails du projet sont transmis à Chauffe-Eau SOS pour traiter votre demande. L’envoi du formulaire ne confirme pas un rendez-vous."
-              : "Your contact and project details are sent to Chauffe-Eau SOS to process your request. Submitting this form does not confirm an appointment."}
+              ? "RemplacementChauffeEau.ca transmet vos coordonnées et les détails du projet à Chauffe-Eau SOS, une entreprise de plomberie partenaire, pour préparer une soumission. Cette demande gratuite ne vous engage à rien et ne confirme pas un rendez-vous."
+              : "RemplacementChauffeEau.ca sends your contact and project details to Chauffe-Eau SOS, a plumbing partner, to prepare a quote. Your free request does not book an appointment or commit you to any work."}
           </p>
 
           {error && (

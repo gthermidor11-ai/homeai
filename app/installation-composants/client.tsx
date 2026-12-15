@@ -3,6 +3,7 @@
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
+import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
 import { getTranslation } from "@/lib/translations"
 
@@ -129,9 +130,9 @@ export default function InstallationComposantsClient() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-cyan-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200">
         <div className="container mx-auto px-4 py-3">
-          <Link href="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-cyan-600 transition-colors text-sm">
+          <Link href={localizedPath("/", locale)} className="inline-flex items-center gap-2 text-slate-600 hover:text-cyan-600 transition-colors text-sm">
             <ArrowLeft className="w-4 h-4" />
             <span className="font-medium">{c.backHome}</span>
           </Link>
@@ -224,7 +225,7 @@ export default function InstallationComposantsClient() {
           <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-2xl p-6 md:p-8 text-white shadow-2xl">
             <h2 className="text-xl md:text-2xl font-bold mb-3">{c.ctaTitle}</h2>
             <p className="text-cyan-50 mb-4 text-base">{c.ctaDesc}</p>
-            <Link href="/#soumission" className="inline-block bg-white text-cyan-600 px-6 py-3 rounded-lg font-bold text-base hover:bg-cyan-50 transition-all shadow-lg hover:scale-105">
+            <Link href={localizedPath("/#soumission", locale)} className="inline-block bg-white text-cyan-600 px-6 py-3 rounded-lg font-bold text-base hover:bg-cyan-50 transition-all shadow-lg hover:scale-105">
               {c.ctaButton}
             </Link>
           </div>
@@ -241,17 +242,16 @@ export default function InstallationComposantsClient() {
             <div>
               <h3 className="font-bold mb-3 text-white">{c.usefulLinks}</h3>
               <ul className="text-sm text-slate-300 space-y-1">
-                <li><Link href="/" className="hover:text-cyan-400 transition-colors">{t.nav.home}</Link></li>
-                <li><Link href="/faq" className="hover:text-cyan-400 transition-colors">{t.nav.faq}</Link></li>
-                <li><Link href="/partenaires" className="hover:text-cyan-400 transition-colors">{t.footer.becomePartner}</Link></li>
+                <li><Link href={localizedPath("/", locale)} className="hover:text-cyan-400 transition-colors">{t.nav.home}</Link></li>
+                <li><Link href={localizedPath("/faq", locale)} className="hover:text-cyan-400 transition-colors">{t.nav.faq}</Link></li>
+                <li><Link href={localizedPath("/partenaires", locale)} className="hover:text-cyan-400 transition-colors">{t.footer.becomePartner}</Link></li>
               </ul>
             </div>
             <div>
               <h3 className="font-bold mb-3 text-white">{c.regions}</h3>
               <ul className="text-sm text-slate-300 space-y-1">
-                <li>Montréal {locale === "fr" ? "et" : "and"} Rive-Sud</li>
-                <li>Laval {locale === "fr" ? "et" : "and"} Rive-Nord</li>
-                <li>{locale === "fr" ? "Ville de Québec" : "Quebec City"}</li>
+                <li>{locale === "fr" ? "Montréal et Rive-Sud" : "Montreal and the South Shore"}</li>
+                <li>{locale === "fr" ? "Laval et Rive-Nord" : "Laval and the North Shore"}</li>
               </ul>
             </div>
             <div>

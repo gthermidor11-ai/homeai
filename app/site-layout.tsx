@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Navigation from "@/components/navigation"
-import { getLocale } from "@/lib/locale"
+import type { Locale } from "@/lib/translations"
 import { LocaleProvider } from "@/lib/locale-context"
 import Script from "next/script"
 import { siteName, siteUrl, websiteSchema } from "@/lib/seo"
@@ -58,12 +58,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  const locale = await getLocale()
+export function SiteLayout({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const htmlLang = locale === "fr" ? "fr-CA" : "en-CA"
 
   return (
@@ -81,7 +76,7 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
       <body className={`font-sans antialiased`}>
-        <LocaleProvider initialLocale={locale}>
+        <LocaleProvider locale={locale}>
           <Navigation locale={locale} />
           {children}
           <Analytics />

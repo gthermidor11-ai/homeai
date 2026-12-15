@@ -4,6 +4,7 @@ import Accordion from "@/components/accordion"
 import Link from "next/link"
 import ChatWidget from "@/components/chat-widget"
 import { MessageCircle } from "lucide-react"
+import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
 import { getTranslation } from "@/lib/translations"
 
@@ -23,8 +24,7 @@ export default function FAQClient() {
             <li>la puissance des éléments</li>
             <li>le numéro de série</li>
           </ul>
-          <p className="mb-3">À noter : les compagnies d'assurance exigent la date d'installation, qui peut différer de la date de fabrication.</p>
-          <p>Si vous avez de la difficulté à lire l'étiquette, vous pouvez en discuter avec Jade via le clavardage sur cette page.</p>
+          <p>Si votre assureur demande la date d’installation, consultez la facture de l’installateur. Cette date peut différer de la date de fabrication.</p>
         </>
       ),
     },
@@ -37,7 +37,7 @@ export default function FAQClient() {
           <p className="mb-3">Un chauffe-eau de 60 gallons est recommandé pour les familles de trois personnes ou plus, ou si vous possédez une grande baignoire ou un spa.</p>
           <p>
             Pour confirmer la capacité adaptée,{" "}
-            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               préparez une demande de soumission
             </Link>{" "}
             et comparez ce que chaque installateur propose.
@@ -59,8 +59,7 @@ export default function FAQClient() {
             <li>the element power</li>
             <li>the serial number</li>
           </ul>
-          <p className="mb-3">Note: Insurance companies require the installation date, which may differ from the manufacturing date.</p>
-          <p>If you have difficulty reading the label, you can discuss it with Jade using the chat on this page.</p>
+          <p>If your insurer asks for the installation date, check the installer’s invoice. It may differ from the manufacturing date.</p>
         </>
       ),
     },
@@ -73,7 +72,7 @@ export default function FAQClient() {
           <p className="mb-3">A 60-gallon water heater is recommended for families of three or more, or if you have a large bathtub or spa.</p>
           <p>
             To confirm the right capacity,{" "}
-            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               submit a quote request
             </Link>{" "}
             and compare what each installer proposes.
@@ -89,26 +88,30 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Indiquez le type de travaux, la capacité du réservoir et votre secteur dans le formulaire de l&apos;accueil (
-            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              demander une soumission
-            </Link>
-            ), puis vos coordonnées.
+            Dans le{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              formulaire de soumission
+            </Link>, indiquez le type de travaux, la capacité du réservoir et votre secteur, puis vos coordonnées.
           </p>
-          <p>La plateforme facilite la mise en relation avec des installateurs; les travaux sont réalisés par les installateurs.</p>
+          <p>Le site vous aide à trouver un installateur dans le Grand Montréal. C’est avec lui que vous convenez des travaux.</p>
         </>
       ),
     },
     {
-      question: "Comment choisir un installateur?",
+      question: "Dois-je accepter une soumission?",
+      answer: "Non. La demande est gratuite et sans engagement. Vous pouvez refuser toutes les offres sans frais. L’envoi du formulaire ne réserve pas de rendez-vous.",
+    },
+    {
+      question: "Comment les installateurs sont-ils vérifiés?",
       answer: (
         <>
+          <p className="mb-3">Nous vérifions la licence de la Régie du bâtiment du Québec (RBQ) et l’adhésion à la Corporation des maîtres mécaniciens en tuyauterie du Québec (CMMTQ) de chaque installateur partenaire avant de lui transmettre une demande.</p>
           <p className="mb-3">
             Avant de vous engager, demandez le nom légal de l&apos;entreprise et son numéro de licence. Vérifiez que la licence couvre les travaux proposés et que le nom sur le contrat correspond au registre.
           </p>
           <p>
             Les étapes et liens utiles sont résumés sur l&apos;accueil dans la section{" "}
-            <Link href="/#verification" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+            <Link href={localizedPath("/#verification", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               vérification d&apos;un installateur
             </Link>
             .
@@ -121,10 +124,10 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Reliez chaque poste au même périmètre : modèle proposé, main-d&apos;œuvre, raccordements et retrait de l&apos;ancien appareil, selon ce qui est inscrit dans la soumission.
+            Vérifiez si chaque soumission couvre le même modèle, la main-d’œuvre, les raccordements et le retrait de l’ancien appareil.
           </p>
           <p className="mb-3">
-            Vérifiez le prix total, la date des travaux et les garanties avant de choisir, comme indiqué sur l&apos;accueil.
+            Demandez le prix total et la date des travaux par écrit.
           </p>
           <p>Distinguez la garantie du fabricant sur l&apos;équipement de celle sur la main-d&apos;œuvre offerte par l&apos;installateur.</p>
         </>
@@ -138,26 +141,31 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            On the home page form (
-            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              request a quote
-            </Link>
-            ), indicate the type of work, tank capacity and your area, then your contact details.
+            Use the{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              quote form
+            </Link>{" "}
+            to describe the work, tank capacity and your area. Enter your contact details in the last step.
           </p>
-          <p>The platform connects you with installers; installers carry out the work.</p>
+          <p>The site helps you find an installer in Greater Montreal. You agree on the work directly with the installer.</p>
         </>
       ),
     },
     {
-      question: "How do I choose an installer?",
+      question: "Do I have to accept a quote?",
+      answer: "No. Requesting a quote is free, and you can decline all offers without a fee. Submitting the form does not book an appointment.",
+    },
+    {
+      question: "How are installers verified?",
       answer: (
         <>
+          <p className="mb-3">Before sharing a request with a partner installer, we check their licence with the Régie du bâtiment du Québec (RBQ) and their membership in the Corporation des maîtres mécaniciens en tuyauterie du Québec (CMMTQ).</p>
           <p className="mb-3">
             Before committing, ask for the company&apos;s legal name and licence number. Confirm the licence covers the proposed work and that the name on the contract matches the registry.
           </p>
           <p>
             Steps and helpful links are on the home page under{" "}
-            <Link href="/#verification" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+            <Link href={localizedPath("/#verification", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               checking an installer
             </Link>
             .
@@ -170,10 +178,10 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Line up the same scope in each quote: proposed model, labour, connections and removal of the old unit, as written in that quote.
+            Check whether each quote covers the same model, labour, connections and removal of the old tank.
           </p>
           <p className="mb-3">
-            Check the total price, installation date and warranties before choosing, as described on the home page.
+            Ask for the total price and installation date in writing.
           </p>
           <p>Separate the manufacturer&apos;s equipment warranty from the installer&apos;s labour warranty.</p>
         </>
@@ -294,11 +302,11 @@ export default function FAQClient() {
       <header className="py-4 border-b border-slate-200 bg-white/80 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
-            <Link href="/" className="text-slate-800 font-bold text-lg hover:text-cyan-600 transition-colors">
+            <Link href={localizedPath("/", locale)} className="text-slate-800 font-bold text-lg hover:text-cyan-600 transition-colors">
               RemplacementChauffeEau.ca
             </Link>
             <Link
-              href="/"
+              href={localizedPath("/", locale)}
               className="text-sm text-cyan-600 hover:text-cyan-700 font-medium transition-colors flex items-center gap-1"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -383,7 +391,7 @@ export default function FAQClient() {
                 : "Request a quote from a local installer. For an active leak, contact an emergency plumbing service directly."}
             </p>
             <Link
-              href="/#soumission"
+              href={localizedPath("/#soumission", locale)}
               className="inline-flex items-center gap-2 bg-white text-cyan-600 px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
               {locale === "fr" ? "Demander une soumission" : "Request a quote"}
@@ -426,17 +434,17 @@ export default function FAQClient() {
               <h3 className="font-bold mb-3 text-white">{locale === "fr" ? "Liens Rapides" : "Quick Links"}</h3>
               <ul className="text-sm text-slate-300 space-y-1">
                 <li>
-                  <Link href="/" className="hover:text-cyan-400 transition-colors">
+                  <Link href={localizedPath("/", locale)} className="hover:text-cyan-400 transition-colors">
                     {t.nav.home}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq" className="hover:text-cyan-400 transition-colors">
+                  <Link href={localizedPath("/faq", locale)} className="hover:text-cyan-400 transition-colors">
                     {t.nav.faq}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/partenaires" className="hover:text-cyan-400 transition-colors">
+                  <Link href={localizedPath("/partenaires", locale)} className="hover:text-cyan-400 transition-colors">
                     {t.footer.becomePartner}
                   </Link>
                 </li>

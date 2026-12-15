@@ -5,6 +5,8 @@ import type React from "react"
 import { useState, useRef, useEffect } from "react"
 import { X, Send, MessageCircle } from "lucide-react"
 import Link from "next/link"
+import { localizedPath } from "@/lib/locale"
+import { useLocale } from "@/lib/locale-context"
 
 interface Message {
   role: "user" | "assistant"
@@ -12,6 +14,8 @@ interface Message {
 }
 
 export default function ChatWidget() {
+  const { locale } = useLocale()
+  const prompt = locale === "fr" ? "Poser une question" : "Ask a question in French"
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -79,16 +83,17 @@ export default function ChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
+          aria-label={prompt}
           className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-cyan-600 text-white p-3 sm:p-4 rounded-full shadow-lg hover:bg-cyan-700 transition-all hover:scale-110 flex items-center gap-2"
         >
           <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
-          <span className="hidden sm:inline font-medium">Poser une question</span>
+          <span className="hidden sm:inline font-medium">{prompt}</span>
         </button>
       )}
 
       {/* Chat Modal */}
       {isOpen && (
-        <div className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto z-50 w-full sm:max-w-md sm:mx-0">
+        <div lang="fr-CA" className="fixed bottom-0 right-0 left-0 sm:bottom-4 sm:right-4 sm:left-auto z-50 w-full sm:max-w-md sm:mx-0">
           <div
             className="bg-white rounded-t-lg sm:rounded-lg shadow-2xl border border-slate-200 flex flex-col"
             style={{ height: "calc(100vh - 60px)", maxHeight: "600px" }}
@@ -143,10 +148,11 @@ export default function ChatWidget() {
             {/* CTA Banner */}
             <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-t border-amber-200 p-2.5 sm:p-3">
               <Link
-                href="/"
+                href={localizedPath("/#soumission", locale)}
+                lang={locale}
                 className="block w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm hover:from-amber-600 hover:to-orange-600 transition-all shadow-md hover:shadow-lg"
               >
-                Contactez-nous pour une soumission
+                {locale === "fr" ? "Contactez-nous pour une soumission" : "Request a quote"}
               </Link>
             </div>
 

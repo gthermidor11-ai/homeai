@@ -6,6 +6,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { CheckCircle2, LockOpen, TrendingUp, ShieldCheck, Phone } from "lucide-react"
 import { getTranslation } from "@/lib/translations"
+import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
 
 export default function ThankYouClient() {
@@ -181,7 +182,7 @@ export default function ThankYouClient() {
           {/* Back to Home Link */}
           <div className="text-center mt-4 sm:mt-6">
             <Link
-              href="/"
+              href={localizedPath("/", locale)}
               className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 font-semibold transition-colors text-sm"
             >
               {locale === "fr" ? "← Retour à l'accueil" : "← Back to home"}

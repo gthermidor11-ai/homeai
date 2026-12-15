@@ -1,19 +1,10 @@
 import PartnerForm from "@/components/partner-form"
 import { CheckCircle, Users, TrendingUp, Shield, Zap, DollarSign, MapPin } from "lucide-react"
 import Link from "next/link"
-import { getLocale } from "@/lib/locale"
-import { getTranslation } from "@/lib/translations"
-import { pageMetadata } from "@/lib/seo"
+import { localizedPath } from "@/lib/locale"
+import type { Locale } from "@/lib/translations"
 
-export const metadata = pageMetadata(
-  "/partenaires",
-  "Installateurs de chauffe-eau | Devenir partenaire",
-  "Recevez des demandes de soumission pour des chauffe-eau dans le Grand Montréal. Découvrez le fonctionnement du réseau et les modalités de participation.",
-)
-
-export default async function PartenairesPage() {
-  const locale = await getLocale()
-  const t = getTranslation(locale)
+export default function PartenairesPage({ locale }: { locale: Locale }) {
 
   const content = {
     fr: {
@@ -117,7 +108,7 @@ export default async function PartenairesPage() {
       <header className="py-3 border-b border-white/10 bg-black/30 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href={localizedPath("/", locale)} className="flex items-center gap-2">
               <div className="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
@@ -125,7 +116,7 @@ export default async function PartenairesPage() {
               </div>
               <span className="text-white font-bold">RemplacementChauffeEau.ca</span>
             </Link>
-            <Link href="/" className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+            <Link href={localizedPath("/", locale)} className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
               {c.backToSite}
             </Link>
           </div>

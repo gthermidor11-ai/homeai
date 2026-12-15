@@ -28,6 +28,7 @@ function AccordionItem({ question, answer, isOpen, onClick }: AccordionItemProps
         />
       </button>
       <div
+        inert={!isOpen}
         className={`overflow-hidden transition-all duration-200 ${
           isOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"
         }`}

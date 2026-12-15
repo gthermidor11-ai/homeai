@@ -1,17 +1,11 @@
+import { cityList, englishArea } from "@/lib/city-data"
 import LeadForm from "@/components/lead-form"
 import ProductInsights from "@/components/product-insights"
-import { pageMetadata, quoteService } from "@/lib/seo"
-import { getLocale } from "@/lib/locale"
-import { getTranslation } from "@/lib/translations"
+import { quoteService } from "@/lib/seo"
+import { localizedPath } from "@/lib/locale"
+import { getTranslation, type Locale } from "@/lib/translations"
 
-export const metadata = pageMetadata(
-  "/",
-  "Remplacement de chauffe-eau | Soumissions dans le Grand Montréal",
-  "Demandez une soumission gratuite pour remplacer votre chauffe-eau dans le Grand Montréal. Comparez les prix installés, les garanties et les délais.",
-)
-
-export default async function HomePage() {
-  const locale = await getLocale()
+export default function HomePage({ locale }: { locale: Locale }) {
   const t = getTranslation(locale)
 
   return (
@@ -19,7 +13,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(quoteService(locale === "fr" ? "Grand Montréal" : "Greater Montreal", "/", locale === "en")),
+          __html: JSON.stringify(quoteService(locale === "fr" ? "Grand Montréal" : "Greater Montreal", "/", locale)),
         }}
       />
       <div className="bg-slate-50 relative">
@@ -89,81 +83,13 @@ export default async function HomePage() {
               <div>
                 <h3 className="font-bold mb-3 text-white">{t.footer.regions}</h3>
                 <ul className="text-sm text-slate-300 space-y-1">
-                  <li>
-                    <a href="/laval" className="hover:text-cyan-400 transition-colors underline">
-                      Laval
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/montreal" className="hover:text-cyan-400 transition-colors underline">
-                      Montréal
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/rivesud" className="hover:text-cyan-400 transition-colors underline">
-                      Rive-Sud
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/rivenord" className="hover:text-cyan-400 transition-colors underline">
-                      Rive-Nord
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/longueuil" className="hover:text-cyan-400 transition-colors underline">
-                      Longueuil
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/brossard" className="hover:text-cyan-400 transition-colors underline">
-                      Brossard
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/terrebonne" className="hover:text-cyan-400 transition-colors underline">
-                      Terrebonne
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/blainville" className="hover:text-cyan-400 transition-colors underline">
-                      Blainville
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/mirabel" className="hover:text-cyan-400 transition-colors underline">
-                      Mirabel
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/steustache" className="hover:text-cyan-400 transition-colors underline">
-                      St-Eustache
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/stjerome" className="hover:text-cyan-400 transition-colors underline">
-                      St-Jérôme
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/stsauveur" className="hover:text-cyan-400 transition-colors underline">
-                      St-Sauveur
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/chateauguay" className="hover:text-cyan-400 transition-colors underline">
-                      Châteauguay
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/stjean" className="hover:text-cyan-400 transition-colors underline">
-                      St-Jean-sur-Richelieu
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/repentigny" className="hover:text-cyan-400 transition-colors underline">
-                      Repentigny
-                    </a>
-                  </li>
+                  {cityList.map((city) => (
+                    <li key={city.slug}>
+                      <a href={localizedPath(`/${city.slug}`, locale)} className="hover:text-cyan-400 transition-colors underline">
+                        {locale === "fr" ? city.name : englishArea(city)}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div>
@@ -180,7 +106,7 @@ export default async function HomePage() {
                 <h3 className="font-bold mb-3 text-white">{t.footer.partnersTitle}</h3>
                 <p className="text-sm text-slate-300 mb-4">{t.footer.partnersDesc}</p>
                 <a
-                  href="/partenaires"
+                  href={localizedPath("/partenaires", locale)}
                   className="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg hover:shadow-emerald-500/25 hover:scale-105"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -201,7 +127,7 @@ export default async function HomePage() {
                 <p className="text-xs text-slate-500 mt-1">{t.footer.disclaimer}</p>
               </div>
               <div className="flex items-center gap-4 text-sm">
-                <a href="/partenaires" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+                <a href={localizedPath("/partenaires", locale)} className="text-cyan-400 hover:text-cyan-300 transition-colors">
                   {t.footer.partnerSpace}
                 </a>
               </div>

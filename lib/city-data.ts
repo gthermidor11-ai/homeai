@@ -335,6 +335,13 @@ export const cityData: Record<string, CityData> = {
 
 export const cityList = Object.values(cityData)
 
+export function englishArea(city: CityData): string {
+  if (city.slug === "montreal") return "Montreal"
+  if (city.slug === "rivenord") return "Montreal’s North Shore"
+  if (city.slug === "rivesud") return "Montreal’s South Shore"
+  return city.name
+}
+
 export function getCityData(slug: string): CityData | undefined {
   return Object.hasOwn(cityData, slug) ? cityData[slug] : undefined
 }
