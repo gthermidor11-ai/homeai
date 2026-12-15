@@ -24,7 +24,7 @@ export default function FAQClient() {
             <li>le numéro de série</li>
           </ul>
           <p className="mb-3">À noter : les compagnies d'assurance exigent la date d'installation, qui peut différer de la date de fabrication.</p>
-          <p>Si vous avez de la difficulté à lire l'étiquette, nos conseillers peuvent vous aider.</p>
+          <p>Si vous avez de la difficulté à lire l'étiquette, vous pouvez en discuter avec Jade via le clavardage sur cette page.</p>
         </>
       ),
     },
@@ -35,7 +35,13 @@ export default function FAQClient() {
           <p className="mb-3">Le choix de la capacité dépend principalement du nombre d'occupants et de vos habitudes de consommation.</p>
           <p className="mb-3">Un chauffe-eau de 40 gallons convient généralement aux logements occupés par une ou deux personnes, ou aux petits espaces avec une utilisation modérée.</p>
           <p className="mb-3">Un chauffe-eau de 60 gallons est recommandé pour les familles de trois personnes ou plus, ou si vous possédez une grande baignoire ou un spa.</p>
-          <p>Nos spécialistes peuvent vous aider à choisir le modèle le mieux adapté à votre situation.</p>
+          <p>
+            Pour confirmer la capacité adaptée,{" "}
+            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              préparez une demande de soumission
+            </Link>{" "}
+            et comparez ce que chaque installateur propose.
+          </p>
         </>
       ),
     },
@@ -54,7 +60,7 @@ export default function FAQClient() {
             <li>the serial number</li>
           </ul>
           <p className="mb-3">Note: Insurance companies require the installation date, which may differ from the manufacturing date.</p>
-          <p>If you have difficulty reading the label, our advisors can help you.</p>
+          <p>If you have difficulty reading the label, you can discuss it with Jade using the chat on this page.</p>
         </>
       ),
     },
@@ -65,7 +71,111 @@ export default function FAQClient() {
           <p className="mb-3">The choice of capacity depends mainly on the number of occupants and your consumption habits.</p>
           <p className="mb-3">A 40-gallon water heater is generally suitable for homes occupied by one or two people, or small spaces with moderate use.</p>
           <p className="mb-3">A 60-gallon water heater is recommended for families of three or more, or if you have a large bathtub or spa.</p>
-          <p>Our specialists can help you choose the model best suited to your situation.</p>
+          <p>
+            To confirm the right capacity,{" "}
+            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              submit a quote request
+            </Link>{" "}
+            and compare what each installer proposes.
+          </p>
+        </>
+      ),
+    },
+  ]
+
+  const faqSoumissionFr = [
+    {
+      question: "Comment demander une soumission sur le site?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Indiquez le type de travaux, la capacité du réservoir et votre secteur dans le formulaire de l&apos;accueil (
+            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              demander une soumission
+            </Link>
+            ), puis vos coordonnées.
+          </p>
+          <p>La plateforme facilite la mise en relation avec des installateurs; les travaux sont réalisés par les installateurs.</p>
+        </>
+      ),
+    },
+    {
+      question: "Comment choisir un installateur?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Avant de vous engager, demandez le nom légal de l&apos;entreprise et son numéro de licence. Vérifiez que la licence couvre les travaux proposés et que le nom sur le contrat correspond au registre.
+          </p>
+          <p>
+            Les étapes et liens utiles sont résumés sur l&apos;accueil dans la section{" "}
+            <Link href="/#verification" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              vérification d&apos;un installateur
+            </Link>
+            .
+          </p>
+        </>
+      ),
+    },
+    {
+      question: "Que comparer dans les soumissions (travaux et garanties)?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Reliez chaque poste au même périmètre : modèle proposé, main-d&apos;œuvre, raccordements et retrait de l&apos;ancien appareil, selon ce qui est inscrit dans la soumission.
+          </p>
+          <p className="mb-3">
+            Vérifiez le prix total, la date des travaux et les garanties avant de choisir, comme indiqué sur l&apos;accueil.
+          </p>
+          <p>Distinguez la garantie du fabricant sur l&apos;équipement de celle sur la main-d&apos;œuvre offerte par l&apos;installateur.</p>
+        </>
+      ),
+    },
+  ]
+
+  const faqSoumissionEn = [
+    {
+      question: "How do I request a quote on this site?",
+      answer: (
+        <>
+          <p className="mb-3">
+            On the home page form (
+            <Link href="/#soumission" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              request a quote
+            </Link>
+            ), indicate the type of work, tank capacity and your area, then your contact details.
+          </p>
+          <p>The platform connects you with installers; installers carry out the work.</p>
+        </>
+      ),
+    },
+    {
+      question: "How do I choose an installer?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Before committing, ask for the company&apos;s legal name and licence number. Confirm the licence covers the proposed work and that the name on the contract matches the registry.
+          </p>
+          <p>
+            Steps and helpful links are on the home page under{" "}
+            <Link href="/#verification" className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              checking an installer
+            </Link>
+            .
+          </p>
+        </>
+      ),
+    },
+    {
+      question: "What should I compare in quotes (scope and warranties)?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Line up the same scope in each quote: proposed model, labour, connections and removal of the old unit, as written in that quote.
+          </p>
+          <p className="mb-3">
+            Check the total price, installation date and warranties before choosing, as described on the home page.
+          </p>
+          <p>Separate the manufacturer&apos;s equipment warranty from the installer&apos;s labour warranty.</p>
         </>
       ),
     },
@@ -176,6 +286,7 @@ export default function FAQClient() {
   ]
 
   const faqChoix = locale === "fr" ? faqChoixFr : faqChoixEn
+  const faqSoumission = locale === "fr" ? faqSoumissionFr : faqSoumissionEn
   const faqProblemes = locale === "fr" ? faqProblemesFr : faqProblemesEn
 
   return (
@@ -226,6 +337,13 @@ export default function FAQClient() {
                 {locale === "fr" ? "Choix du chauffe-eau" : "Choosing a Water Heater"}
               </h2>
               <Accordion items={faqChoix} />
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800 mb-6 pb-3 border-b-2 border-cyan-500">
+                {locale === "fr" ? "Soumissions et installateurs" : "Quotes and installers"}
+              </h2>
+              <Accordion items={faqSoumission} />
             </div>
 
             <div>
