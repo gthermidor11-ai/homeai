@@ -123,6 +123,14 @@ indexing and non-brand clicks after release.
 - For browser checks, intercept the lead API and stub analytics. Verify an error
   leaves the form retryable and that a successful retry triggers one event.
 
+### 10. Follow-up promises
+- Contact within 24 hours by phone or email is guaranteed after a request.
+  That promise appears on landings, the guide, FAQ, thank-you pages and the
+  confirmation email. It does not mean quotes or a visit arrive within 24 hours.
+- Confirmation email keeps a bilingual recap and removes the buy-vs-rent upsell.
+- FAQ chat answers residential electric questions in French, escalates active
+  leaks to emergency plumbing and does not present the platform as an installer.
+
 ## After release
 
 ### 1. Submit to Google Search Console

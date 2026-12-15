@@ -107,11 +107,14 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     const organization = nodes.find((node) => node["@type"] === "Organization")
     assert.equal(organization?.name, "RemplacementChauffeEau.ca", pathname)
     assert.ok(organization["@id"], pathname)
+    assert.match(html, new RegExp(`property="og:image" content="${site}/share-${lang}\\.jpg"`))
     if (pair.fr === "/faq") {
       assert.match(text, lang === "fr" ? /Puis-je refuser toutes les offres/ : /Can I decline all offers/)
       assert.match(text, lang === "fr" ? /Quel âge a votre chauffe-eau\? Est-ce qu’il coule/ : /How old is your water heater\? Is it leaking/)
+      assert.match(text, lang === "fr" ? /Quand va-t-on me contacter/ : /How soon will I hear back/)
       assert.match(text, /RBQ.*CMMTQ/s)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
+      assert.match(title, lang === "fr" ? /électrique/i : /electric water heater/i)
     }
     if (pair.fr === "/partenaires") continue
     const comparison = lang === "fr" ? /jusqu’à 3 soumissions gratuites/i : /up to 3 free quotes/i
@@ -166,6 +169,11 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       const base = lang === "en" ? "/en" : "/"
       assert.ok(html.includes(`href="${base}#modeles"`) && html.includes(`href="${base}#verification"`))
       assert.doesNotMatch(text, /Giant Expert Plus, fabriqués|Tableau Comparatif/)
+      assert.match(text, /Giant Expert Plus/)
+    }
+    if (pair.fr === "/") {
+      assert.match(text, lang === "fr" ? /On vous contacte par téléphone ou par courriel dans les 24 heures/ : /We’ll contact you by phone or email within 24 hours/)
+      assert.match(html, /docs\.bradfordwhite\.com|giantinc\.com|rheem\.ca/)
     }
     if (lang === "en") {
       assert.match(text, /What service do you need/)
