@@ -21,7 +21,7 @@ export default function ChatWidget() {
     {
       role: "assistant",
       content:
-        "Bonjour! Je peux répondre à vos questions sur les chauffe-eau résidentiels. Comment puis-je vous aider?",
+        "Bonjour! Je réponds en français aux questions sur les chauffe-eau électriques résidentiels dans le Grand Montréal (FAQ publique : choix, soumissions, problèmes courants).\n\nRemplacementChauffeEau.ca est une plateforme de mise en relation, pas le plombier sur place. En cas de fuite active, appelez un service de plomberie d’urgence.",
     },
   ])
   const [input, setInput] = useState("")
@@ -152,7 +152,9 @@ export default function ChatWidget() {
                 lang={locale}
                 className="block w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm hover:from-amber-600 hover:to-orange-600 transition-all shadow-md hover:shadow-lg"
               >
-                {locale === "fr" ? "Comparer jusqu’à 3 soumissions gratuites" : "Compare up to 3 free quotes"}
+                {locale === "fr"
+                  ? "Comparer jusqu’à 3 soumissions gratuites (selon disponibilités)"
+                  : "Compare up to 3 free quotes (availability varies)"}
               </Link>
             </div>
 
