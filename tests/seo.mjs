@@ -186,7 +186,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.equal(services.length, 1)
     assert.equal(services[0].url, url)
     assert.equal(services[0].provider["@id"], organization["@id"])
-    assert.match(text, lang === "fr" ? /Étape 1 sur 6/ : /Step 1 of 6/)
+    assert.match(text, lang === "fr" ? /Étape 1 sur 3/ : /Step 1 of 3/)
     assert.match(text, lang === "fr" ? /Sans engagement/ : /No obligation/)
     assert.match(text, /RBQ.*CMMTQ/s)
     if (pair.fr !== "/") {

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     const quoteDate = formatDate()
 
     const capacityLabel = capacity || "Non spécifiée"
-    const brandLabel = brand || "Giant"
+    const brandLabel = brand || "Non spécifiée"
     // Older forms may still submit "Installation" or "Urgence".
     const service = workType === "Nouvelle installation" || workType === "Remplacement" || workType === "Réparation"
       ? workType
