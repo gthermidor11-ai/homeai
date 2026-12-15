@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
 import QuoteHeading from "@/components/quote-heading"
 import QuotePhoto from "@/components/quote-photo"
+import PageTrail from "@/components/page-trail"
 import { englishArea, getCityData, getAllCitySlugs } from "@/lib/city-data"
 import { serviceAreas } from "@/lib/service-areas"
 import ServiceAreaDirectory from "@/components/service-area-directory"
@@ -44,6 +45,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
     : `${shore ? "sur la" : "à"} ${cityData.displayName}`
   const jsonLd = quoteService(locale === "fr" ? cityData.displayName : englishArea(cityData), `/${cityData.slug}`, locale)
   const regions = serviceAreas(locale)
+  const region = regions.find(({ areas }) => areas.some(({ slug }) => slug === city))
 
   return (
     <>
@@ -53,6 +55,11 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
         <div className="relative z-10 min-h-screen flex flex-col">
           <main className="flex-1 flex items-center py-4 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl">
+              <PageTrail
+                locale={locale}
+                current={{ path: `/${cityData.slug}`, name: locale === "fr" ? cityData.displayName : englishArea(cityData) }}
+                parent={region?.hub && region.hub !== city ? { path: `/${region.hub}`, name: region.name } : undefined}
+              />
               <QuoteHeading locale={locale} location={location} />
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
@@ -64,7 +71,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
               </div>
 
               <div className="mt-6 sm:mt-8 max-w-5xl mx-auto space-y-6">
-                <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-xl shadow-xl p-6 sm:p-8">
+                <div className="bg-gradient-to-r from-cyan-800 to-cyan-900 text-white rounded-xl shadow-xl p-6 sm:p-8">
                   <div className="flex flex-col md:flex-row items-center gap-6">
                     <div className="flex-shrink-0">
                       <div className="bg-white/20 backdrop-blur-sm rounded-full p-4">
@@ -88,6 +95,9 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
                       <p className="text-cyan-50 text-base sm:text-lg leading-relaxed">
                         {t.hero.compareDesc}
                       </p>
+                      <Link className="mt-3 inline-block font-semibold underline underline-offset-4" href={localizedPath("/comment-ca-marche", locale)}>
+                        {t.hero.checklist}
+                      </Link>
                     </div>
                   </div>
                 </div>

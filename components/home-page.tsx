@@ -40,6 +40,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <section id="verification" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-8 sm:py-12">
           <h2 className="text-2xl font-bold text-slate-800">{t.hero.compareTitle}</h2>
           <p className="mt-3 leading-relaxed text-slate-700">{t.hero.compareDesc}</p>
+          <a href={localizedPath("/comment-ca-marche", locale)} className="mt-3 inline-block font-semibold text-cyan-800 underline underline-offset-4">
+            {t.hero.checklist}
+          </a>
           <h3 className="mt-6 text-lg font-bold text-slate-800">
             {locale === "fr" ? "Comment vérifier un installateur au Québec?" : "How do I check an installer in Quebec?"}
           </h3>

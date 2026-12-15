@@ -3,6 +3,7 @@ import type { Locale } from "./translations"
 // French keeps its original URLs. City slugs and /faq are shared in both languages.
 const englishPaths = new Map([
   ["/", "/en"],
+  ["/comment-ca-marche", "/en/how-it-works"],
   ["/partenaires", "/en/partners"],
   ["/installation-composants", "/en/installation-components"],
   ["/merci", "/en/thank-you"],

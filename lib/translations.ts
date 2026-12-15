@@ -4,6 +4,7 @@ export const translations = {
   fr: {
     nav: {
       home: "Accueil",
+      how: "Comment ça marche",
       faq: "FAQ",
       installation: "Installation",
       partners: "Partenaires",
@@ -14,7 +15,8 @@ export const translations = {
       services: "Installation, remplacement et réparation",
       subtitle: "Comparez jusqu’à 3 soumissions gratuites",
       compareTitle: "Comment comparer jusqu’à 3 soumissions?",
-      compareDesc: "Précisez les travaux, la capacité du réservoir et votre secteur. Le nombre de réponses dépend des disponibilités locales. Pour une installation ou un remplacement, comparez le modèle, le retrait de l’ancien réservoir et les garanties. Pour une réparation, vérifiez si le diagnostic, les pièces et la main-d’œuvre sont inclus.",
+      compareDesc: "Le prix est-il fixe pour les travaux prévus, même s’ils prennent plus de temps? L’installateur repart-il avec votre ancien chauffe-eau? Faites préciser ces deux points par écrit avant de comparer les totaux. Pour une réparation, vérifiez aussi ce qui est prévu pour le diagnostic, les pièces et la main-d’œuvre. Le nombre de réponses dépend des disponibilités locales.",
+      checklist: "Voir les questions à poser avant d’accepter",
       serviceTitle: "Préparer votre demande",
     },
     form: {
@@ -156,6 +158,7 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
+      how: "How it works",
       faq: "FAQ",
       installation: "Installation",
       partners: "Partners",
@@ -166,7 +169,8 @@ export const translations = {
       services: "Installation, replacement and repair",
       subtitle: "Compare up to 3 free quotes",
       compareTitle: "How do I compare up to 3 quotes?",
-      compareDesc: "Describe the work, tank size and location. The number of responses depends on local availability. For installation or replacement, compare the model, old tank removal and warranty coverage. For repairs, check whether diagnostics, parts and labour are included.",
+      compareDesc: "Is the price fixed for the agreed work, even if it takes longer? Will the installer take your old tank away? Get both answers in writing before comparing totals. For repairs, check what’s included for diagnosis, parts and labour. The number of replies depends on local availability.",
+      checklist: "See what to ask before you accept",
       serviceTitle: "Preparing your request",
     },
     form: {

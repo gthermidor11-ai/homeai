@@ -13,6 +13,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
 
   const navLinks = [
     { href: "/", label: t.nav.home },
+    { href: "/comment-ca-marche", label: t.nav.how },
     { href: "/faq", label: t.nav.faq },
     { href: "/installation-composants", label: t.nav.installation },
     { href: "/partenaires", label: t.nav.partners },
@@ -53,7 +54,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
                 <path d="M72 20 L75 20" stroke="#0891b2" strokeWidth="3" strokeLinecap="round" />
                 <rect x="35" y="75" width="30" height="3" rx="1.5" fill="#64748b" />
               </svg>
-              <div className="font-black text-lg sm:text-xl text-slate-800">
+              <div className="font-black text-[clamp(0.875rem,4.6vw,1.125rem)] sm:text-xl text-slate-800">
                 Remplacement<span className="text-cyan-600">ChauffeEau</span>.ca
               </div>
             </div>
@@ -64,7 +65,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-lg font-medium text-sm transition-all ${
+                className={`px-2.5 xl:px-4 py-2 rounded-lg font-medium text-sm transition-all ${
                   pathname === link.href
                     ? "bg-cyan-500 text-white shadow-md"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
