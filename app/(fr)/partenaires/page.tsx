@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/partenaires",
   "fr",
-  "Installateurs de chauffe-eau | Devenir partenaire",
-  "Recevez des demandes de soumission pour des chauffe-eau dans le Grand Montréal. Découvrez le fonctionnement du réseau et les modalités de participation.",
+  "Chauffe-eau électriques | Devenir installateur partenaire",
+  "Vous installez ou réparez des chauffe-eau électriques dans le Grand Montréal? Découvrez les critères du réseau, la vérification RBQ et l’adhésion à la CMMTQ.",
 )
 
 export default function Page() {

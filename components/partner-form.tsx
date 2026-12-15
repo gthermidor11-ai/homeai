@@ -17,7 +17,7 @@ const content = {
     phone: "Téléphone *",
     companyName: "Nom de l'entreprise",
     details: "Marques vendues, services offerts, secteurs desservis...",
-    submit: "Demander à devenir partenaire",
+    submit: "Envoyer ma demande",
     submitting: "Envoi en cours...",
     note: "Un membre de notre équipe vous contactera rapidement pour valider votre admissibilité.",
     successTitle: "Demande envoyée!",
@@ -115,6 +115,8 @@ export default function PartnerForm({ locale = "fr" }: { locale?: Locale }) {
           <Input
             type="text"
             placeholder={t.contactName}
+            aria-label={t.contactName}
+            autoComplete="name"
             required
             value={formData.contactName}
             onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
@@ -122,10 +124,12 @@ export default function PartnerForm({ locale = "fr" }: { locale?: Locale }) {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid sm:grid-cols-2 gap-3">
           <Input
             type="email"
             placeholder={t.email}
+            aria-label={t.email}
+            autoComplete="email"
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -134,6 +138,8 @@ export default function PartnerForm({ locale = "fr" }: { locale?: Locale }) {
           <Input
             type="tel"
             placeholder={t.phone}
+            aria-label={t.phone}
+            autoComplete="tel"
             required
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -145,6 +151,8 @@ export default function PartnerForm({ locale = "fr" }: { locale?: Locale }) {
           <Input
             type="text"
             placeholder={t.companyName}
+            aria-label={t.companyName}
+            autoComplete="organization"
             value={formData.companyName}
             onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
             className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 h-11 focus:border-cyan-500"
@@ -154,6 +162,7 @@ export default function PartnerForm({ locale = "fr" }: { locale?: Locale }) {
         <div>
           <Textarea
             placeholder={t.details}
+            aria-label={t.details}
             value={formData.details}
             onChange={(e) => setFormData({ ...formData, details: e.target.value })}
             className="bg-slate-900 border-slate-600 text-white placeholder:text-slate-500 min-h-[80px] focus:border-cyan-500 resize-none"

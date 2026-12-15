@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/partenaires",
   "en",
-  "Water Heater Installers | Become a Partner in Greater Montreal",
-  "Learn how the Greater Montreal partner network works and apply to receive local water heater installation requests.",
+  "Electric Water Heater Installers | Greater Montreal Partners",
+  "Install or repair residential electric water heaters in Greater Montreal? Learn about RBQ licence and CMMTQ membership checks and apply to join the network.",
 )
 
 export default function Page() {
