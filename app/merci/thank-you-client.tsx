@@ -23,23 +23,18 @@ export default function ThankYouClient() {
               {t.thankYou.title}
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 px-2">
-              {locale === "fr"
-                ? "Nous avons bien reçu votre demande. Sur le Grand Montréal, nous facilitons la comparaison de soumissions pour chauffe-eau électriques résidentiels auprès d’installateurs partenaires vérifiés. Selon les disponibilités dans votre secteur, jusqu’à 3 soumissions gratuites peuvent vous être présentées — sans obligation."
-                : "We’ve received your request. In Greater Montreal, we help you compare quotes for residential electric water heaters from verified partner installers. Depending on availability in your area, you may receive up to 3 free quotes — with no obligation."}
-            </p>
-
             <p className="mt-3 text-sm sm:text-base text-slate-700 font-medium px-2">
-              {locale === "fr"
-                ? "Nous communiquerons avec vous par téléphone ou par courriel d’ici 24 heures pour donner suite à votre demande."
-                : "We’ll reach out by phone or email within 24 hours to follow up on your request."}
+              {t.hero.followUp}
             </p>
 
-            <p className="mt-2 text-xs sm:text-sm text-slate-500 px-2">
+            <p className="mt-3 text-sm sm:text-base text-slate-600 px-2">
               {locale === "fr"
-                ? "Ce message ne confirme pas de rendez-vous, d’installation, de soumission garantie ni d’un envoi sur place."
-                : "This does not confirm an appointment, installation, guaranteed quote, or on-site dispatch."}
+                ? "Nous transmettons votre demande aux installateurs partenaires vérifiés de votre secteur. Selon leurs disponibilités, vous pourrez comparer jusqu’à 3 soumissions gratuites. Vous êtes libre de toutes les refuser. Aucun rendez-vous n’est réservé."
+                : "We share your request with verified partner installers in your area. Depending on availability, you can compare up to 3 free quotes. You can decline all offers. No appointment has been booked."}
             </p>
+            <Link href={localizedPath("/comment-ca-marche", locale)} className="mt-5 inline-block text-cyan-800 font-semibold underline underline-offset-4">
+              {t.hero.checklist}
+            </Link>
           </div>
 
           <div className="text-center mt-4 sm:mt-6">

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
+import { translations } from "@/lib/translations"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -249,10 +250,20 @@ export async function POST(request: Request) {
 
     // Send confirmation email to customer (even if quote email failed)
     try {
+      const timing = (locale: "fr" | "en") => {
+        const labels = translations[locale].timelines
+        return Object.hasOwn(labels, timeline)
+          ? labels[timeline as keyof typeof labels]
+          : locale === "fr" ? "Non précisé" : "Not specified"
+      }
+      const englishService = workType === "Réparation" ? "Repair"
+        : workType === "Nouvelle installation" ? "New installation"
+        : workType === "Remplacement" ? "Replacement"
+        : workType === "Urgence" ? "Urgent request" : "Installation"
       await resend.emails.send({
         from: "RemplacementChauffeEau.ca <noreply@remplacementchauffeeau.ca>",
         to: [email],
-        subject: "Confirmation de réception - Votre demande de soumission | Confirmation - Your Quote Request",
+        subject: "Chauffe-eau : demande reçue | Water heater request received",
         html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); padding: 30px; text-align: center;">
@@ -263,13 +274,12 @@ export async function POST(request: Request) {
             <h2 style="color: #0891b2; margin-top: 0;">Merci ${name}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
-              Nous avons bien re&ccedil;u votre demande. Sur le Grand Montr&eacute;al, notre plateforme facilite la comparaison de soumissions pour chauffe-eau &eacute;lectriques r&eacute;sidentiels aupr&egrave;s d&rsquo;installateurs partenaires v&eacute;rifi&eacute;s. Selon les disponibilit&eacute;s dans votre secteur, jusqu&rsquo;&agrave; 3 soumissions gratuites peuvent vous &ecirc;tre pr&eacute;sent&eacute;es &mdash; sans engagement.
+              Nous avons reçu votre demande pour un chauffe-eau électrique. Selon les disponibilités des installateurs partenaires vérifiés de votre secteur, vous pourrez comparer jusqu’à 3 soumissions gratuites, sans engagement.
             </p>
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
-              <p style="margin: 0; color: #0f172a; font-weight: bold;">Nous communiquerons avec vous d&rsquo;ici 24 heures</p>
-              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">Par t&eacute;l&eacute;phone ou par courriel pour donner suite &agrave; votre demande</p>
-              <p style="margin: 12px 0 0 0; color: #64748b; font-size: 13px;">Ce message ne confirme pas de rendez-vous, d&rsquo;installation, de soumission garantie ni d&rsquo;un envoi sur place.</p>
+              <p style="margin: 0; color: #0f172a; font-weight: bold;">${translations.fr.hero.followUp}</p>
+              <p style="margin: 10px 0 0; color: #475569;">Ce délai concerne le premier contact. Aucun rendez-vous n’est réservé. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre.</p>
             </div>
             
             <h3 style="color: #0891b2; margin-top: 30px;">R&eacute;capitulatif de votre demande</h3>
@@ -278,7 +288,7 @@ export async function POST(request: Request) {
               <li><strong>Nombre de chauffe-eau:</strong> ${quantity || "Non sp&eacute;cifi&eacute;"}</li>
               <li><strong>Capacit&eacute;:</strong> ${capacityLabel}</li>
               <li><strong>Ville:</strong> ${city}</li>
-              <li><strong>&Eacute;ch&eacute;ancier:</strong> ${timeline || "Non sp&eacute;cifi&eacute;"}</li>
+              <li><strong>Moment souhaité :</strong> ${timing("fr")}</li>
             </ul>
             
             <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;" />
@@ -286,31 +296,30 @@ export async function POST(request: Request) {
             <h2 style="color: #0891b2;">Thank you, ${name}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
-              We&rsquo;ve received your request. In Greater Montreal, our platform helps you compare quotes for residential electric water heaters from verified partner installers. Depending on availability in your area, you may receive up to 3 free quotes &mdash; with no obligation.
+              We’ve received your electric water heater request. Depending on the availability of verified partner installers in your area, you can compare up to 3 free quotes with no obligation.
             </p>
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
-              <p style="margin: 0; color: #0f172a; font-weight: bold;">We&rsquo;ll reach out within 24 hours</p>
-              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">By phone or email to follow up on your request</p>
-              <p style="margin: 12px 0 0 0; color: #64748b; font-size: 13px;">This does not confirm an appointment, installation, guaranteed quote, or on-site dispatch.</p>
+              <p style="margin: 0; color: #0f172a; font-weight: bold;">${translations.en.hero.followUp}</p>
+              <p style="margin: 10px 0 0; color: #475569;">That’s when you’ll first hear from us. No appointment has been booked. If your tank is leaking now, call an emergency plumbing service right away.</p>
             </div>
             
             <h3 style="color: #0891b2; margin-top: 30px;">Your request summary</h3>
             <ul style="background: white; padding: 20px; border-radius: 8px; line-height: 1.8;">
-              <li><strong>Service:</strong> ${workType}</li>
+              <li><strong>Service:</strong> ${englishService}</li>
               <li><strong>Number of water heaters:</strong> ${quantity || "Not specified"}</li>
-              <li><strong>Capacity:</strong> ${capacityLabel}</li>
+              <li><strong>Capacity:</strong> ${capacity === "Autre" ? "Other" : capacity || "Not specified"}</li>
               <li><strong>City:</strong> ${city}</li>
-              <li><strong>Timeline:</strong> ${timeline || "Not specified"}</li>
+              <li><strong>Preferred timing:</strong> ${timing("en")}</li>
             </ul>
             
             <div style="text-align: center; margin-top: 40px;">
-              <a href="https://www.remplacementchauffeeau.ca" style="display: inline-block; background: #0891b2; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">Retour au site / Back to website</a>
+              <a href="https://www.remplacementchauffeeau.ca/comment-ca-marche">Questions à poser à l’installateur</a><br />
+              <a href="https://www.remplacementchauffeeau.ca/en/how-it-works">Questions to ask the installer</a>
             </div>
 
             <div style="background: #f1f5f9; border-radius: 8px; padding: 16px; margin-top: 24px; text-align: center;">
-              <p style="margin: 0; font-size: 14px; color: #334155;">Des questions? <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0891b2; font-weight: 600;">inforemplacementchauffeeau@gmail.com</a></p>
-              <p style="margin: 8px 0 0 0; font-size: 14px; color: #334155;">Questions? <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0891b2; font-weight: 600;">inforemplacementchauffeeau@gmail.com</a></p>
+              <p style="margin: 0; font-size: 14px; color: #334155;">Questions? <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0e7490; font-weight: 600;">inforemplacementchauffeeau@gmail.com</a></p>
             </div>
           </div>
           
