@@ -2,7 +2,9 @@ import type { Metadata } from "next"
 import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
-import { englishArea, getCityData, getAllCitySlugs, cityList } from "@/lib/city-data"
+import { englishArea, getCityData, getAllCitySlugs } from "@/lib/city-data"
+import { serviceAreas } from "@/lib/service-areas"
+import ServiceAreaDirectory from "@/components/service-area-directory"
 import { localizedPath } from "@/lib/locale"
 import { getTranslation, type Locale } from "@/lib/translations"
 import Link from "next/link"
@@ -39,7 +41,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
     ? `${shore ? "on" : "in"} ${englishArea(cityData)}`
     : `${shore ? "sur la" : "à"} ${cityData.displayName}`
   const jsonLd = quoteService(locale === "fr" ? cityData.displayName : englishArea(cityData), `/${cityData.slug}`, locale)
-  const otherCities = cityList.filter((c) => c.slug !== cityData.slug)
+  const regions = serviceAreas(locale)
 
   return (
     <>
@@ -50,7 +52,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
           <main className="flex-1 flex items-center py-4 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl">
               <div className="text-center mb-7 lg:mb-8">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-slate-800 mb-2 sm:mb-3 leading-tight px-2">
+                <h1 className="mx-auto max-w-5xl text-balance text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-800 mb-2 sm:mb-3 leading-tight px-2">
                   {t.hero.h1City} {location}
                 </h1>
                 <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-cyan-600 font-bold px-4">
@@ -67,14 +69,14 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
                     loading="lazy"
                     fetchPriority="high"
                     alt={locale === "fr"
-                      ? `Installation de chauffe-eau à ${cityData.name} - Giant Expert Plus, Bradford White et Rheem`
-                      : `Water heater installation in ${cityData.name} - Giant Expert Plus, Bradford White and Rheem`}
+                      ? "Chauffe-eau électriques Giant Expert Plus, Bradford White et Rheem"
+                      : "Giant Expert Plus, Bradford White and Rheem electric water heaters"}
                     className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"
                   />
                 </div>
 
-                <div className="w-full max-w-lg mx-auto lg:mx-0">
-                  <LeadForm />
+                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
+                  <LeadForm key={city} regions={regions} current={city} />
                 </div>
               </div>
 
@@ -147,27 +149,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
           </main>
         </div>
 
-        <section className="bg-slate-50 py-12 border-t-2 border-slate-200">
-          <div className="container mx-auto px-4">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 text-center mb-8">
-              {t.otherCities.title}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 max-w-6xl mx-auto">
-              {otherCities.map((city) => (
-                <Link
-                  key={city.slug}
-                  href={localizedPath(`/${city.slug}`, locale)}
-                  className="bg-white hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-400 rounded-lg p-4 text-center transition-all hover:shadow-lg group"
-                >
-                  <div className="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-cyan-600">
-                    {locale === "fr" ? city.displayName : englishArea(city)}
-                  </div>
-                  {locale === "fr" && <div className="text-xs text-slate-500 mt-1">{city.region}</div>}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ServiceAreaDirectory regions={regions} locale={locale} current={city} />
 
         <footer className="bg-gradient-to-b from-slate-800 to-slate-900 text-white py-10 border-t-4 border-cyan-500">
           <div className="container mx-auto px-4">
@@ -177,13 +159,12 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
                 <p className="text-sm text-slate-300">{t.footer.description}</p>
               </div>
               <div>
-                <h3 className="font-bold mb-3 text-white">{t.footer.regions}</h3>
-                <ul className="text-sm text-slate-300 space-y-1">
-                  <li>Montréal {locale === "fr" ? "et" : "and"} Rive-Sud</li>
-                  <li>Laval {locale === "fr" ? "et" : "and"} Rive-Nord</li>
-                  <li>Longueuil {locale === "fr" ? "et" : "and"} Brossard</li>
-                  <li>Terrebonne {locale === "fr" ? "et" : "and"} Repentigny</li>
-                  <li>{locale === "fr" ? "Laurentides" : "Laurentians"}</li>
+                <h3 className="font-bold mb-3 text-white">{locale === "fr" ? "Liens utiles" : "Useful links"}</h3>
+                <ul className="text-sm text-slate-300 space-y-2 underline underline-offset-4">
+                  <li><a href="#secteurs">{t.footer.regions}</a></li>
+                  <li><a href="#soumission">{t.hero.subtitle}</a></li>
+                  <li><Link href={localizedPath("/faq", locale)}>{t.nav.faq}</Link></li>
+                  <li><Link href={localizedPath("/installation-composants", locale)}>{t.nav.installation}</Link></li>
                 </ul>
               </div>
               <div>

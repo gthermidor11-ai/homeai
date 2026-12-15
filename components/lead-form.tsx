@@ -4,6 +4,7 @@ import { useState } from "react"
 import { getTranslation } from "@/lib/translations"
 import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
+import type { ServiceAreas } from "@/lib/service-areas"
 import { Input } from "@/components/ui/input"
 import { 
   Wrench, 
@@ -38,43 +39,25 @@ interface FormData {
   postalCode: string
 }
 
-const quebecCities = [
-  "Laval",
-  "Montréal (Île de Montréal)",
-  "Rive-Nord",
-  "Rive-Sud de Montréal",
-  "Blainville",
-  "Longueuil",
-  "Terrebonne",
-  "Mirabel",
-  "Brossard",
-  "Repentigny",
-  "Saint-Eustache",
-  "Saint-Jérôme",
-  "Saint-Sauveur",
-  "Châteauguay",
-  "Saint-Jean-sur-Richelieu",
-]
-
-export default function LeadForm() {
+export default function LeadForm({ regions, current }: { regions: ServiceAreas; current?: string }) {
   const { locale } = useLocale()
   const t = getTranslation(locale)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<FormData>(() => ({
     workType: "",
     quantity: "",
     capacity: "",
     brand: "",
-    city: "",
+    city: regions.flatMap(({ areas }) => areas).find(({ slug }) => slug === current)?.value ?? "",
     timeline: "",
     name: "",
     email: "",
     phone: "",
     postalCode: "",
-  })
+  }))
 
   const totalSteps = 6
   const progress = (step / totalSteps) * 100
@@ -184,21 +167,21 @@ export default function LeadForm() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          <div className="grid grid-cols-2 gap-2 sm:gap-4">
             <button
               type="button"
               onClick={() => {
                 updateFormData("workType", "Installation")
                 setTimeout(goToNextStep, 200)
               }}
-              className={`p-3 sm:p-6 rounded-xl border-3 transition-all duration-200 hover:scale-105 active:scale-95 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[140px] ${
+              className={`col-span-2 p-3 sm:p-5 rounded-xl border-3 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-h-[80px] ${
                 formData.workType === "Installation"
                   ? "border-cyan-600 bg-cyan-50 shadow-xl"
                   : "border-slate-300 hover:border-cyan-400 hover:shadow-lg bg-white"
               }`}
             >
               <Home className="w-10 h-10 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 text-cyan-600" />
-              <h3 className="text-xs sm:text-lg font-bold text-slate-800 leading-tight text-center">{t.workTypes.newInstall}</h3>
+              <h3 className="text-sm sm:text-lg font-bold text-slate-800 leading-tight text-center">{t.workTypes.newInstall}</h3>
             </button>
 
             <button
@@ -426,20 +409,23 @@ export default function LeadForm() {
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+              <label htmlFor="service-area" className="text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-cyan-600" />
                 {t.form.city}
               </label>
               <select
+                id="service-area"
                 value={formData.city}
                 onChange={(e) => updateFormData("city", e.target.value)}
                 className="w-full p-4 rounded-lg border-2 border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200 text-base bg-white"
               >
                 <option value="">{t.form.selectCity}</option>
-                {quebecCities.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
+                {regions.map(({ name, areas }) => (
+                  <optgroup label={name} key={name}>
+                    {areas.map(({ slug, value, label }) => (
+                      <option key={slug} value={value}>{label}</option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </div>

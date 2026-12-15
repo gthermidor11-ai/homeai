@@ -1,4 +1,5 @@
-import { cityList, englishArea } from "@/lib/city-data"
+import { serviceAreas } from "@/lib/service-areas"
+import ServiceAreaDirectory from "@/components/service-area-directory"
 import LeadForm from "@/components/lead-form"
 import ProductInsights from "@/components/product-insights"
 import { quoteService } from "@/lib/seo"
@@ -7,6 +8,7 @@ import { getTranslation, type Locale } from "@/lib/translations"
 
 export default function HomePage({ locale }: { locale: Locale }) {
   const t = getTranslation(locale)
+  const regions = serviceAreas(locale)
 
   return (
     <>
@@ -43,7 +45,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 </div>
 
                 <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
-                  <LeadForm />
+                  <LeadForm regions={regions} />
                 </div>
               </div>
             </div>
@@ -72,6 +74,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </section>
 
         <ProductInsights locale={locale} />
+        <ServiceAreaDirectory regions={regions} locale={locale} />
 
         <footer className="bg-gradient-to-b from-slate-800 to-slate-900 text-white py-10 border-t-4 border-cyan-500">
           <div className="container mx-auto px-4">
@@ -81,15 +84,12 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 <p className="text-sm text-slate-300">{t.footer.description}</p>
               </div>
               <div>
-                <h3 className="font-bold mb-3 text-white">{t.footer.regions}</h3>
-                <ul className="text-sm text-slate-300 space-y-1">
-                  {cityList.map((city) => (
-                    <li key={city.slug}>
-                      <a href={localizedPath(`/${city.slug}`, locale)} className="hover:text-cyan-400 transition-colors underline">
-                        {locale === "fr" ? city.name : englishArea(city)}
-                      </a>
-                    </li>
-                  ))}
+                <h3 className="font-bold mb-3 text-white">{locale === "fr" ? "Liens utiles" : "Useful links"}</h3>
+                <ul className="text-sm text-slate-300 space-y-2 underline underline-offset-4">
+                  <li><a href="#secteurs">{t.footer.regions}</a></li>
+                  <li><a href="#soumission">{t.hero.subtitle}</a></li>
+                  <li><a href={localizedPath("/faq", locale)}>{t.nav.faq}</a></li>
+                  <li><a href={localizedPath("/installation-composants", locale)}>{t.nav.installation}</a></li>
                 </ul>
               </div>
               <div>
