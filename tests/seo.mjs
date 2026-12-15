@@ -165,7 +165,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.match(text, lang === "fr" ? /Sans engagement/ : /No obligation/)
     assert.match(text, /RBQ.*CMMTQ/s)
     if (pair.fr !== "/") {
-      assert.match(title, lang === "fr" ? /installation de chauffe-eau électrique/i : /electric water heater installation/i)
+      assert.match(title, lang === "fr" ? /chauffe-eau électrique .*\| Jusqu’à 3 soumissions/i : /electric water heater .*\| Up to 3 Quotes/i)
       const base = lang === "en" ? "/en" : "/"
       assert.ok(html.includes(`href="${base}#modeles"`) && html.includes(`href="${base}#verification"`))
       assert.doesNotMatch(text, /Giant Expert Plus, fabriqués|Tableau Comparatif/)

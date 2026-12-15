@@ -1,14 +1,28 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY)
+}
+
+function assertSameOriginMutation(request: Request) {
+  const site = request.headers.get("sec-fetch-site")
+  if (site && site !== "same-origin" && site !== "none") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+  return null
+}
 
 export async function POST(request: Request) {
   try {
+    const forbidden = assertSameOriginMutation(request)
+    if (forbidden) return forbidden
+
     console.log("[v0] Checking API key:", process.env.RESEND_API_KEY ? "API key exists" : "API key missing")
 
     const body = await request.json()
     const { contactName, email, phone, companyName, details, sourceUrl, sourcePage } = body
+    const resend = getResend()
 
     console.log("[v0] Attempting to send partner email for:", contactName, companyName, "from:", sourcePage || sourceUrl)
 

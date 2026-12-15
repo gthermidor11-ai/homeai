@@ -95,8 +95,17 @@ test("thank-you page has no promotional upsell or priority-line marketing", () =
 test("customer email templates in submit-lead do not expose partner identity", () => {
   const route = read("app/api/submit-lead/route.ts")
   const adminStart = route.indexOf("// Send immediate admin notification")
-  const adminEnd = route.indexOf("// Schedule quote email")
+  const adminEnd = route.indexOf("// Schedule priced quote")
   assert.ok(adminStart > 0 && adminEnd > adminStart)
   const customerTemplates = route.slice(0, adminStart) + route.slice(adminEnd)
   assert.doesNotMatch(customerTemplates, partnerIdentity)
+})
+
+test("Réparation skips the automated priced install quote email", () => {
+  const route = read("app/api/submit-lead/route.ts")
+  assert.match(route, /function isRepairRequest/)
+  assert.match(route, /repairOnly \? null/)
+  assert.match(route, /Skipping priced quote email for repair request/)
+  assert.match(route, /if \(quoteHtml\)/)
+  assert.match(route, /sec-fetch-site/)
 })

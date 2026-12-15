@@ -2,13 +2,27 @@ import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { translations } from "@/lib/translations"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY)
+}
 
 function getPrice(capacity: string, quantity: string): { unitPrice: number; label: string } {
   const qty = parseInt(quantity || "1", 10) || 1
   const is60gal = capacity?.includes("60") || capacity?.toLowerCase().includes("60")
   const unitPrice = is60gal ? 1499 : 1399
   return { unitPrice, label: `${unitPrice} $` }
+}
+
+function isRepairRequest(workType: string | undefined) {
+  return workType === "Réparation" || workType === "Repair"
+}
+
+function assertSameOriginMutation(request: Request) {
+  const site = request.headers.get("sec-fetch-site")
+  if (site && site !== "same-origin" && site !== "none") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+  return null
 }
 
 function formatDate() {
@@ -21,8 +35,13 @@ function generateQuoteNumber() {
 
 export async function POST(request: Request) {
   try {
+    const forbidden = assertSameOriginMutation(request)
+    if (forbidden) return forbidden
+
     const body = await request.json()
     const { name, email, phone, city, postalCode, workType, quantity, brand, capacity, timeline, details, sourceUrl, sourcePage } = body
+    const resend = getResend()
+    const repairOnly = isRepairRequest(workType)
 
     const { unitPrice } = getPrice(capacity, quantity)
     const qty = parseInt(quantity || "1", 10) || 1
@@ -40,7 +59,8 @@ export async function POST(request: Request) {
       ? "Installation chauffe-eau urgence"
       : `${service} de chauffe-eau électrique ${capacityLabel} ${brandLabel}`
 
-    const quoteHtml = `
+    // Priced install/replacement quote HTML — never sent for Réparation (repair pricing is not a flat tank quote).
+    const quoteHtml = repairOnly ? null : `
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -230,22 +250,26 @@ export async function POST(request: Request) {
       console.error("[v0] Admin notification failed:", adminError)
     }
 
-    // Schedule quote email for 20 minutes later
-    const scheduledAt = new Date(Date.now() + 20 * 60 * 1000).toISOString()
-
-    const { data, error } = await resend.emails.send({
-      from: "Soumission RemplacementChauffeEau.ca <noreply@remplacementchauffeeau.ca>",
-      to: [email],
-      replyTo: "inforemplacementchauffeeau@gmail.com",
-      subject: `Soumission ${quoteNumber} — ${name} — ${capacityLabel} — ${city}`,
-      html: quoteHtml,
-      scheduledAt,
-    })
-
-    if (error) {
-      console.error("[v0] Quote email failed:", error)
+    // Schedule priced quote for installation/replacement only — never for Réparation.
+    let error: { message: string } | null = null
+    if (quoteHtml) {
+      const scheduledAt = new Date(Date.now() + 20 * 60 * 1000).toISOString()
+      const quoteResult = await resend.emails.send({
+        from: "Soumission RemplacementChauffeEau.ca <noreply@remplacementchauffeeau.ca>",
+        to: [email],
+        replyTo: "inforemplacementchauffeeau@gmail.com",
+        subject: `Soumission ${quoteNumber} — ${name} — ${capacityLabel} — ${city}`,
+        html: quoteHtml,
+        scheduledAt,
+      })
+      error = quoteResult.error
+      if (error) {
+        console.error("[v0] Quote email failed:", error)
+      } else {
+        console.log("[v0] Quote email sent successfully:", quoteResult.data)
+      }
     } else {
-      console.log("[v0] Quote email sent successfully:", data)
+      console.log("[v0] Skipping priced quote email for repair request")
     }
 
     // Send confirmation email to customer (even if quote email failed)
