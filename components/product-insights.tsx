@@ -10,8 +10,10 @@ const examples = [
     Icon: Shield,
     fr: {
       label: "Meilleure garantie",
+      badge: "Choix du consommateur québécois",
       bullets: [
-        "Souvent le choix le plus solide pour la garantie au Québec.",
+        "Fabriqué à Montréal — choix du consommateur québécois.",
+        "Souvent la meilleure garantie sur le marché local.",
         "Éléments chauffants de meilleure qualité — moins de bris courants.",
         "Pièces et service bien implantés ici : plus simple en réparation.",
       ],
@@ -20,8 +22,10 @@ const examples = [
     },
     en: {
       label: "Best warranty",
+      badge: "Quebec consumers’ choice",
       bullets: [
-        "Often the strongest warranty pick in Quebec.",
+        "Made in Montreal — Quebec consumers’ choice.",
+        "Often the strongest local warranty.",
         "Better heating elements — fewer common failures.",
         "Parts and service are well established here, so repairs are easier.",
       ],
@@ -99,7 +103,13 @@ export default function ProductInsights({ locale }: { locale: Locale }) {
 
         <div className="my-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
           {examples.map(({ name, image, height, Icon, ...copy }) => {
-            const { label, bullets, source, url } = copy[locale]
+            const { label, bullets, source, url, badge } = copy[locale] as {
+              label: string
+              bullets: string[]
+              source: string
+              url: string
+              badge?: string
+            }
             return (
               <details key={name} className="group rounded-2xl border border-slate-200 bg-white open:border-cyan-600 open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center gap-3 p-3 focus-visible:outline-cyan-700 sm:flex-col sm:p-4">
@@ -111,6 +121,11 @@ export default function ProductInsights({ locale }: { locale: Locale }) {
                       {label}
                       <ChevronDown aria-hidden className="size-4 shrink-0 group-open:rotate-180" />
                     </span>
+                    {badge ? (
+                      <span className="mt-1.5 inline-block rounded-md bg-cyan-50 px-2 py-0.5 text-[11px] font-semibold text-cyan-900 sm:text-xs">
+                        {badge}
+                      </span>
+                    ) : null}
                   </span>
                 </summary>
                 <div className="border-t border-slate-100 px-4 py-3 text-sm leading-snug text-slate-700">
