@@ -7,6 +7,7 @@ import {
   ChevronDown,
 } from "lucide-react"
 import PageTrail from "@/components/page-trail"
+import ProcessCycle from "@/components/process-cycle"
 import { Button } from "@/components/ui/button"
 import { localizedPath } from "@/lib/locale"
 import { getTranslation, type Locale } from "@/lib/translations"
@@ -15,29 +16,34 @@ const guide = {
   fr: {
     title: "Comment ça marche",
     lead: "RemplacementChauffeEau.ca met en relation les propriétaires du Grand Montréal avec des installateurs de chauffe-eau électriques vérifiés.",
-    flowTitle: "Le parcours en 4 étapes",
+    flowTitle: "Le cycle en 4 étapes",
+    centerLabel: "Jusqu’à 3 soumissions",
     steps: [
       {
         icon: ClipboardList,
-        title: "1. Vous remplissez le formulaire",
+        short: "Formulaire",
+        title: "Vous remplissez le formulaire",
         detail:
           "Vous indiquez vos besoins : installation, remplacement ou réparation, capacité, secteur et comment vous joindre.",
       },
       {
         icon: Send,
-        title: "2. On transmet aux installateurs disponibles",
+        short: "Envoi",
+        title: "On transmet aux installateurs disponibles",
         detail:
           "Nous envoyons votre demande aux partenaires vérifiés (RBQ et CMMTQ) qui desservent votre secteur et peuvent répondre.",
       },
       {
         icon: PhoneCall,
-        title: "3. On vous contacte avec une soumission",
+        short: "Contact",
+        title: "On vous contacte avec une soumission",
         detail:
-          "Vous êtes joint par téléphone ou par courriel. Selon les disponibilités, vous pouvez recevoir jusqu’à 3 soumissions gratuites.",
+          "Vous êtes joint par téléphone ou par courriel — jusqu’à 3 soumissions gratuites.",
       },
       {
         icon: MapPin,
-        title: "4. Vous choisissez — ou non",
+        short: "Choix",
+        title: "Vous choisissez — ou non",
         detail:
           "Vous discutez directement avec l’installateur. Aucun engagement : vous pouvez refuser toutes les offres.",
       },
@@ -77,29 +83,34 @@ const guide = {
   en: {
     title: "How it works",
     lead: "RemplacementChauffeEau.ca connects Greater Montreal homeowners with verified electric water heater installers.",
-    flowTitle: "The path in 4 steps",
+    flowTitle: "The cycle in 4 steps",
+    centerLabel: "Up to 3 quotes",
     steps: [
       {
         icon: ClipboardList,
-        title: "1. You fill out the form",
+        short: "Form",
+        title: "You fill out the form",
         detail:
           "Tell us what you need: installation, replacement or repair, tank size, your area and how to reach you.",
       },
       {
         icon: Send,
-        title: "2. We send it to available installers",
+        short: "Send",
+        title: "We send it to available installers",
         detail:
           "We share your request with verified partners (RBQ and CMMTQ) who serve your area and can respond.",
       },
       {
         icon: PhoneCall,
-        title: "3. You get contacted with a quote",
+        short: "Contact",
+        title: "You get contacted with a quote",
         detail:
-          "You’ll hear by phone or email. Depending on availability, you can receive up to 3 free quotes.",
+          "You’ll hear by phone or email — up to 3 free quotes.",
       },
       {
         icon: MapPin,
-        title: "4. You choose — or decline",
+        short: "Choose",
+        title: "You choose — or decline",
         detail:
           "You talk directly with the installer. No obligation: you can decline every offer.",
       },
@@ -136,7 +147,7 @@ const guide = {
     faq: "Tank age (FAQ)",
     areas: "Service areas",
   },
-}
+} as const
 
 export default function HowItWorks({ locale }: { locale: Locale }) {
   const copy = guide[locale]
@@ -152,20 +163,13 @@ export default function HowItWorks({ locale }: { locale: Locale }) {
         <p className="mt-2 text-base text-slate-600 sm:text-lg">{copy.lead}</p>
 
         <section className="mt-6 rounded-2xl border border-cyan-200 bg-white p-4 sm:p-6">
-          <h2 className="text-lg font-bold sm:text-xl">{copy.flowTitle}</h2>
-          <ol className="mt-5 space-y-4">
-            {copy.steps.map(({ icon: Icon, title, detail }) => (
-              <li key={title} className="flex gap-3 sm:gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 sm:size-12">
-                  <Icon className="size-5 sm:size-6" strokeWidth={1.75} aria-hidden />
-                </span>
-                <div className="min-w-0 pt-0.5">
-                  <h3 className="text-sm font-bold text-slate-900 sm:text-base">{title}</h3>
-                  <p className="mt-1 text-sm leading-snug text-slate-600">{detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <h2 className="text-center text-lg font-bold sm:text-xl">{copy.flowTitle}</h2>
+          <div className="mt-4">
+            <ProcessCycle
+              centerLabel={copy.centerLabel}
+              steps={[copy.steps[0], copy.steps[1], copy.steps[2], copy.steps[3]]}
+            />
+          </div>
           <p className="mt-5 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">{copy.followUp}</p>
           <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm">
             {copy.safety}

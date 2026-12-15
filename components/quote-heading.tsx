@@ -17,9 +17,6 @@ export default function QuoteHeading({ locale, location }: { locale: Locale; loc
       <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 sm:text-base">
         {hero.followUp}
       </p>
-      <p className="mx-auto mt-1 max-w-md text-xs text-slate-500 sm:text-sm">
-        {hero.availability}
-      </p>
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { ChevronDown, Ruler, Shield, ArrowLeftRight } from "lucide-react"
+import { ChevronDown, Shield, Wrench, Maximize2 } from "lucide-react"
 import { localizedPath } from "@/lib/locale"
 import type { Locale } from "@/lib/translations"
 
@@ -7,16 +7,24 @@ const examples = [
     name: "Giant Expert Plus",
     image: "/images/giant.webp",
     height: 224,
-    Icon: ArrowLeftRight,
+    Icon: Shield,
     fr: {
-      label: "Capacité",
-      detail: "La fiche du 152STE‑E8 indique 184 litres, soit 41 gallons impériaux. Si vous cherchez un « 40 gallons », comparez les litres sur les deux fiches.",
+      label: "Meilleure garantie",
+      bullets: [
+        "Souvent le choix le plus solide pour la garantie au Québec.",
+        "Éléments chauffants de meilleure qualité — moins de bris courants.",
+        "Pièces et service bien implantés ici : plus simple en réparation.",
+      ],
       source: "Fiche Giant (PDF)",
       url: "https://giantinc.com/wp-content/uploads/docs/GI-FT-152STE-E8-En.pdf",
     },
     en: {
-      label: "Capacity",
-      detail: "Giant lists the 152STE‑E8 at 184 litres, or 41 imperial gallons. Compare litres on both sheets — US and imperial gallons differ.",
+      label: "Best warranty",
+      bullets: [
+        "Often the strongest warranty pick in Quebec.",
+        "Better heating elements — fewer common failures.",
+        "Parts and service are well established here, so repairs are easier.",
+      ],
       source: "Giant PDF",
       url: "https://giantinc.com/wp-content/uploads/docs/GI-FT-152STE-E8-En.pdf",
     },
@@ -25,16 +33,24 @@ const examples = [
     name: "Rheem",
     image: "/images/rheem.webp",
     height: 296,
-    Icon: Ruler,
+    Icon: Wrench,
     fr: {
-      label: "Dimensions",
-      detail: "Dans un placard? Demandez hauteur et diamètre du modèle électrique, et l’espace pour l’entretien une fois les portes remises.",
+      label: "Bon appareil, pièces plus lentes",
+      bullets: [
+        "Bon chauffe-eau qui peut durer longtemps.",
+        "Moins courant au Québec : pièces et garantie peuvent prendre plus de temps.",
+        "Correct si le prix et le modèle vous conviennent — planifiez les délais de réparation.",
+      ],
       source: "Rheem Canada",
       url: "https://www.rheem.ca/products/residential/water-heating/tank/",
     },
     en: {
-      label: "Fit",
-      detail: "Closet install? Ask for height and diameter of the electric model, and service clearance with the doors back on.",
+      label: "Solid tank, slower parts",
+      bullets: [
+        "A good water heater that can last a long time.",
+        "Less common in Quebec — parts and warranty work can take longer.",
+        "Fine if the price and model fit — just plan for possible repair delays.",
+      ],
       source: "Rheem Canada",
       url: "https://www.rheem.ca/products/residential/water-heating/tank/",
     },
@@ -43,16 +59,24 @@ const examples = [
     name: "Bradford White",
     image: "/images/bradford-white.webp",
     height: 224,
-    Icon: Shield,
+    Icon: Maximize2,
     fr: {
-      label: "Garantie",
-      detail: "Faites inscrire le numéro de modèle complet. Qui paie la main-d’œuvre si une pièce doit être changée?",
+      label: "Plus mince, garantie moindre",
+      bullets: [
+        "Profil plus mince : utile quand l’espace est serré (placard, coin étroit).",
+        "Garantie souvent moins généreuse que Giant Expert Plus.",
+        "Demandez le diamètre et la hauteur exacts avant de comparer.",
+      ],
       source: "Fiche Bradford White",
       url: "https://docs.bradfordwhite.com/Spec_Sheets/FC1201_Current.pdf",
     },
     en: {
-      label: "Warranty",
-      detail: "Get the full model number in writing. Who pays labour if a part needs replacing?",
+      label: "Slimmer, shorter warranty",
+      bullets: [
+        "Slimmer profile — helpful in tight closets or narrow corners.",
+        "Warranty is often less generous than Giant Expert Plus.",
+        "Ask for exact diameter and height before you compare.",
+      ],
       source: "Bradford White PDF",
       url: "https://docs.bradfordwhite.com/Spec_Sheets/FC1201_Current.pdf",
     },
@@ -69,19 +93,19 @@ export default function ProductInsights({ locale }: { locale: Locale }) {
         </h2>
         <p className="mx-auto mt-2 max-w-lg text-center text-sm text-slate-600">
           {fr
-            ? "Demandez le numéro de modèle exact. Touchez une marque pour l’essentiel."
-            : "Ask for the exact model number. Tap a brand for the essentials."}
+            ? "Touchez une marque pour voir ce qui change vraiment : garantie, pièces et espace."
+            : "Tap a brand to see what really differs: warranty, parts and space."}
         </p>
 
         <div className="my-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
           {examples.map(({ name, image, height, Icon, ...copy }) => {
-            const { label, detail, source, url } = copy[locale]
+            const { label, bullets, source, url } = copy[locale]
             return (
               <details key={name} className="group rounded-2xl border border-slate-200 bg-white open:border-cyan-600 open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center gap-3 p-3 focus-visible:outline-cyan-700 sm:flex-col sm:p-4">
                   <img src={image} alt="" width={224} height={height} loading="lazy" className="size-14 object-contain sm:size-28" />
                   <span className="min-w-0 flex-1 sm:text-center">
-                    <strong className="block truncate text-base text-slate-800">{name}</strong>
+                    <strong className="block text-base text-slate-800">{name}</strong>
                     <span className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-cyan-800">
                       <Icon className="size-3.5 shrink-0" aria-hidden />
                       {label}
@@ -90,8 +114,12 @@ export default function ProductInsights({ locale }: { locale: Locale }) {
                   </span>
                 </summary>
                 <div className="border-t border-slate-100 px-4 py-3 text-sm leading-snug text-slate-700">
-                  <p>{detail}</p>
-                  <a className="mt-2 inline-block font-semibold text-cyan-800 underline underline-offset-4" href={url}>
+                  <ul className="list-disc space-y-1.5 pl-4">
+                    {bullets.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <a className="mt-3 inline-block font-semibold text-cyan-800 underline underline-offset-4" href={url}>
                     {source}
                   </a>
                 </div>
@@ -100,11 +128,19 @@ export default function ProductInsights({ locale }: { locale: Locale }) {
           })}
         </div>
 
-        <p className="text-center">
-          <a className="text-sm font-semibold text-cyan-800 underline underline-offset-4" href={localizedPath("/installation-composants", locale)}>
-            {fr ? "Schéma : bac, robinet, tuyau" : "Diagram: pan, valve, pipe"}
+        <div className="mx-auto max-w-xl rounded-2xl border border-cyan-200 bg-cyan-50/80 px-4 py-4 text-center">
+          <p className="text-sm font-semibold text-slate-800">
+            {fr ? "À quoi ressemble une bonne installation?" : "What does a solid install look like?"}
+          </p>
+          <a
+            className="mt-2 inline-flex items-center justify-center gap-1 text-sm font-bold text-cyan-800 underline underline-offset-4"
+            href={localizedPath("/installation-composants", locale)}
+          >
+            {fr
+              ? "Cliquez ici pour visualiser une installation type (bac, robinet, tuyau)"
+              : "Click here to see a typical install (pan, valve, discharge pipe)"}
           </a>
-        </p>
+        </div>
       </div>
     </section>
   )

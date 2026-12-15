@@ -179,7 +179,9 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       ["Réparation", lang === "fr" ? "Réparation" : "Repair"],
       ["Nouvelle installation", lang === "fr" ? "Nouvelle installation" : "New installation"],
     ], pathname)
-    assert.match(text, lang === "fr" ? /disponibilités/ : /availability/)
+    if (pair.fr !== "/") {
+      assert.match(text, lang === "fr" ? /disponibilités/ : /availability/)
+    }
     const services = nodes.filter((node) => node["@type"] === "Service")
     assert.equal(services.length, 1)
     assert.equal(services[0].url, url)

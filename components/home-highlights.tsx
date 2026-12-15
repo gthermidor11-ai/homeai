@@ -69,19 +69,19 @@ export default function HomeHighlights({ locale }: { locale: Locale }) {
           {fr ? "Avant d’accepter une offre" : "Before you accept an offer"}
         </h2>
 
-        <ul className="mt-4 space-y-2 sm:mx-auto sm:max-w-2xl">
+        <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {checks.map(({ icon: Icon, title, summary, detail }) => (
             <li key={title}>
-              <details className="group rounded-2xl bg-slate-50 open:bg-cyan-50/60">
-                <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 sm:px-4">
-                  <Icon className="size-5 shrink-0 text-cyan-700 sm:size-6" strokeWidth={1.75} aria-hidden />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold text-slate-800">{title}</span>
-                    <span className="text-xs text-slate-500">{summary}</span>
+              <details className="group h-full rounded-2xl bg-slate-50 open:bg-cyan-50/70">
+                <summary className="flex cursor-pointer list-none flex-col items-center px-1.5 py-3 text-center sm:px-3 sm:py-4">
+                  <Icon className="size-6 text-cyan-700 sm:size-7" strokeWidth={1.75} aria-hidden />
+                  <span className="mt-2 text-[11px] font-bold leading-tight text-slate-800 sm:text-sm">{title}</span>
+                  <span className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] text-slate-500 sm:text-xs">
+                    {summary}
+                    <ChevronDown className="size-3 group-open:rotate-180" aria-hidden />
                   </span>
-                  <ChevronDown className="size-4 shrink-0 text-slate-400 group-open:rotate-180" aria-hidden />
                 </summary>
-                <p className="border-t border-slate-200/80 px-3 pb-3 pt-2 text-sm leading-snug text-slate-600 sm:px-4">
+                <p className="border-t border-slate-200/80 px-2 pb-3 pt-2 text-left text-[11px] leading-snug text-slate-600 sm:px-3 sm:text-xs">
                   {detail}
                 </p>
               </details>
