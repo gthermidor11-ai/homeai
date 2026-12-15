@@ -1,0 +1,337 @@
+"use client"
+
+import Accordion from "@/components/accordion"
+import Link from "next/link"
+import ChatWidget from "@/components/chat-widget"
+import { MessageCircle } from "lucide-react"
+import { useLocale } from "@/lib/locale-context"
+import { getTranslation } from "@/lib/translations"
+
+export default function FAQClient() {
+  const { locale } = useLocale()
+  const t = getTranslation(locale)
+
+  const faqChoixFr = [
+    {
+      question: "Comment connaître l'âge de mon chauffe-eau ?",
+      answer: (
+        <>
+          <p className="mb-3">Pour connaître l'âge de votre chauffe-eau, consultez l'étiquette apposée sur le réservoir.</p>
+          <p className="mb-3">Elle indique notamment :</p>
+          <ul className="list-disc pl-5 mb-3 space-y-1">
+            <li>la date de fabrication</li>
+            <li>la puissance des éléments</li>
+            <li>le numéro de série</li>
+          </ul>
+          <p className="mb-3">À noter : les compagnies d'assurance exigent la date d'installation, qui peut différer de la date de fabrication.</p>
+          <p>Si vous avez de la difficulté à lire l'étiquette, nos conseillers peuvent vous aider.</p>
+        </>
+      ),
+    },
+    {
+      question: "Quelle est la différence entre un chauffe-eau de 40 gallons et de 60 gallons ?",
+      answer: (
+        <>
+          <p className="mb-3">Le choix de la capacité dépend principalement du nombre d'occupants et de vos habitudes de consommation.</p>
+          <p className="mb-3">Un chauffe-eau de 40 gallons convient généralement aux logements occupés par une ou deux personnes, ou aux petits espaces avec une utilisation modérée.</p>
+          <p className="mb-3">Un chauffe-eau de 60 gallons est recommandé pour les familles de trois personnes ou plus, ou si vous possédez une grande baignoire ou un spa.</p>
+          <p>Nos spécialistes peuvent vous aider à choisir le modèle le mieux adapté à votre situation.</p>
+        </>
+      ),
+    },
+  ]
+
+  const faqChoixEn = [
+    {
+      question: "How can I find out the age of my water heater?",
+      answer: (
+        <>
+          <p className="mb-3">To find out the age of your water heater, check the label on the tank.</p>
+          <p className="mb-3">It indicates:</p>
+          <ul className="list-disc pl-5 mb-3 space-y-1">
+            <li>the manufacturing date</li>
+            <li>the element power</li>
+            <li>the serial number</li>
+          </ul>
+          <p className="mb-3">Note: Insurance companies require the installation date, which may differ from the manufacturing date.</p>
+          <p>If you have difficulty reading the label, our advisors can help you.</p>
+        </>
+      ),
+    },
+    {
+      question: "What is the difference between a 40-gallon and a 60-gallon water heater?",
+      answer: (
+        <>
+          <p className="mb-3">The choice of capacity depends mainly on the number of occupants and your consumption habits.</p>
+          <p className="mb-3">A 40-gallon water heater is generally suitable for homes occupied by one or two people, or small spaces with moderate use.</p>
+          <p className="mb-3">A 60-gallon water heater is recommended for families of three or more, or if you have a large bathtub or spa.</p>
+          <p>Our specialists can help you choose the model best suited to your situation.</p>
+        </>
+      ),
+    },
+  ]
+
+  const faqProblemesFr = [
+    {
+      question: "Il n'y a plus d'eau chaude",
+      answer: (
+        <>
+          <p className="mb-3">L'eau est-elle tiède ou complètement froide ?</p>
+          <p className="mb-3">Si l'eau est froide et qu'un problème électrique a été exclu, le réservoir pourrait être vide ou un composant défectueux.</p>
+          <p>Si vous n'êtes pas à l'aise avec la plomberie, nos techniciens certifiés peuvent intervenir rapidement.</p>
+        </>
+      ),
+    },
+    {
+      question: "L'eau chaude dégage une mauvaise odeur",
+      answer: (
+        <>
+          <p className="mb-3">Certaines sources d'eau peuvent contenir du soufre, ce qui peut causer une odeur désagréable sans être dangereuse.</p>
+          <p>Une réaction chimique entre l'eau et l'anode en magnésium peut aussi être responsable. Dans ce cas, le remplacement par une anode en aluminium et un nettoyage du réservoir sont recommandés.</p>
+        </>
+      ),
+    },
+    {
+      question: "Le réservoir est déformé",
+      answer: (
+        <>
+          <p className="mb-3">Un problème de pression est probable.</p>
+          <p className="mb-3">Assurez-vous qu'une soupape de sûreté et un réservoir d'expansion sont installés correctement.</p>
+          <p>Nous pouvons corriger la situation rapidement.</p>
+        </>
+      ),
+    },
+    {
+      question: "Je n'ai pas assez d'eau chaude",
+      answer: (
+        <>
+          <p className="mb-3">Vérifiez que les conduites d'eau chaude et froide sont bien raccordées (non inversées).</p>
+          <p className="mb-3">Assurez-vous qu'il n'y a aucune fuite, que le thermostat est réglé à 60 °C (140 °F) et qu'il n'y a pas eu une demande inhabituelle d'eau chaude.</p>
+          <p>Si le problème persiste, il est possible que votre chauffe-eau ne soit plus adapté à vos besoins actuels.</p>
+        </>
+      ),
+    },
+    {
+      question: "Il y a de l'eau au sol ou dans le bac de rétention",
+      answer: (
+        <>
+          <p className="mb-3">Le chauffe-eau, un élément ou la soupape de sûreté peut être en cause.</p>
+          <p className="mb-3">Fermez l'arrivée d'eau froide, épongez l'eau et tentez d'identifier la source.</p>
+          <p>Si le problème persiste, une intervention urgente est nécessaire.</p>
+        </>
+      ),
+    },
+  ]
+
+  const faqProblemesEn = [
+    {
+      question: "There is no more hot water",
+      answer: (
+        <>
+          <p className="mb-3">Is the water lukewarm or completely cold?</p>
+          <p className="mb-3">If the water is cold and an electrical problem has been ruled out, the tank may be empty or a component may be defective.</p>
+          <p>If you are not comfortable with plumbing, our certified technicians can intervene quickly.</p>
+        </>
+      ),
+    },
+    {
+      question: "The hot water has a bad smell",
+      answer: (
+        <>
+          <p className="mb-3">Some water sources may contain sulfur, which can cause an unpleasant smell without being dangerous.</p>
+          <p>A chemical reaction between the water and the magnesium anode can also be responsible. In this case, replacement with an aluminum anode and tank cleaning are recommended.</p>
+        </>
+      ),
+    },
+    {
+      question: "The tank is deformed",
+      answer: (
+        <>
+          <p className="mb-3">A pressure problem is likely.</p>
+          <p className="mb-3">Make sure a safety valve and expansion tank are properly installed.</p>
+          <p>We can correct the situation quickly.</p>
+        </>
+      ),
+    },
+    {
+      question: "I don't have enough hot water",
+      answer: (
+        <>
+          <p className="mb-3">Check that the hot and cold water pipes are properly connected (not reversed).</p>
+          <p className="mb-3">Make sure there are no leaks, that the thermostat is set to 60°C (140°F), and that there has not been an unusual demand for hot water.</p>
+          <p>If the problem persists, your water heater may no longer be suited to your current needs.</p>
+        </>
+      ),
+    },
+    {
+      question: "There is water on the floor or in the drip pan",
+      answer: (
+        <>
+          <p className="mb-3">The water heater, an element, or the safety valve may be the cause.</p>
+          <p className="mb-3">Turn off the cold water supply, sponge up the water, and try to identify the source.</p>
+          <p>If the problem persists, urgent intervention is necessary.</p>
+        </>
+      ),
+    },
+  ]
+
+  const faqChoix = locale === "fr" ? faqChoixFr : faqChoixEn
+  const faqProblemes = locale === "fr" ? faqProblemesFr : faqProblemesEn
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-cyan-50">
+      <header className="py-4 border-b border-slate-200 bg-white/80 backdrop-blur-sm">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between">
+            <Link href="/" className="text-slate-800 font-bold text-lg hover:text-cyan-600 transition-colors">
+              RemplacementChauffeEau.ca
+            </Link>
+            <Link
+              href="/"
+              className="text-sm text-cyan-600 hover:text-cyan-700 font-medium transition-colors flex items-center gap-1"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              {locale === "fr" ? "Retour au site" : "Back to site"}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="py-12 lg:py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 mb-4">
+              {locale === "fr" ? (
+                <>Foire aux questions – <span className="text-cyan-600">Chauffe-eau</span></>
+              ) : (
+                <>Frequently Asked Questions – <span className="text-cyan-600">Water Heaters</span></>
+              )}
+            </h1>
+            <p className="text-lg text-slate-600">
+              {locale === "fr" 
+                ? "Réponses claires aux questions les plus fréquentes sur les chauffe-eau résidentiels"
+                : "Clear answers to the most frequently asked questions about residential water heaters"}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto space-y-12">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800 mb-6 pb-3 border-b-2 border-cyan-500">
+                {locale === "fr" ? "Choix du chauffe-eau" : "Choosing a Water Heater"}
+              </h2>
+              <Accordion items={faqChoix} />
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-slate-800 mb-6 pb-3 border-b-2 border-cyan-500">
+                {locale === "fr" ? "Problèmes courants et dépannage" : "Common Problems and Troubleshooting"}
+              </h2>
+              <Accordion items={faqProblemes} />
+            </div>
+
+            <div className="mt-12 text-center">
+              <button
+                onClick={() => {
+                  const event = new CustomEvent("openChat")
+                  window.dispatchEvent(event)
+                }}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-cyan-700 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-cyan-700 hover:to-cyan-800 transition-all shadow-lg hover:shadow-xl hover:scale-105"
+              >
+                <MessageCircle className="w-6 h-6" />
+                {t.faq.askJade}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-gradient-to-r from-cyan-600 to-cyan-700">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+              {locale === "fr" 
+                ? "Besoin d'aide ou d'un remplacement rapide ?"
+                : "Need help or a quick replacement?"}
+            </h2>
+            <p className="text-lg text-white/90 mb-6">
+              {locale === "fr"
+                ? "Nos techniciens certifiés sont disponibles pour évaluer votre situation et intervenir rapidement."
+                : "Our certified technicians are available to assess your situation and intervene quickly."}
+            </p>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 bg-white text-cyan-600 px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
+            >
+              {locale === "fr" ? "Contactez-nous" : "Contact Us"}
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-gradient-to-b from-slate-800 to-slate-900 text-white py-10 border-t-4 border-cyan-500">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-4 gap-6 mb-8">
+            <div>
+              <h3 className="font-bold text-lg mb-3 text-cyan-400">{t.footer.siteName}</h3>
+              <p className="text-sm text-slate-300">{t.footer.description}</p>
+            </div>
+            <div>
+              <h3 className="font-bold mb-3 text-white">{t.footer.regions}</h3>
+              <ul className="text-sm text-slate-300 space-y-1">
+                <li>Montréal {locale === "fr" ? "et" : "and"} Rive-Sud</li>
+                <li>Laval {locale === "fr" ? "et" : "and"} Rive-Nord</li>
+                <li>Longueuil {locale === "fr" ? "et" : "and"} Brossard</li>
+                <li>Terrebonne {locale === "fr" ? "et" : "and"} Repentigny</li>
+                <li>{locale === "fr" ? "Laurentides" : "Laurentians"}</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-bold mb-3 text-white">{t.footer.brands}</h3>
+              <ul className="text-sm text-slate-300 space-y-1">
+                <li>Giant Expert Plus</li>
+                <li>Bradford White</li>
+                <li>John Wood</li>
+                <li>Rheem</li>
+                <li>GSW</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-bold mb-3 text-white">{locale === "fr" ? "Liens Rapides" : "Quick Links"}</h3>
+              <ul className="text-sm text-slate-300 space-y-1">
+                <li>
+                  <Link href="/" className="hover:text-cyan-400 transition-colors">
+                    {t.nav.home}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faq" className="hover:text-cyan-400 transition-colors">
+                    {t.nav.faq}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/partenaires" className="hover:text-cyan-400 transition-colors">
+                    {t.footer.becomePartner}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-slate-700 pt-6 text-center">
+            <p className="text-sm text-slate-400">© 2025 RemplacementChauffeEau.ca - {t.footer.rights}</p>
+          </div>
+        </div>
+      </footer>
+
+      <ChatWidget />
+    </div>
+  )
+}

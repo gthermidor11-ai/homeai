@@ -1,0 +1,37 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .background { fill: #0891b2; }
+      .tank { fill: #f1f5f9; stroke: #64748b; }
+      .brand { fill: #dc2626; }
+      .pipe { fill: #94a3b8; }
+      .detail { fill: #475569; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #0e7490; }
+      .tank { fill: #cbd5e1; stroke: #475569; }
+      .brand { fill: #ef4444; }
+      .pipe { fill: #64748b; }
+      .detail { fill: #334155; }
+    }
+  </style>
+  <rect class="background" width="180" height="180" rx="37" />
+  
+  <!-- Water Heater Tank -->
+  <rect class="tank" x="55" y="40" width="70" height="100" rx="8" stroke-width="3"/>
+  
+  <!-- Top Pipes -->
+  <rect class="pipe" x="65" y="30" width="8" height="15" rx="2"/>
+  <rect class="pipe" x="107" y="30" width="8" height="15" rx="2"/>
+  
+  <!-- Brand Label -->
+  <rect class="brand" x="75" y="60" width="30" height="12" rx="2"/>
+  
+  <!-- Control Panel -->
+  <rect class="detail" x="70" y="85" width="40" height="30" rx="3"/>
+  <circle class="background" cx="90" cy="95" r="6"/>
+  <circle class="background" cx="90" cy="108" r="3"/>
+  
+  <!-- Bottom drain -->
+  <circle class="pipe" cx="90" cy="145" r="4"/>
+</svg>

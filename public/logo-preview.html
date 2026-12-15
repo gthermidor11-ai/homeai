@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo - RemplacementChauffeEau.ca</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    .logo-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #0891b2;
+      margin: 0 0 20px 0;
+    }
+    .instructions {
+      max-width: 600px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .instructions h2 {
+      color: #475569;
+      margin-top: 0;
+    }
+    .instructions p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+    .instructions code {
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Votre Logo</h1>
+  
+  <div class="logo-container">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+      <circle cx="200" cy="200" r="190" fill="#0891b2" opacity="0.1"/>
+      <rect x="140" y="120" width="120" height="180" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+      <line x1="165" y1="120" x2="165" y2="80" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+      <line x1="235" y1="120" x2="235" y2="80" stroke="#0891b2" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="165" cy="80" r="6" fill="#dc2626"/>
+      <circle cx="235" cy="80" r="6" fill="#0891b2"/>
+      <rect x="175" y="170" width="50" height="60" rx="4" fill="#334155"/>
+      <circle cx="200" cy="195" r="8" fill="#dc2626"/>
+      <rect x="185" y="215" width="30" height="3" rx="1.5" fill="#64748b"/>
+      <rect x="185" y="222" width="30" height="3" rx="1.5" fill="#64748b"/>
+      <path d="M 195 195 L 205 185" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="200" cy="300" r="5" fill="#f59e0b"/>
+      <rect x="198" y="300" width="4" height="15" fill="#f59e0b"/>
+      <path id="curve" d="M 100 200 Q 200 120 300 200" fill="none"/>
+      <text fill="#0891b2" font-family="Arial, sans-serif" font-size="28" font-weight="bold">
+        <textPath href="#curve" startOffset="50%" text-anchor="middle">
+          RemplacementChauffeEau.ca
+        </textPath>
+      </text>
+      <text x="200" y="350" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="18" font-weight="600">
+        3 Soumissions Gratuites
+      </text>
+      <ellipse cx="120" cy="150" rx="4" ry="6" fill="#0891b2" opacity="0.6"/>
+      <ellipse cx="280" cy="160" rx="4" ry="6" fill="#0891b2" opacity="0.6"/>
+      <ellipse cx="130" cy="250" rx="3" ry="5" fill="#0891b2" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="instructions">
+    <h2>Comment utiliser votre logo</h2>
+    <p><strong>Option 1 - Télécharger le SVG:</strong> Le fichier <code>logo.svg</code> est disponible dans <code>public/logo.svg</code>. Vous pouvez le télécharger et l'utiliser directement.</p>
+    <p><strong>Option 2 - Convertir en PNG:</strong> Ouvrez cette page dans votre navigateur, faites un clic droit sur le logo et sélectionnez "Enregistrer l'image sous..." pour l'exporter en PNG.</p>
+    <p><strong>Option 3 - Utiliser un outil:</strong> Copiez le contenu du fichier SVG et utilisez un outil en ligne comme <code>cloudconvert.com</code> ou <code>svgtopng.com</code> pour le convertir en PNG haute résolution.</p>
+  </div>
+</body>
+</html>
