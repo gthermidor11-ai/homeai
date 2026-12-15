@@ -54,6 +54,27 @@ export default async function HomePage() {
           </main>
         </div>
 
+        <section id="verification" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-8 sm:py-12">
+          <h2 className="text-2xl font-bold text-slate-800">{t.hero.compareTitle}</h2>
+          <p className="mt-3 leading-relaxed text-slate-700">{t.hero.compareDesc}</p>
+          <h3 className="mt-6 text-lg font-bold text-slate-800">
+            {locale === "fr" ? "Comment vérifier un installateur au Québec?" : "How do I check an installer in Quebec?"}
+          </h3>
+          <p className="mt-2 leading-relaxed text-slate-700">
+            {locale === "fr"
+              ? "Demandez le nom légal de l’entreprise et son numéro de licence. Vérifiez que la licence est valide pour les travaux proposés et que le nom sur le contrat correspond à celui du registre."
+              : "Ask for the company’s legal name and licence number. Check that the licence covers the proposed work and that the name on the contract matches the registry."}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-cyan-800 underline underline-offset-4">
+            <a href="https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/">
+              {locale === "fr" ? "Vérifier la licence RBQ" : "Check the RBQ licence"}
+            </a>
+            <a href="https://www.cmmtq.org/boutique/repertoire_membres_cmmtq.php">
+              {locale === "fr" ? "Consulter le répertoire de la CMMTQ" : "Search the CMMTQ directory"}
+            </a>
+          </div>
+        </section>
+
         <ProductInsights locale={locale} />
 
         <footer className="bg-gradient-to-b from-slate-800 to-slate-900 text-white py-10 border-t-4 border-cyan-500">

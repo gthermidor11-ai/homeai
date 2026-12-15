@@ -45,7 +45,7 @@ export default function ProductInsights({ locale = "fr" }: { locale?: Locale }) 
   ]
 
   return (
-    <section className="py-8 sm:py-10 lg:py-12 bg-gradient-to-b from-slate-50 to-white">
+    <section id="modeles" className="scroll-mt-16 py-8 sm:py-10 lg:py-12 bg-gradient-to-b from-slate-50 to-white">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-6 sm:mb-8">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 mb-2">

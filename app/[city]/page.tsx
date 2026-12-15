@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
-import ProductInsights from "@/components/product-insights"
 import { getCityData, getAllCitySlugs, cityList } from "@/lib/city-data"
 import { getLocale } from "@/lib/locale"
 import { getTranslation } from "@/lib/translations"
@@ -125,13 +124,19 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                       ))}
                     </div>
                   )}
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-cyan-800 underline underline-offset-4">
+                    <Link href="/#modeles">
+                      {locale === "fr" ? "Comparer les modèles de chauffe-eau" : "Compare water heater models"}
+                    </Link>
+                    <Link href="/#verification">
+                      {locale === "fr" ? "Vérifier un installateur" : "Check an installer’s credentials"}
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </main>
         </div>
-
-        <ProductInsights locale={locale} />
 
         <section className="bg-slate-50 py-12 border-t-2 border-slate-200">
           <div className="container mx-auto px-4">
