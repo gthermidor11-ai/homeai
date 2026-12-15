@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/faq",
   "fr",
-  "Chauffe-eau : capacité, âge et dépannage | Questions fréquentes",
-  "Comment choisir entre 40 et 60 gallons, vérifier l’âge du réservoir et reconnaître les signes qui justifient de consulter un plombier.",
+  "Chauffe-eau électrique | Questions fréquentes Grand Montréal",
+  "Âge du réservoir, fuites, condo, assureur et jusqu’à 3 soumissions gratuites pour un chauffe-eau électrique dans le Grand Montréal.",
 )
 
 export default function Page() {

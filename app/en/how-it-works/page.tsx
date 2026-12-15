@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/comment-ca-marche",
   "en",
-  "How to Compare Up to 3 Water Heater Quotes in Greater Montreal",
-  "Compare up to 3 free quotes for an electric water heater. Find out what to ask about extra labour time, old tank removal, repairs and warranties.",
+  "How to Compare Up to 3 Electric Water Heater Quotes",
+  "Compare up to 3 free quotes for an electric water heater in Greater Montreal. Ask about extra labour time, old tank removal, repairs and warranties.",
 )
 
 export default function Page() {

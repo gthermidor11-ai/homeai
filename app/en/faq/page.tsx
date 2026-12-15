@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata(
   "/faq",
   "en",
-  "Water Heater FAQ | Tank Size, Quotes and Troubleshooting",
-  "Choosing between 40 and 60 gallons? Learn how to check tank age, compare installation quotes and warranties, and choose a plumber in Quebec.",
+  "Electric Water Heater FAQ | Greater Montreal Quotes",
+  "Tank age, leaks, condo access, insurance notices and up to 3 free quotes for electric water heaters in Greater Montreal.",
 )
 
 export default function Page() {

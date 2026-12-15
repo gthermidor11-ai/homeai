@@ -442,15 +442,15 @@ export default function FAQClient() {
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 mb-4">
               {locale === "fr" ? (
-                <>Foire aux questions – <span className="text-cyan-600">Chauffe-eau</span></>
+                <>Foire aux questions – <span className="text-cyan-600">chauffe-eau électrique</span></>
               ) : (
-                <>Frequently Asked Questions – <span className="text-cyan-600">Water Heaters</span></>
+                <>Frequently Asked Questions – <span className="text-cyan-600">electric water heaters</span></>
               )}
             </h1>
             <p className="text-lg text-slate-600">
-              {locale === "fr" 
-                ? "Chauffe-eau électrique résidentiel dans le Grand Montréal : choix, soumissions et situations courantes"
-                : "Residential electric water heaters in Greater Montreal: choices, quotes and common situations"}
+              {locale === "fr"
+                ? "Grand Montréal : comparer jusqu’à 3 soumissions, vérifier un installateur et préparer une réparation ou un remplacement"
+                : "Greater Montreal: compare up to 3 quotes, check an installer and prepare a repair or replacement"}
             </p>
           </div>
         </div>
