@@ -20,7 +20,7 @@ const guide = {
     steps: [
       "RemplacementChauffeEau.ca vous met en contact avec des installateurs de chauffe-eau électriques résidentiels du Grand Montréal. Indiquez le type de travaux, le nombre de réservoirs, la capacité, la marque, votre secteur, le moment souhaité et vos coordonnées.",
       "Avant de transmettre vos renseignements à un partenaire, nous vérifions sa licence RBQ et son adhésion à la CMMTQ. Chaque installateur décide s’il peut répondre. Vous pouvez comparer jusqu’à 3 soumissions gratuites selon les disponibilités dans votre secteur.",
-      "L’envoi du formulaire ne réserve pas de visite. Si une offre vous convient, vous convenez des travaux et de la date directement avec l’installateur. Vous pouvez aussi toutes les refuser, sans frais.",
+      "On vous contacte par téléphone ou par courriel dans les 24 heures. Ce délai concerne le premier contact, pas la date des travaux. Vous choisissez directement avec l’installateur quand procéder, ou vous refusez toutes les offres sans frais.",
     ],
     safety: "Une fuite est en cours? Appelez un service de plomberie d’urgence sans attendre de réponse en ligne.",
     sources: "Avant de vous engager",
@@ -44,7 +44,7 @@ const guide = {
     steps: [
       "RemplacementChauffeEau.ca connects you with residential electric water heater installers in Greater Montreal. The form asks about the work, number of tanks, capacity, brand, location, timing and how to reach you.",
       "Before sharing your details with a partner, we check their RBQ licence and CMMTQ membership. Each installer decides whether they can respond. You can compare up to 3 free quotes depending on availability in your area.",
-      "Submitting the form doesn’t book a visit. If you like an offer, arrange the work and date directly with the installer. You can also decline all offers at no charge.",
+      "We’ll contact you by phone or email within 24 hours. That’s a commitment to get in touch, not an appointment. If you like an offer, arrange the work directly with the installer. You can also decline all offers at no charge.",
     ],
     safety: "Active leak? Call an emergency plumbing service now rather than waiting for a reply online.",
     sources: "Before you agree to the work",

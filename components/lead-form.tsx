@@ -449,6 +449,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                     type="button"
                     key={key}
                     onClick={() => updateFormData("timeline", key)}
+                    aria-pressed={formData.timeline === key}
                     className={`p-4 rounded-lg border-2 transition-all duration-200 text-sm font-medium text-left ${
                       formData.timeline === key
                         ? "border-cyan-600 bg-cyan-50 shadow-lg"
@@ -459,6 +460,13 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                   </button>
                 ))}
               </div>
+              {formData.timeline === "asap" && (
+                <p role="status" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+                  {locale === "fr"
+                    ? "Ce formulaire ne déclenche pas de visite d’urgence. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne."
+                    : "This form doesn’t dispatch emergency help. If your tank is leaking now, call an emergency plumbing service instead of waiting for an online reply."}
+                </p>
+              )}
             </div>
           </div>
 
@@ -492,16 +500,18 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
         <div className="space-y-6 animate-in fade-in duration-300">
           <div className="text-center mb-8">
             <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step6Title}</h2>
-            <p className="text-slate-600">{t.wizard.step6Subtitle}</p>
+            <p className="text-slate-600">{t.hero.followUp}</p>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+              <label htmlFor="lead-name" className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
                 <User className="w-5 h-5 text-cyan-600" />
                 {t.form.name}
               </label>
               <Input
+                id="lead-name"
+                autoComplete="name"
                 type="text"
                 value={formData.name}
                 onChange={(e) => updateFormData("name", e.target.value)}
@@ -511,11 +521,13 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+              <label htmlFor="lead-email" className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
                 <Mail className="w-5 h-5 text-cyan-600" />
                 {t.form.email}
               </label>
               <Input
+                id="lead-email"
+                autoComplete="email"
                 type="email"
                 value={formData.email}
                 onChange={(e) => updateFormData("email", e.target.value)}
@@ -525,11 +537,13 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+              <label htmlFor="lead-phone" className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
                 <Phone className="w-5 h-5 text-cyan-600" />
                 {t.form.phone}
               </label>
               <Input
+                id="lead-phone"
+                autoComplete="tel"
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => updateFormData("phone", e.target.value)}
@@ -539,11 +553,13 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+              <label htmlFor="lead-postal" className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
                 <MapPinned className="w-5 h-5 text-cyan-600" />
                 {t.form.postalCode}
               </label>
               <Input
+                id="lead-postal"
+                autoComplete="postal-code"
                 type="text"
                 value={formData.postalCode}
                 onChange={(e) => updateFormData("postalCode", e.target.value.toUpperCase())}
@@ -557,7 +573,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
           <p className="text-sm text-slate-600">{t.form.disclosure}</p>
 
           {error && (
-            <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700 text-sm">{error}</div>
+            <div role="alert" className="p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700 text-sm">{error}</div>
           )}
 
           <div className="flex gap-4 pt-4">

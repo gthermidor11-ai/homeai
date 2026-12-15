@@ -156,6 +156,10 @@ export default function FAQClient() {
 
   const faqSoumissionFr = [
     {
+      question: "Quand va-t-on me contacter après l’envoi du formulaire?",
+      answer: `${t.hero.followUp} Ce délai s’applique au premier contact. Il ne garantit ni la réception des soumissions dans les 24 heures ni une visite le jour même. Vous pouvez comparer jusqu’à 3 soumissions gratuites selon les disponibilités locales.`,
+    },
+    {
       question: "Comment demander jusqu’à 3 soumissions gratuites?",
       answer: (
         <>
@@ -239,6 +243,10 @@ export default function FAQClient() {
   ]
 
   const faqSoumissionEn = [
+    {
+      question: "How soon will I hear back after submitting the form?",
+      answer: `${t.hero.followUp} That’s the time to first contact, not a promise of quotes or a visit within 24 hours. You can compare up to 3 free quotes depending on local availability.`,
+    },
     {
       question: "How do I request up to 3 free quotes?",
       answer: (
