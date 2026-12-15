@@ -10,10 +10,11 @@ import { getTranslation } from "@/lib/translations"
 const content = {
   fr: {
     backHome: "Retour à l'accueil",
-    title: "Composants essentiels à l'installation d'un chauffe-eau",
-    subtitle: "Comprendre les éléments de sécurité indispensables pour une installation conforme et sécuritaire",
-    diagramCaption: "Schéma conforme - Cliquez sur un composant",
-    located: "Localisé sur le diagramme",
+    title: "Installation d’un chauffe-eau électrique : trois pièces à repérer",
+    subtitle: "Vous faites remplacer votre réservoir? Voici comment parler du bac, du robinet et du tuyau d’évacuation avec l’installateur avant de vous engager.",
+    diagramCaption: "Sélectionnez une fiche pour repérer la pièce sur le schéma.",
+    alt: "Chauffe-eau avec bac en dessous, robinet sur l’arrivée d’eau froide et tuyau d’évacuation à gauche",
+    located: "En surbrillance sur le schéma",
     ctaTitle: "Installation d’un chauffe-eau électrique?",
     ctaDesc: "Le service est gratuit et sans engagement. Le nombre de réponses dépend des disponibilités dans votre secteur du Grand Montréal.",
     ctaButton: "Comparer jusqu’à 3 soumissions gratuites",
@@ -21,20 +22,20 @@ const content = {
       {
         id: "retention",
         title: "Bac de rétention",
-        description: "Contient l'eau en cas de fuite ou défaillance. Limite les dommages et prévient les infiltrations.",
-        details: "Doit être raccordé à un drain pour évacuation automatique selon les normes.",
+        description: "Le bac sous le réservoir recueille l’eau qui s’écoule. Un bac ne suffit pas à lui seul pour prévenir un dégât d’eau.",
+        details: "« Le prix comprend-il le bac et son raccordement? Où l’eau s’écoulera-t-elle dans mon sous-sol? »",
       },
       {
         id: "valve",
-        title: "Valve d'arrêt",
-        description: "Coupe rapidement l'alimentation en eau froide en cas d'urgence ou intervention.",
-        details: "Doit être accessible et fonctionnelle. Réduit les risques de dégâts d'eau.",
+        title: "Robinet d’arrêt",
+        description: "Sur la conduite d’eau froide, ce robinet permet d’isoler le chauffe-eau pour les travaux.",
+        details: "« Est-ce que le robinet actuel peut rester en place? Si vous devez le remplacer, est-ce compris dans le prix? »",
       },
       {
-        id: "droptube",
-        title: "Drop tube sécuritaire",
-        description: "Dirige l'eau froide vers le bas du réservoir lors du remplissage.",
-        details: "Réduit turbulences et éclaboussures. Limite les risques liés à la pression.",
+        id: "discharge",
+        title: "Tuyau d’évacuation",
+        description: "Ce tuyau, à l’extérieur du réservoir, dirige l’eau que peut laisser sortir la soupape de décharge. Cette eau peut être très chaude.",
+        details: "« Où se termine le tuyau de la soupape? Est-ce que son remplacement est prévu si le nouveau réservoir est plus haut? »",
       },
     ],
     usefulLinks: "Liens Utiles",
@@ -44,31 +45,32 @@ const content = {
   },
   en: {
     backHome: "Back to home",
-    title: "Essential Components for Water Heater Installation",
-    subtitle: "Understanding the essential safety elements for a compliant and safe installation",
-    diagramCaption: "Compliant diagram - Click on a component",
-    located: "Located on the diagram",
+    title: "Electric water heater installation: three parts to recognize",
+    subtitle: "Replacing a tank? Here’s what to ask the installer about the drain pan, shut-off valve and discharge pipe before agreeing to the work.",
+    diagramCaption: "Select a card to highlight the part in the diagram.",
+    alt: "Water heater with a pan underneath, a shut-off valve on the cold water line and a discharge pipe on the left",
+    located: "Highlighted in the diagram",
     ctaTitle: "Electric water heater installation?",
     ctaDesc: "The service is free, with no obligation. The number of responses depends on installer availability in your area of Greater Montreal.",
     ctaButton: "Compare up to 3 free quotes",
     components: [
       {
         id: "retention",
-        title: "Drip Pan",
-        description: "Contains water in case of leak or failure. Limits damage and prevents infiltrations.",
-        details: "Must be connected to a drain for automatic evacuation according to standards.",
+        title: "Drain pan",
+        description: "The pan under the tank catches water from leaks. A pan alone can’t prevent water damage.",
+        details: "“Does the price include the pan and its drain connection? Where will the water go in my basement?”",
       },
       {
         id: "valve",
-        title: "Shut-off Valve",
-        description: "Quickly cuts off cold water supply in case of emergency or intervention.",
-        details: "Must be accessible and functional. Reduces risk of water damage.",
+        title: "Shut-off valve",
+        description: "This valve on the cold water line lets the installer isolate the tank while working on it.",
+        details: "“Can the existing valve stay? If you need to replace it, is that included in the price?”",
       },
       {
-        id: "droptube",
-        title: "Dip Tube",
-        description: "Directs cold water to the bottom of the tank during filling.",
-        details: "Reduces turbulence and splashing. Limits pressure-related risks.",
+        id: "discharge",
+        title: "Discharge pipe",
+        description: "This pipe runs down the outside of the tank and carries water away from the relief valve. The water can be very hot.",
+        details: "“Where does the discharge pipe end? If the new tank is taller, does the price include replacing the pipe if needed?”",
       },
     ],
     usefulLinks: "Useful Links",
@@ -85,9 +87,9 @@ export default function InstallationComposantsClient() {
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null)
 
   const componentPositions = [
-    { id: "retention", color: "cyan", highlight: { top: "80%", left: "20%", width: "60%", height: "12%" } },
-    { id: "valve", color: "slate", highlight: { top: "5%", left: "60%", width: "25%", height: "12%" } },
-    { id: "droptube", color: "emerald", highlight: { top: "10%", left: "18%", width: "20%", height: "65%" } },
+    { id: "retention", color: "cyan", highlight: { top: "79%", left: "27%", width: "45%", height: "13%" } },
+    { id: "valve", color: "slate", highlight: { top: "7%", left: "60%", width: "15%", height: "9%" } },
+    { id: "discharge", color: "emerald", highlight: { top: "17%", left: "28%", width: "7%", height: "56%" } },
   ]
 
   const icons = {
@@ -101,7 +103,7 @@ export default function InstallationComposantsClient() {
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
       </svg>
     ),
-    droptube: (
+    discharge: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
@@ -149,9 +151,9 @@ export default function InstallationComposantsClient() {
       <section className="py-4 md:py-6 px-4">
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col lg:flex-row gap-6 items-start">
-            <figure className="bg-white rounded-lg shadow-md p-4 lg:w-1/4 mx-auto lg:mx-0 relative">
+            <figure className="bg-white rounded-lg shadow-md p-4 w-full max-w-xs lg:w-1/4 mx-auto lg:mx-0 relative">
               <div className="relative w-full max-w-[250px] mx-auto">
-                <img src="/images/image0.jpeg" alt={c.diagramCaption} className="w-full h-auto" />
+                <img src={locale === "fr" ? "/images/image0.jpeg" : "/images/tank-parts-en.webp"} width={500} height={620} alt={c.alt} className="w-full h-auto" />
                 {componentPositions.map((comp) => (
                   <div
                     key={comp.id}
@@ -184,6 +186,7 @@ export default function InstallationComposantsClient() {
                     onClick={() => setSelectedComponent(selectedComponent === comp.id ? null : comp.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault()
                         setSelectedComponent(selectedComponent === comp.id ? null : comp.id)
                       }
                     }}
@@ -196,7 +199,7 @@ export default function InstallationComposantsClient() {
                       <div className={`w-12 h-12 rounded-full ${bgClass} flex items-center justify-center flex-shrink-0 ${textClass}`}>
                         {icons[comp.id as keyof typeof icons]}
                       </div>
-                      <h2 className="text-base md:text-lg font-bold text-slate-800 leading-tight">{comp.title}</h2>
+                      <h2 className="text-base xl:text-lg font-bold text-slate-800 leading-tight">{comp.title}</h2>
                     </div>
                     <div className="text-slate-600 text-sm md:text-base leading-relaxed space-y-3">
                       <p>{comp.description}</p>
@@ -222,7 +225,15 @@ export default function InstallationComposantsClient() {
 
       <section className="py-8 md:py-10 px-4">
         <div className="container mx-auto max-w-3xl text-center">
-          <div className="bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-2xl p-6 md:p-8 text-white shadow-2xl">
+          <p className="mb-6 text-slate-700">
+            {locale === "fr"
+              ? "Ce schéma est un aide-mémoire. Seul un professionnel sur place peut évaluer votre installation. "
+              : "This diagram is a reference. Have a professional assess your installation on site. "}
+            <a className="text-cyan-800 underline underline-offset-4" href="https://www.cmmtq.org/bibliotheque?doc=184">
+              {locale === "fr" ? "Fiche PL-22 de la CMMTQ sur le tuyau d’évacuation" : "CMMTQ guidance on discharge pipes (French)"}
+            </a>
+          </p>
+          <div className="bg-gradient-to-r from-cyan-800 to-cyan-900 rounded-2xl p-6 md:p-8 text-white shadow-2xl">
             <h2 className="text-xl md:text-2xl font-bold mb-3">{c.ctaTitle}</h2>
             <p className="text-cyan-50 mb-4 text-base">{c.ctaDesc}</p>
             <Link href={localizedPath("/#soumission", locale)} className="inline-block bg-white text-cyan-600 px-6 py-3 rounded-lg font-bold text-base hover:bg-cyan-50 transition-all shadow-lg hover:scale-105">

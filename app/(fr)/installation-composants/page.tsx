@@ -5,7 +5,7 @@ export const metadata = pageMetadata(
   "/installation-composants",
   "fr",
   "Installation de chauffe-eau : les composants à vérifier",
-  "Repérez le bac de rétention, la valve d’arrêt et le tube plongeur sur le schéma et préparez vos questions pour l’installateur.",
+  "Repérez le bac de rétention, le robinet d’arrêt et le tuyau d’évacuation sur le schéma du chauffe-eau électrique. Voyez quoi demander à l’installateur.",
 )
 
 export default function Page() {
