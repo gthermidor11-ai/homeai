@@ -10,9 +10,9 @@ const examples = [
     Icon: Shield,
     fr: {
       label: "Meilleure garantie",
-      badge: "Choix du consommateur québécois",
+      badge: "Choix du consommateur",
       bullets: [
-        "Fabriqué à Montréal — choix du consommateur québécois.",
+        "Fabriqué à Montréal — choix du consommateur.",
         "Souvent la meilleure garantie sur le marché local.",
         "Éléments chauffants de meilleure qualité — moins de bris courants.",
         "Pièces et service bien implantés ici : plus simple en réparation.",
@@ -22,9 +22,9 @@ const examples = [
     },
     en: {
       label: "Best warranty",
-      badge: "Quebec consumers’ choice",
+      badge: "Consumers’ choice",
       bullets: [
-        "Made in Montreal — Quebec consumers’ choice.",
+        "Made in Montreal — consumers’ choice.",
         "Often the strongest local warranty.",
         "Better heating elements — fewer common failures.",
         "Parts and service are well established here, so repairs are easier.",
