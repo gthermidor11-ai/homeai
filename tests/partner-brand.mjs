@@ -101,6 +101,13 @@ test("customer email templates in submit-lead do not expose partner identity", (
   assert.doesNotMatch(customerTemplates, partnerIdentity)
 })
 
+test("partner page does not publish pack volumes or unit rates", () => {
+  const partners = read("components/partners-page.tsx")
+  assert.doesNotMatch(partners, />50<|>200</)
+  assert.doesNotMatch(partners, /coût unitaire|unit cost/i)
+  assert.match(partners, /Aucun tarif public|No public rates/)
+})
+
 test("Réparation skips the automated priced install quote email", () => {
   const route = read("app/api/submit-lead/route.ts")
   assert.match(route, /function isRepairRequest/)
