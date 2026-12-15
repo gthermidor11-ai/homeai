@@ -32,33 +32,36 @@ export default function ServiceAreaDirectory({ locale, regions, current }: Props
   }
 
   return (
-    <nav id="secteurs" aria-label={title} className="scroll-mt-20 border-t border-slate-200 bg-slate-50 px-5 py-10 sm:py-14">
+    <nav id="secteurs" aria-label={title} className="scroll-mt-20 border-t border-slate-200 bg-slate-50 px-4 py-8 sm:px-5 sm:py-10">
       <div className="mx-auto max-w-5xl">
-        <h2 className="mb-5 text-2xl font-bold text-slate-900 sm:text-3xl">{title}</h2>
+        <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-slate-900 sm:text-2xl">
+          <MapPin className="size-5 text-cyan-700" aria-hidden />
+          {title}
+        </h2>
         <div className="divide-y divide-slate-200 border-y border-slate-200">
           {regions.map(({ name, hub, areas }) => {
             const cities = areas.filter(({ slug }) => slug !== hub)
             return (
-              <div key={name} className="grid gap-2 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                <h3 className="text-lg font-bold text-slate-900">
+              <div key={name} className="grid gap-2 py-3 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-3">
+                <h3 className="text-base font-bold text-slate-900 sm:text-lg">
                   {hub ? areaLink(hub, name) : name}
                 </h3>
-                {hub === "montreal" && (
-                  <p className="self-center text-slate-600">
-                    {french
-                      ? "Tous les arrondissements, dont Anjou et Saint-Léonard, ainsi que l’Ouest-de-l’Île."
-                      : "All Montreal boroughs, including Anjou and Saint-Léonard, plus the West Island."}
-                  </p>
-                )}
-                {hub === "laval" && (
-                  <p className="self-center text-slate-600">
-                    {french ? "Laval, y compris Chomedey et Sainte-Rose." : "Laval, including Chomedey and Sainte-Rose."}
-                  </p>
-                )}
-                {cities.length > 0 && (
-                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                {cities.length > 0 ? (
+                  <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                     {cities.map(({ slug, label }) => <li key={slug}>{areaLink(slug, label)}</li>)}
                   </ul>
+                ) : (
+                  <p className="text-sm text-slate-500">
+                    {hub === "montreal"
+                      ? french
+                        ? "Tous les arrondissements + Ouest-de-l’Île"
+                        : "All boroughs + West Island"
+                      : hub === "laval"
+                        ? french
+                          ? "Incl. Chomedey, Sainte-Rose"
+                          : "Incl. Chomedey, Sainte-Rose"
+                        : null}
+                  </p>
                 )}
               </div>
             )
