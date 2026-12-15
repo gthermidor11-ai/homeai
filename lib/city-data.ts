@@ -7,6 +7,7 @@ export interface CityData {
   subtitle: string
   localInfo: string
   localText: string
+  englishAdvice: string
   metaTitle: string
   metaDescription: string
   additionalInfo?: string[]
@@ -15,6 +16,7 @@ export interface CityData {
 export const cityData: Record<string, CityData> = {
   laval: {
     slug: "laval",
+    englishAdvice: "If your basement in Chomedey or Sainte-Rose has been renovated, measure doorways, stair turns and the available height above the drain pan. Tanks of the same capacity can have different diameters. Ask whether removal and reconnection are included.",
     name: "Laval",
     displayName: "Laval",
     region: "Région de Laval",
@@ -32,6 +34,7 @@ export const cityData: Record<string, CityData> = {
   },
   montreal: {
     slug: "montreal",
+    englishAdvice: "In a Rosemont or Plateau multiplex, identify the tank serving your unit and arrange access to the mechanical room. Coordinate any shared water shutoff with neighbours and ask about carrying the old tank down exterior stairs.",
     name: "Montréal",
     displayName: "Montréal",
     region: "Île de Montréal",
@@ -49,6 +52,7 @@ export const cityData: Record<string, CityData> = {
   },
   rivesud: {
     slug: "rivesud",
+    englishAdvice: "Confirm delivery terms for your South Shore municipality. In a finished basement, identify the nearest drain and ask whether the quote covers the pan, its drain connection and protection for the floors.",
     name: "Rive-Sud",
     displayName: "Rive-Sud de Montréal",
     region: "Rive-Sud de Montréal",
@@ -66,6 +70,7 @@ export const cityData: Record<string, CityData> = {
   },
   rivenord: {
     slug: "rivenord",
+    englishAdvice: "On the North Shore, ask whether delivery and installation take place on the same visit. For a tank in a garage or outbuilding, explain whether the space is heated year-round and ask about any extra work needed.",
     name: "Rive-Nord",
     displayName: "Rive-Nord de Montréal",
     region: "Rive-Nord incluant Blainville et Sainte-Thérèse",
@@ -83,6 +88,7 @@ export const cityData: Record<string, CityData> = {
   },
   longueuil: {
     slug: "longueuil",
+    englishAdvice: "If you added a bathroom in your Saint-Hubert or Vieux-Longueuil home, explain which fixtures run at the same time. Compare the installer’s recommended capacity with your current tank and ask what connections are included.",
     name: "Longueuil",
     displayName: "Longueuil",
     region: "Longueuil - Rive-Sud",
@@ -100,6 +106,7 @@ export const cityData: Record<string, CityData> = {
   },
   brossard: {
     slug: "brossard",
+    englishAdvice: "For a high-rise near Quartier DIX30, confirm delivery hours and reserve the service elevator for both tanks. Check the building’s insurance and hallway protection requirements before booking.",
     name: "Brossard",
     displayName: "Brossard",
     region: "Brossard - Rive-Sud",
@@ -117,6 +124,7 @@ export const cityData: Record<string, CityData> = {
   },
   terrebonne: {
     slug: "terrebonne",
+    englishAdvice: "For a planned replacement in Lachenaie, La Plaine or Vieux-Terrebonne, ask whether the installation date depends on stock. For an active leak, contact an emergency plumber directly instead of waiting for an online response.",
     name: "Terrebonne",
     displayName: "Terrebonne",
     region: "Terrebonne - Lanaudière",
@@ -134,6 +142,7 @@ export const cityData: Record<string, CityData> = {
   },
   blainville: {
     slug: "blainville",
+    englishAdvice: "If the tank is under stairs or behind a removable panel, prepare a wide photo and a close-up of the label for your conversation with the installer. Confirm who removes and reinstalls the panels.",
     name: "Blainville",
     displayName: "Blainville",
     region: "Blainville - Rive-Nord",
@@ -151,6 +160,7 @@ export const cityData: Record<string, CityData> = {
   },
   mirabel: {
     slug: "mirabel",
+    englishAdvice: "Identify your sector, such as Saint-Janvier or Domaine-Vert. If the tank is in a separate building or down a long driveway, ask whether the quote includes carrying both tanks between the building and the truck.",
     name: "Mirabel",
     displayName: "Mirabel",
     region: "Mirabel - Basses-Laurentides",
@@ -162,12 +172,13 @@ export const cityData: Record<string, CityData> = {
     metaDescription: "À Mirabel, vérifiez la livraison et la manutention du chauffe-eau jusqu’au bâtiment concerné. Préparez votre demande par secteur.",
     additionalInfo: [
       "Précisez le secteur de Mirabel et la facilité d’accès pour un camion (entrée, allée longue).",
-      "Comparez les soumissions pour la même capacité ou puissance afin de évaluer le coût total installé.",
+      "Pour comparer le coût total installé, vérifiez que les appareils ont la même capacité et la même puissance.",
       "Vérifiez ce qui est prévu pour la mise en service et les tests de sécurité après installation.",
     ],
   },
   steustache: {
     slug: "steustache",
+    englishAdvice: "If the water is lukewarm, note when the problem started and whether it affects every tap. Ask whether the installer provides a written diagnosis and credits that visit toward replacement. Check the original invoice for warranty coverage.",
     name: "Saint-Eustache",
     displayName: "Saint-Eustache",
     region: "Région de Saint-Eustache",
@@ -185,6 +196,7 @@ export const cityData: Record<string, CityData> = {
   },
   stjerome: {
     slug: "stjerome",
+    englishAdvice: "For a basement with an outside entrance in Bellefeuille or Saint-Antoine, plan which path to clear for a winter delivery. Tell the installer if the tank is in an unheated room and ask what adaptations the quote covers.",
     name: "Saint-Jérôme",
     displayName: "Saint-Jérôme",
     region: "Région de Saint-Jérôme",
@@ -202,6 +214,7 @@ export const cityData: Record<string, CityData> = {
   },
   stsauveur: {
     slug: "stsauveur",
+    englishAdvice: "For a seasonal cottage near Saint-Sauveur or Morin-Heights, arrange access and tell the installer when the water supply is shut off. Ask whether testing the new tank will require a second visit when the cottage reopens.",
     name: "Saint-Sauveur",
     displayName: "Saint-Sauveur",
     region: "Région de Saint-Sauveur, Sainte-Adèle et Morin-Heights",
@@ -219,6 +232,7 @@ export const cityData: Record<string, CityData> = {
   },
   chateauguay: {
     slug: "chateauguay",
+    englishAdvice: "Before moving from 40 to 60 gallons, note which activities use hot water at the same time. Ask whether a larger tank fits your space and whether electrical or plumbing changes are needed.",
     name: "Châteauguay",
     displayName: "Châteauguay",
     region: "Région de Châteauguay",
@@ -236,6 +250,7 @@ export const cityData: Record<string, CityData> = {
   },
   stjean: {
     slug: "stjean",
+    englishAdvice: "If the tank in your Saint-Luc or Iberville home is rented, check the contract before booking. Ask where the old unit must be returned and who will return it. Removal alone may not end the rental.",
     name: "Saint-Jean-sur-Richelieu",
     displayName: "Saint-Jean-sur-Richelieu",
     region: "Région de Saint-Jean-sur-Richelieu",
@@ -253,6 +268,7 @@ export const cityData: Record<string, CityData> = {
   },
   repentigny: {
     slug: "repentigny",
+    englishAdvice: "If your insurer has set a replacement deadline in Repentigny or Le Gardeur, give the installer the date and ask what proof your insurer accepts. Request an invoice showing the installation date and serial number.",
     name: "Repentigny",
     displayName: "Repentigny",
     region: "Région de Repentigny et Le Gardeur",

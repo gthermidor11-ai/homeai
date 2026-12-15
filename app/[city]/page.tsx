@@ -106,13 +106,13 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                   <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-4">
                     {t.hero.serviceTitle} {location}
                   </h2>
-                  <div lang="fr-CA" className="prose prose-slate max-w-none">
-                    <p className="text-slate-700 leading-relaxed mb-4 text-base sm:text-lg">{cityData.localInfo}</p>
-                    <p className="text-slate-600 leading-relaxed text-base">{cityData.localText}</p>
-                  </div>
+                  <p className="text-slate-700 leading-relaxed mb-4 text-base sm:text-lg">
+                    {locale === "fr" ? cityData.localInfo : cityData.englishAdvice}
+                  </p>
+                  {locale === "fr" && <p className="text-slate-600 leading-relaxed">{cityData.localText}</p>}
 
-                  {cityData.additionalInfo && cityData.additionalInfo.length > 0 && (
-                    <div lang="fr-CA" className="mt-6 space-y-3">
+                  {locale === "fr" && cityData.additionalInfo && cityData.additionalInfo.length > 0 && (
+                    <div className="mt-6 space-y-3">
                       {cityData.additionalInfo.map((info, index) => (
                         <div key={index} className="flex items-start gap-3">
                           <svg
@@ -157,7 +157,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                   <div className="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-cyan-600">
                     {city.displayName}
                   </div>
-                  <div className="text-xs text-slate-500 mt-1">{city.region}</div>
+                  {locale === "fr" && <div className="text-xs text-slate-500 mt-1">{city.region}</div>}
                 </Link>
               ))}
             </div>
