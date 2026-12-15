@@ -40,8 +40,6 @@ export const translations = {
       selectCity: "Sélectionnez votre ville",
       requests: "demandes",
       free: "Gratuit",
-      seeMore: "Voir détails",
-      seeLess: "Voir moins",
       anyBrand: "Peu importe",
       disclosure:
         "RemplacementChauffeEau.ca transmet vos coordonnées et les détails de votre projet aux partenaires disponibles dans votre secteur. Chaque installateur partenaire vérifié détient une licence RBQ et est membre de la CMMTQ. Jusqu’à 3 soumissions gratuites selon les disponibilités, sans engagement ni rendez-vous automatique.",
@@ -83,63 +81,20 @@ export const translations = {
       month: "Dans le mois",
       other: "Autre",
     },
-    products: {
-      title: "Comparer les modèles de chauffe-eau",
-      subtitle: "Comparez les formats, les caractéristiques et les garanties selon le modèle proposé.",
-      comparison: "Tableau Comparatif",
-      model: "Modèle / Série",
-      capacityCol: "Capacité",
-      type: "Type",
-      keyAdvantage: "Avantage Clé",
-      warranty: "Garantie",
-      giant: {
-        name: "Giant Expert Plus",
-        description: "Chauffe-eau haute performance fabriqués exclusivement pour entrepreneurs certifiés avec composants de qualité supérieure conçus pour la durabilité.",
-        features: [
-          "Disponible uniquement via installateurs professionnels",
-          "Éléments d'immersion moyenne densité et valve de drainage en laiton",
-          "Garantie de 8 ans contre fuite du réservoir intérieur et sur les composants"
-        ],
-        standout: "Durabilité professionnelle exclusive",
-      },
-      rheem: {
-        name: "Rheem Professional Classic",
-        description: "Chauffe-eau électriques durables de qualité professionnelle conçus pour une longue durée de vie avec éléments chauffants premium et tiges d'anode de qualité.",
-        features: [
-          "Valve de drainage en laiton à débit amélioré",
-          "Système EverKleen® auto-nettoyant réduit les sédiments",
-          "Conception de réservoir isolé réduit perte de chaleur"
-        ],
-        standout: "Anode premium + EverKleen®",
-      },
-      bradford: {
-        name: "Bradford White Classic",
-        description: "Contrôles automatiques à action rapide avec coupure d'énergie haute limite pour sécurité. Thermostat et dispositifs de sécurité fiables reconnus dans les installations professionnelles.",
-        features: [
-          "Contrôles automatiques à action rapide",
-          "Coupure d'énergie haute limite pour sécurité",
-          "Contrôle qualité rigoureux et fiabilité éprouvée"
-        ],
-        standout: "Contrôles de sécurité complets",
-      },
-      seoText1: "Pour un Giant Expert Plus, demandez le numéro de modèle exact et la durée de la garantie sur la cuve.",
-      seoText2: "Pour un Rheem Professional Classic, vérifiez la capacité en litres et les dimensions du modèle proposé.",
-      seoText3: "Pour un Bradford White, comme pour les autres marques, distinguez la garantie des pièces de celle de la main-d’œuvre.",
-    },
     footer: {
       siteName: "RemplacementChauffeEau.ca",
       description: "Comparez jusqu’à 3 soumissions gratuites pour l’installation, le remplacement ou la réparation de votre chauffe-eau électrique dans le Grand Montréal.",
       regions: "Secteurs desservis",
       brands: "Marques Populaires",
       partnersTitle: "Plombiers & Entrepreneurs",
-      partnersDesc: "Vous êtes plombier certifié? Rejoignez notre réseau et recevez des leads qualifiés.",
+      partnersDesc: "Vous installez ou réparez des chauffe-eau électriques dans le Grand Montréal? Faites-nous connaître vos secteurs.",
       becomePartner: "Devenir Partenaire",
       partnerSpace: "Espace Partenaires",
       rights: "Tous droits réservés",
       disclaimer: "La plateforme facilite la mise en relation. Les travaux sont réalisés par les installateurs.",
     },
     thankYou: {
-      title: "Merci ! Votre demande a été reçue avec succès.",
+      title: "Merci! Nous avons reçu votre demande.",
       backHome: "Retour à l'accueil",
     },
     faq: {
@@ -195,8 +150,6 @@ export const translations = {
       selectCity: "Select your city",
       requests: "requests",
       free: "Free",
-      seeMore: "See details",
-      seeLess: "See less",
       anyBrand: "Any brand",
       disclosure:
         "RemplacementChauffeEau.ca shares your contact and project details with available partners in your area. We check each verified partner installer’s RBQ licence and CMMTQ membership. You can compare up to 3 free quotes depending on availability. Your request does not book an appointment or commit you to any work.",
@@ -238,63 +191,20 @@ export const translations = {
       month: "Within 1 month",
       other: "Other",
     },
-    products: {
-      title: "Compare water heater models",
-      subtitle: "Compare sizes, features and warranties for the specific models offered.",
-      comparison: "Comparison Table",
-      model: "Model / Series",
-      capacityCol: "Capacity",
-      type: "Type",
-      keyAdvantage: "Key Advantage",
-      warranty: "Warranty",
-      giant: {
-        name: "Giant Expert Plus",
-        description: "High-performance water heaters manufactured exclusively for certified contractors with premium components designed for durability.",
-        features: [
-          "Available only through professional installers",
-          "Medium density immersion elements and brass drain valve",
-          "8-year warranty against inner tank leaks and components"
-        ],
-        standout: "Exclusive professional durability",
-      },
-      rheem: {
-        name: "Rheem Professional Classic",
-        description: "Durable professional-grade electric water heaters designed for long life with premium heating elements and quality anode rods.",
-        features: [
-          "Brass drain valve with improved flow",
-          "EverKleen® self-cleaning system reduces sediment",
-          "Insulated tank design reduces heat loss"
-        ],
-        standout: "Premium anode + EverKleen®",
-      },
-      bradford: {
-        name: "Bradford White Classic",
-        description: "Automatic quick-action controls with high-limit energy cutoff for safety. Reliable thermostat and safety devices recognized in professional installations.",
-        features: [
-          "Automatic quick-action controls",
-          "High-limit energy cutoff for safety",
-          "Rigorous quality control and proven reliability"
-        ],
-        standout: "Complete safety controls",
-      },
-      seoText1: "For a Giant Expert Plus, ask for the exact model number and the tank warranty period.",
-      seoText2: "For a Rheem Professional Classic, confirm the capacity in litres and the dimensions of the proposed model.",
-      seoText3: "For Bradford White and other brands, check the parts and labour warranties separately.",
-    },
     footer: {
       siteName: "RemplacementChauffeEau.ca",
       description: "Compare up to 3 free quotes for electric water heater installation, replacement or repair in Greater Montreal.",
       regions: "Service areas",
       brands: "Popular Brands",
       partnersTitle: "Plumbers & Contractors",
-      partnersDesc: "Are you a certified plumber? Join our network and receive qualified leads.",
+      partnersDesc: "Do you install or repair electric water heaters in Greater Montreal? Tell us which areas you serve.",
       becomePartner: "Become a Partner",
       partnerSpace: "Partner Space",
       rights: "All rights reserved",
       disclaimer: "We connect homeowners with installers. Installers carry out the work.",
     },
     thankYou: {
-      title: "Thank you! Your request has been received successfully.",
+      title: "Thank you! We’ve received your request.",
       backHome: "Back to Home",
     },
     faq: {
