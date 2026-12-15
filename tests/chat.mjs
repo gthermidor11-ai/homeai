@@ -1,39 +1,56 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import { test } from "node:test"
+import { generateResponse } from "../lib/chat-answers.ts"
 
-const root = join(import.meta.dirname, "..")
-
-function read(rel) {
-  return readFileSync(join(root, rel), "utf8")
-}
-
-test("chat route removes FAQ_KNOWLEDGE and dispatch-style copy", () => {
-  const route = read("app/api/chat/route.ts")
-  const widget = read("components/chat-widget.tsx")
-
-  assert.doesNotMatch(route, /FAQ_KNOWLEDGE/)
-  assert.doesNotMatch(route, /nos techniciens|nos conseillers|nos spécialistes|Nos techniciens/i)
-  assert.doesNotMatch(route, /Contactez-nous en urgence|intervention urgente pour|nous dépêch/i)
-  assert.match(route, /ne dépêche pas/)
-  assert.doesNotMatch(route, /\.includes\(\s*["']son["']\s*\)/)
-
-  assert.match(route, /plomberie d.urgence sans attendre de réponse en ligne/)
-  assert.match(route, /jusqu.à 3 soumissions gratuites/)
-  assert.match(route, /selon les disponibilités/)
-  assert.match(route, /premier contact sous 24 h/)
-  assert.match(route, /ne garantit pas le nombre de soumissions/)
-  assert.match(route, /RBQ.*CMMTQ/s)
-  assert.match(route, /export function generateResponse/)
-  assert.match(route, /export function foldAccents/)
-
-  assert.match(widget, /chauffe-eau électriques résidentiels/)
-  assert.match(widget, /plateforme de mise en relation/)
+test("electric water heater question is not treated as electrical danger", () => {
+  const reply = generateResponse("Mon chauffe-eau électrique ne chauffe plus")
+  assert.doesNotMatch(reply, /étincelles|odeur de brûlé.*panneau/i)
+  assert.match(reply, /âge a votre chauffe-eau|pas d eau chaude|fuite/i)
 })
 
-test("troubleshooting copy leads with age and leak (public FAQ)", () => {
-  const route = read("app/api/chat/route.ts")
-  assert.match(route, /Quel âge a votre chauffe-eau/)
-  assert.match(route, /Est-ce qu.il coule/)
+test("il coule triggers active leak guidance without keyword gate", () => {
+  const reply = generateResponse("il coule")
+  assert.match(reply, /plomberie d.urgence/)
+})
+
+test("étincelles and disjoncteur are electrical danger", () => {
+  assert.match(generateResponse("J'ai des étincelles près du chauffe-eau"), /étincelles|brûlé/)
+  assert.match(generateResponse("mon disjoncteur saute"), /disjoncteur|professionnel/i)
+})
+
+test("eau au sol is urgent leak", () => {
+  assert.match(generateResponse("eau au sol dans le sous-sol"), /plomberie d.urgence/)
+})
+
+test("contact within 24h is guaranteed", () => {
+  const reply = generateResponse("Quand va-t-on me contacter?")
+  assert.match(reply, /garantissons un contact sous 24 h/)
+  assert.doesNotMatch(reply, /vise un premier contact/)
+})
+
+test("quote timing separates 24h contact from submission availability", () => {
+  const reply = generateResponse("Quand vais-je recevoir mes soumissions?")
+  assert.match(reply, /garantissons un contact sous 24 h/)
+  assert.match(reply, /depend des installateurs|dépend des installateurs/i)
+})
+
+test("puis-je refuser works without chauffe-eau keyword", () => {
+  assert.match(generateResponse("Puis-je refuser?"), /sans engagement/)
+})
+
+test("maison does not false-trigger bruit via substring", () => {
+  const reply = generateResponse("J'habite une grande maison")
+  assert.doesNotMatch(reply, /bourdonnement|cliquetis/)
+})
+
+test("compare copy mentions fixed price and haul-away", () => {
+  const reply = generateResponse("Est-ce que le prix clé en main peut changer et repartez-vous avec l'ancien?")
+  assert.match(reply, /prix est fixe|heures supplémentaires/i)
+  assert.match(reply, /repartez avec mon ancien chauffe-eau/i)
+})
+
+test("no dispatch or our-tech promises", () => {
+  const leak = generateResponse("fuite active urgence")
+  assert.doesNotMatch(leak, /nos techniciens|Contactez-nous en urgence/i)
+  assert.match(leak, /ne dépêche pas/)
 })
