@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { getTranslation } from "@/lib/translations"
 import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
@@ -36,12 +36,51 @@ interface FormData {
   postalCode: string
 }
 
+const GOOGLE_ADS_CONVERSION_SEND_TO = "AW-17876672727/zmjRCLCroOQbENfBocxC"
+const CONVERSION_REDIRECT_FALLBACK_MS = 2000
+
+function isSuccessfulLeadResponse(result: unknown): result is { success: true } {
+  return (
+    typeof result === "object" &&
+    result !== null &&
+    "success" in result &&
+    (result as { success: unknown }).success === true
+  )
+}
+
+function trackLeadConversionAndRedirect(redirectUrl: string) {
+  let redirected = false
+  const redirect = () => {
+    if (redirected) return
+    redirected = true
+    window.location.href = redirectUrl
+  }
+
+  try {
+    const gtag = typeof window !== "undefined" ? (window as { gtag?: (...args: unknown[]) => void }).gtag : undefined
+    if (typeof gtag === "function") {
+      gtag("event", "conversion", {
+        send_to: GOOGLE_ADS_CONVERSION_SEND_TO,
+        value: 1.0,
+        currency: "CAD",
+        event_callback: redirect,
+      })
+      window.setTimeout(redirect, CONVERSION_REDIRECT_FALLBACK_MS)
+    } else {
+      redirect()
+    }
+  } catch {
+    redirect()
+  }
+}
+
 export default function LeadForm({ regions, current }: { regions: ServiceAreas; current?: string }) {
   const { locale } = useLocale()
   const t = getTranslation(locale)
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const submitInFlightRef = useRef(false)
 
   const [formData, setFormData] = useState<FormData>(() => ({
     workType: "",
@@ -77,11 +116,14 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   }
 
   const handleSubmit = async () => {
+    if (submitInFlightRef.current || isSubmitting) return
+
     if (!formData.name || !formData.email || !formData.phone || !formData.postalCode) {
       setError(locale === "fr" ? "Veuillez remplir tous les champs obligatoires" : "Please fill all required fields")
       return
     }
 
+    submitInFlightRef.current = true
     setIsSubmitting(true)
     setError(null)
 
@@ -101,21 +143,24 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
       const result = await response.json()
 
       if (!response.ok) {
-        throw new Error(result.error || "Failed to submit form")
+        throw new Error(
+          typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
+            ? result.error
+            : "Failed to submit form",
+        )
       }
 
-      // Track Google Ads conversion
-      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-        (window as any).gtag("event", "conversion", {
-          send_to: "AW-17876672727/zmjRCLCroOQbENfBocxC",
-          value: 1.0,
-          currency: "CAD",
-        })
+      if (!isSuccessfulLeadResponse(result)) {
+        throw new Error(
+          typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
+            ? result.error
+            : "Failed to submit form",
+        )
       }
-      
-      // Redirect immediately after successful submission
-      window.location.href = localizedPath("/merci", locale)
+
+      trackLeadConversionAndRedirect(localizedPath("/merci", locale))
     } catch (err) {
+      submitInFlightRef.current = false
       setError(
         err instanceof Error
           ? `${locale === "fr" ? "Erreur" : "Error"}: ${err.message}`

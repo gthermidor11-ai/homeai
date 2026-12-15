@@ -1,6 +1,5 @@
 "use client"
 
-import Script from "next/script"
 import Link from "next/link"
 import { CheckCircle2 } from "lucide-react"
 import { getTranslation } from "@/lib/translations"
@@ -13,16 +12,6 @@ export default function ThankYouClient() {
 
   return (
     <>
-      <Script id="google-ads-conversion" strategy="afterInteractive">
-        {`
-          gtag('event', 'conversion', {
-              'send_to': 'AW-17876672727/zmjRCLCroOQbENfBocxC',
-              'value': 1.0,
-              'currency': 'CAD'
-          });
-        `}
-      </Script>
-
       <div className="min-h-screen bg-slate-50 flex items-start justify-center px-3 py-4 sm:py-8">
         <div className="max-w-2xl w-full">
           <div className="text-center mb-4 sm:mb-6">
