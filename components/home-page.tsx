@@ -1,6 +1,7 @@
 import { serviceAreas } from "@/lib/service-areas"
 import ServiceAreaDirectory from "@/components/service-area-directory"
 import LeadForm from "@/components/lead-form"
+import QuoteHeading from "@/components/quote-heading"
 import ProductInsights from "@/components/product-insights"
 import { quoteService } from "@/lib/seo"
 import { localizedPath } from "@/lib/locale"
@@ -22,14 +23,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <div className="relative z-10 flex flex-col">
           <main className="flex items-start pt-1 pb-2 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl w-full">
-              <div className="text-center mb-7 sm:mb-8">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-800 mb-1 leading-tight px-2">
-                  {t.hero.h1Generic}
-                </h1>
-                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-cyan-600 font-bold px-4 mb-2">
-                  {t.hero.subtitle}
-                </p>
-              </div>
+              <QuoteHeading locale={locale} />
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
                 <div className="hidden lg:flex flex-col items-center justify-center">

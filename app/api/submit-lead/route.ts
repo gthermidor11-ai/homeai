@@ -31,11 +31,13 @@ export async function POST(request: Request) {
 
     const capacityLabel = capacity || "Non spécifiée"
     const brandLabel = brand || "Giant"
+    // Older forms may still submit "Installation" or "Urgence".
+    const service = workType === "Nouvelle installation" || workType === "Remplacement" || workType === "Réparation"
+      ? workType
+      : "Installation"
     const serviceDescription = workType === "Urgence"
       ? "Installation chauffe-eau urgence"
-      : workType === "Réparation"
-      ? `Réparation chauffe-eau ${capacityLabel} ${brandLabel}`
-      : `Installation chauffe-eau ${capacityLabel} ${brandLabel}`
+      : `${service} de chauffe-eau électrique ${capacityLabel} ${brandLabel}`
 
     const quoteHtml = `
 <!DOCTYPE html>
@@ -112,7 +114,7 @@ export async function POST(request: Request) {
               <tr style="background:#f8fafc;">
                 <td style="padding:14px 16px;font-size:14px;color:#0f172a;border-bottom:1px solid #e2e8f0;">
                   <strong>${serviceDescription}</strong><br/>
-                  <span style="font-size:12px;color:#64748b;">Installation compl&egrave;te conforme aux normes en vigueur</span>
+                  <span style="font-size:12px;color:#64748b;">${service} conforme aux normes en vigueur</span>
                 </td>
                 <td align="center" style="padding:14px 16px;font-size:14px;color:#0f172a;border-bottom:1px solid #e2e8f0;">${qty}</td>
                 <td align="right" style="padding:14px 16px;font-size:14px;color:#0f172a;border-bottom:1px solid #e2e8f0;">${unitPrice}&nbsp;$</td>

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
+import QuoteHeading from "@/components/quote-heading"
 import { englishArea, getCityData, getAllCitySlugs } from "@/lib/city-data"
 import { serviceAreas } from "@/lib/service-areas"
 import ServiceAreaDirectory from "@/components/service-area-directory"
@@ -51,14 +52,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
         <div className="relative z-10 min-h-screen flex flex-col">
           <main className="flex-1 flex items-center py-4 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl">
-              <div className="text-center mb-7 lg:mb-8">
-                <h1 className="mx-auto max-w-5xl text-balance text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-800 mb-2 sm:mb-3 leading-tight px-2">
-                  {t.hero.h1City} {location}
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-cyan-600 font-bold px-4">
-                  {t.hero.subtitle}
-                </p>
-              </div>
+              <QuoteHeading locale={locale} location={location} />
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
                 <div className="hidden lg:flex flex-col items-center justify-center">

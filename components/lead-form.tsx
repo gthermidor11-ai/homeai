@@ -6,28 +6,25 @@ import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
 import type { ServiceAreas } from "@/lib/service-areas"
 import { Input } from "@/components/ui/input"
-import { 
-  Wrench, 
-  Flame, 
-  Home, 
-  AlertCircle, 
-  Droplet, 
-  HelpCircle, 
-  MapPin, 
-  Clock, 
-  User, 
-  Mail, 
-  Phone, 
+import {
+  Wrench,
+  ArrowLeftRight,
+  Home,
+  HelpCircle,
+  MapPin,
+  Clock,
+  User,
+  Mail,
+  Phone,
   MapPinned,
   Award,
   CheckCircle2,
   Zap,
-  Settings,
   ArrowLeft,
 } from "lucide-react"
 
 interface FormData {
-  workType: string
+  workType: "Nouvelle installation" | "Remplacement" | "Réparation" | ""
   quantity: string
   capacity: string
   brand: string
@@ -43,6 +40,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   const { locale } = useLocale()
   const t = getTranslation(locale)
   const [step, setStep] = useState(1)
+  const [choosingInstallation, setChoosingInstallation] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -61,8 +59,17 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
 
   const totalSteps = 6
   const progress = (step / totalSteps) * 100
+  const choices = choosingInstallation
+    ? [
+        { value: "Remplacement", label: t.workTypes.Remplacement, hint: t.workTypes.existingTank, icon: ArrowLeftRight },
+        { value: "Nouvelle installation", label: t.workTypes.newInstallation, hint: t.workTypes.noTank, icon: Home },
+      ] as const
+    : [
+        { value: "group", label: t.workTypes.installationGroup, hint: null, icon: Home },
+        { value: "Réparation", label: t.workTypes.Réparation, hint: null, icon: Wrench },
+      ] as const
 
-  const updateFormData = (field: keyof FormData, value: string) => {
+  const updateFormData = <K extends keyof FormData>(field: K, value: FormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
   }
 
@@ -159,7 +166,9 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
       {step === 1 && (
         <div className="space-y-3 sm:space-y-4 animate-in fade-in duration-300">
           <div className="text-center mb-3 sm:mb-5">
-            <h2 className="text-xl sm:text-3xl font-black text-slate-800 mb-1 sm:mb-2">{t.wizard.step1Title}</h2>
+            <h2 aria-live="polite" className="text-xl sm:text-3xl font-black text-slate-800 mb-1 sm:mb-2">
+              {choosingInstallation ? t.wizard.installationQuestion : t.wizard.step1Title}
+            </h2>
             <p className="text-sm sm:text-base text-slate-600 mb-2">{t.wizard.step1Subtitle}</p>
             <p className="text-xs sm:text-sm text-cyan-700 font-semibold flex items-center justify-center gap-1">
               <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -167,55 +176,41 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => {
-                updateFormData("workType", "Installation")
-                setTimeout(goToNextStep, 200)
-              }}
-              className={`col-span-2 p-3 sm:p-5 rounded-xl border-3 transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center gap-3 min-h-[80px] ${
-                formData.workType === "Installation"
-                  ? "border-cyan-600 bg-cyan-50 shadow-xl"
-                  : "border-slate-300 hover:border-cyan-400 hover:shadow-lg bg-white"
-              }`}
-            >
-              <Home className="w-10 h-10 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 text-cyan-600" />
-              <h3 className="text-sm sm:text-lg font-bold text-slate-800 leading-tight text-center">{t.workTypes.newInstall}</h3>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateFormData("workType", "Réparation")
-                setTimeout(goToNextStep, 200)
-              }}
-              className={`p-3 sm:p-6 rounded-xl border-3 transition-all duration-200 hover:scale-105 active:scale-95 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[140px] ${
-                formData.workType === "Réparation"
-                  ? "border-cyan-600 bg-cyan-50 shadow-xl"
-                  : "border-slate-300 hover:border-cyan-400 hover:shadow-lg bg-white"
-              }`}
-            >
-              <Settings className="w-10 h-10 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 text-blue-600" />
-              <h3 className="text-xs sm:text-lg font-bold text-slate-800 leading-tight text-center">{t.workTypes.repair}</h3>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateFormData("workType", "Urgence")
-                setTimeout(goToNextStep, 200)
-              }}
-              className={`p-3 sm:p-6 rounded-xl border-3 transition-all duration-200 hover:scale-105 active:scale-95 flex flex-col items-center justify-center min-h-[110px] sm:min-h-[140px] ${
-                formData.workType === "Urgence"
-                  ? "border-red-600 bg-red-50 shadow-xl"
-                  : "border-slate-300 hover:border-red-400 hover:shadow-lg bg-white"
-              }`}
-            >
-              <AlertCircle className="w-10 h-10 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 text-red-600" />
-              <h3 className="text-xs sm:text-lg font-bold text-slate-800 leading-tight text-center">{t.workTypes.emergency}</h3>
-            </button>
+          <div className="grid gap-3 min-[480px]:grid-cols-2">
+            {choices.map(({ value, label, hint, icon: Icon }) => (
+              <button
+                key={value}
+                type="button"
+                value={value}
+                aria-pressed={value === "group" ? !!formData.workType && formData.workType !== "Réparation" : formData.workType === value}
+                onClick={() => {
+                  if (value === "group") {
+                    setChoosingInstallation(true)
+                    return
+                  }
+                  updateFormData("workType", value)
+                  goToNextStep()
+                }}
+                className="flex min-h-20 items-center gap-3 rounded-xl border-2 border-slate-300 px-3 py-3 text-left text-sm font-bold text-slate-800 transition-colors hover:border-cyan-500 hover:bg-cyan-50 aria-pressed:border-cyan-600 aria-pressed:bg-cyan-50 min-[480px]:min-h-36 min-[480px]:flex-col min-[480px]:justify-center min-[480px]:text-center sm:text-base"
+              >
+                <Icon aria-hidden className="size-7 shrink-0 text-cyan-600 min-[480px]:size-10" />
+                <span className="text-balance">
+                  {label}
+                  {hint && <span className="mt-1 block text-sm font-normal text-slate-600">{hint}</span>}
+                </span>
+              </button>
+            ))}
           </div>
+          {choosingInstallation && (
+            <button
+              type="button"
+              onClick={() => setChoosingInstallation(false)}
+              className="mx-auto flex items-center gap-2 py-2 text-slate-600 hover:text-slate-900"
+            >
+              <ArrowLeft aria-hidden className="size-5" />
+              {t.wizard.back}
+            </button>
+          )}
         </div>
       )}
 
@@ -309,7 +304,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                   : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
               }`}
             >
-              <Flame className="w-14 h-14 mx-auto mb-4 text-cyan-600" />
+              <Zap className="w-14 h-14 mx-auto mb-4 text-cyan-600" />
               <h3 className="text-2xl font-bold text-slate-800 mb-2">40 Gal</h3>
               <p className="text-sm text-slate-600">{locale === "fr" ? "Usage modéré" : "Moderate use"}</p>
             </button>
@@ -326,7 +321,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                   : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
               }`}
             >
-              <Flame className="w-16 h-16 mx-auto mb-4 text-cyan-600" />
+              <Zap className="w-16 h-16 mx-auto mb-4 text-cyan-600" />
               <h3 className="text-2xl font-bold text-slate-800 mb-2">60 Gal</h3>
               <p className="text-sm text-slate-600">{locale === "fr" ? "Usage plus fréquent" : "Higher demand"}</p>
             </button>
