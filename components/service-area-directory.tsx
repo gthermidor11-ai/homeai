@@ -54,8 +54,8 @@ export default function ServiceAreaDirectory({ locale, regions, current }: Props
                   <p className="text-sm text-slate-500">
                     {hub === "montreal"
                       ? french
-                        ? "Tous les arrondissements + Ouest-de-l’Île"
-                        : "All boroughs + West Island"
+                        ? "Anjou, Saint-Léonard… + Ouest-de-l’Île"
+                        : "Anjou, Saint-Léonard… + West Island"
                       : hub === "laval"
                         ? french
                           ? "Incl. Chomedey, Sainte-Rose"
