@@ -263,61 +263,63 @@ export async function POST(request: Request) {
             <h2 style="color: #0891b2; margin-top: 0;">Merci ${name}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
-              Nous avons bien reçu votre demande de soumission pour un chauffe-eau. Les meilleurs professionnels qualifiés certifiés RBQ selon vos besoins vont vous contacter sous peu.
+              Nous avons bien re&ccedil;u votre demande. Sur le Grand Montr&eacute;al, notre plateforme facilite la comparaison de soumissions pour chauffe-eau &eacute;lectriques r&eacute;sidentiels aupr&egrave;s d&rsquo;installateurs partenaires v&eacute;rifi&eacute;s. Selon les disponibilit&eacute;s dans votre secteur, jusqu&rsquo;&agrave; 3 soumissions gratuites peuvent vous &ecirc;tre pr&eacute;sent&eacute;es &mdash; sans engagement.
             </p>
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
-              <p style="margin: 0; color: #0f172a; font-weight: bold;">Un expert vous contactera dans les 24 heures</p>
-              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">Par téléphone ou courriel selon votre préférence</p>
+              <p style="margin: 0; color: #0f172a; font-weight: bold;">Nous communiquerons avec vous d&rsquo;ici 24 heures</p>
+              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">Par t&eacute;l&eacute;phone ou par courriel pour donner suite &agrave; votre demande</p>
+              <p style="margin: 12px 0 0 0; color: #64748b; font-size: 13px;">Ce message ne confirme pas de rendez-vous, d&rsquo;installation, de soumission garantie ni d&rsquo;un envoi sur place.</p>
             </div>
             
-            <h3 style="color: #0891b2; margin-top: 30px;">Récapitulatif de votre demande:</h3>
+            <h3 style="color: #0891b2; margin-top: 30px;">R&eacute;capitulatif de votre demande</h3>
             <ul style="background: white; padding: 20px; border-radius: 8px; line-height: 1.8;">
               <li><strong>Service:</strong> ${workType}</li>
-              <li><strong>Nombre de chauffe-eau:</strong> ${quantity || "Non spécifié"}</li>
-              <li><strong>Capacité:</strong> ${capacityLabel}</li>
+              <li><strong>Nombre de chauffe-eau:</strong> ${quantity || "Non sp&eacute;cifi&eacute;"}</li>
+              <li><strong>Capacit&eacute;:</strong> ${capacityLabel}</li>
               <li><strong>Ville:</strong> ${city}</li>
-              <li><strong>Échéancier:</strong> ${timeline || "Non spécifié"}</li>
+              <li><strong>&Eacute;ch&eacute;ancier:</strong> ${timeline || "Non sp&eacute;cifi&eacute;"}</li>
             </ul>
-            
-            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 12px; padding: 25px; margin: 30px 0; text-align: center;">
-              <h3 style="color: white; margin: 0 0 15px 0; font-size: 20px;">CADEAU: Guide Gratuit Achat vs Location</h3>
-              <p style="color: #d1fae5; margin: 0 0 20px 0; font-size: 14px;">Découvrez pourquoi l'achat est 3x plus rentable que la location au Québec</p>
-              <a href="https://blobs.vusercontent.net/blob/Guide_RemplacementChauffeEau-iq0sgMfaVXnucvZd1CdsKgGgJsccu4.pdf" download="Guide_RemplacementChauffeEau.pdf" style="display: inline-block; background: white; color: #047857; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">Télécharger le Guide PDF</a>
-            </div>
             
             <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;" />
             
-            <h2 style="color: #0891b2;">Thank you ${name}!</h2>
+            <h2 style="color: #0891b2;">Thank you, ${name}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
-              We have received your water heater quote request. The best qualified RBQ certified professionals according to your needs will contact you shortly.
+              We&rsquo;ve received your request. In Greater Montreal, our platform helps you compare quotes for residential electric water heaters from verified partner installers. Depending on availability in your area, you may receive up to 3 free quotes &mdash; with no obligation.
             </p>
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
-              <p style="margin: 0; color: #0f172a; font-weight: bold;">An expert will contact you within 24 hours</p>
-              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">By phone or email according to your preference</p>
+              <p style="margin: 0; color: #0f172a; font-weight: bold;">We&rsquo;ll reach out within 24 hours</p>
+              <p style="margin: 10px 0 0 0; color: #64748b; font-size: 14px;">By phone or email to follow up on your request</p>
+              <p style="margin: 12px 0 0 0; color: #64748b; font-size: 13px;">This does not confirm an appointment, installation, guaranteed quote, or on-site dispatch.</p>
             </div>
             
-            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 12px; padding: 25px; margin: 30px 0; text-align: center;">
-              <h3 style="color: white; margin: 0 0 15px 0; font-size: 20px;">FREE GIFT: Buy vs Rent Guide</h3>
-              <p style="color: #d1fae5; margin: 0 0 20px 0; font-size: 14px;">Discover why buying is 3x more profitable than renting in Quebec</p>
-              <a href="https://blobs.vusercontent.net/blob/Guide_RemplacementChauffeEau-iq0sgMfaVXnucvZd1CdsKgGgJsccu4.pdf" download="Guide_RemplacementChauffeEau.pdf" style="display: inline-block; background: white; color: #047857; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">Download PDF Guide</a>
-            </div>
+            <h3 style="color: #0891b2; margin-top: 30px;">Your request summary</h3>
+            <ul style="background: white; padding: 20px; border-radius: 8px; line-height: 1.8;">
+              <li><strong>Service:</strong> ${workType}</li>
+              <li><strong>Number of water heaters:</strong> ${quantity || "Not specified"}</li>
+              <li><strong>Capacity:</strong> ${capacityLabel}</li>
+              <li><strong>City:</strong> ${city}</li>
+              <li><strong>Timeline:</strong> ${timeline || "Not specified"}</li>
+            </ul>
             
             <div style="text-align: center; margin-top: 40px;">
-              <a href="https://www.remplacementchauffeeau.ca" style="display: inline-block; background: #0891b2; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">Retour au site / Back to Website</a>
+              <a href="https://www.remplacementchauffeeau.ca" style="display: inline-block; background: #0891b2; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">Retour au site / Back to website</a>
             </div>
 
             <div style="background: #f1f5f9; border-radius: 8px; padding: 16px; margin-top: 24px; text-align: center;">
-              <p style="margin: 0; font-size: 14px; font-weight: 700; color: #0f172a;">R&eacute;pondre par courriel &agrave; <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0891b2;">inforemplacementchauffeeau@gmail.com</a> pour confirmer la soumission</p>
+              <p style="margin: 0; font-size: 14px; color: #334155;">Des questions? <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0891b2; font-weight: 600;">inforemplacementchauffeeau@gmail.com</a></p>
+              <p style="margin: 8px 0 0 0; font-size: 14px; color: #334155;">Questions? <a href="mailto:inforemplacementchauffeeau@gmail.com" style="color: #0891b2; font-weight: 600;">inforemplacementchauffeeau@gmail.com</a></p>
             </div>
           </div>
           
           <div style="background: #0f172a; padding: 20px; text-align: center;">
-            <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-              RemplacementChauffeEau.ca - Service de comparaison de soumissions<br />
-              Certifié RBQ | Réponse en moins de 24h
+            <p style="color: #94a3b8; font-size: 12px; margin: 0 0 6px 0;">
+              RemplacementChauffeEau.ca &mdash; plateforme de comparaison (chauffe-eau &eacute;lectriques r&eacute;sidentiels, Grand Montr&eacute;al)
+            </p>
+            <p style="color: #64748b; font-size: 11px; margin: 0;">
+              La plateforme facilite la mise en relation; les travaux sont r&eacute;alis&eacute;s par les installateurs partenaires. / We connect homeowners with installers; installers carry out the work.
             </p>
         </div>
       </div>

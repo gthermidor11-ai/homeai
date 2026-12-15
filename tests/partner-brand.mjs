@@ -49,6 +49,34 @@ test("thank-you page repeats no-obligation partner disclosure without naming a p
   assert.doesNotMatch(thankYou, partnerIdentity)
   assert.match(thankYou, /installateurs partenaires vérifiés.*disponibilités.*jusqu’à 3 soumissions/)
   assert.match(thankYou, /verified partner installers.*availability.*up to 3 free quotes/)
+  assert.match(thankYou, /d’ici 24 heures/)
+  assert.match(thankYou, /within 24 hours/)
+  assert.match(thankYou, /ne confirme pas de rendez-vous.*installation.*soumission garantie/)
+  assert.match(thankYou, /does not confirm an appointment.*installation.*guaranteed quote/)
+})
+
+function confirmationEmailBlock(routeSource) {
+  const start = routeSource.indexOf("// Send confirmation email to customer")
+  const end = routeSource.indexOf("} catch (confirmError)")
+  assert.ok(start > 0 && end > start, "confirmation email block")
+  return routeSource.slice(start, end)
+}
+
+test("immediate confirmation email stays neutral with 24h contact follow-up", () => {
+  const route = read("app/api/submit-lead/route.ts")
+  const confirm = confirmationEmailBlock(route)
+  assert.doesNotMatch(confirm, partnerIdentity)
+  assert.doesNotMatch(confirm, /3x|Guide Gratuit|Buy vs Rent|blobs\.vusercontent/i)
+  assert.doesNotMatch(confirm, /confirmer la soumission/i)
+  assert.doesNotMatch(confirm, /certifié RBQ|certified RBQ|Certifié RBQ/i)
+  assert.match(confirm, /d&rsquo;ici 24 heures|d'ici 24 heures/)
+  assert.match(confirm, /within 24 hours/)
+  assert.match(confirm, /installateurs partenaires vérifiés|installateurs partenaires/)
+  assert.match(confirm, /verified partner installers/)
+  assert.match(confirm, /R&eacute;capitulatif de votre demande/)
+  assert.match(confirm, /Your request summary/)
+  assert.match(confirm, /remplacementchauffeeau\.ca/)
+  assert.match(confirm, /inforemplacementchauffeeau@gmail\.com/)
 })
 
 test("thank-you page has no promotional upsell or priority-line marketing", () => {
