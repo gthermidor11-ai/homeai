@@ -38,9 +38,9 @@ export default function FAQClient() {
           <p>
             Pour confirmer la capacité adaptée,{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              préparez une demande de soumission
+              soumettez une demande gratuite et sans engagement
             </Link>{" "}
-            et comparez ce que chaque installateur propose.
+            et comparez jusqu&apos;à trois soumissions d&apos;installateurs, selon leur disponibilité dans votre secteur.
           </p>
         </>
       ),
@@ -73,9 +73,9 @@ export default function FAQClient() {
           <p>
             To confirm the right capacity,{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              submit a quote request
+              submit a free, no-obligation request
             </Link>{" "}
-            and compare what each installer proposes.
+            and compare up to three installer quotes, depending on availability in your area.
           </p>
         </>
       ),
@@ -93,7 +93,9 @@ export default function FAQClient() {
               formulaire de soumission
             </Link>, indiquez le type de travaux, la capacité du réservoir et votre secteur, puis vos coordonnées.
           </p>
-          <p>Le site vous aide à trouver un installateur dans le Grand Montréal. C’est avec lui que vous convenez des travaux.</p>
+          <p>
+            Ce site est une plateforme de comparaison pour l&apos;installation, le remplacement ou la réparation de chauffe-eau électriques dans le Grand Montréal. Selon la disponibilité des installateurs, vous pourrez comparer jusqu&apos;à trois soumissions gratuites et sans engagement.
+          </p>
         </>
       ),
     },
@@ -147,7 +149,9 @@ export default function FAQClient() {
             </Link>{" "}
             to describe the work, tank capacity and your area. Enter your contact details in the last step.
           </p>
-          <p>The site helps you find an installer in Greater Montreal. You agree on the work directly with the installer.</p>
+          <p>
+            This site is a comparison platform for electric water heater installation, replacement or repair in Greater Montreal. Depending on installer availability, you may compare up to three free, no-obligation quotes.
+          </p>
         </>
       ),
     },
@@ -382,19 +386,19 @@ export default function FAQClient() {
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
               {locale === "fr" 
-                ? "Besoin d'aide ou d'un remplacement rapide ?"
-                : "Need help or a quick replacement?"}
+                ? "Comparer des soumissions pour un chauffe-eau électrique"
+                : "Compare quotes for an electric water heater"}
             </h2>
             <p className="text-lg text-white/90 mb-6">
               {locale === "fr"
-                ? "Demandez une soumission à un installateur de votre secteur. En cas de fuite active, contactez directement un service d’urgence."
-                : "Request a quote from a local installer. For an active leak, contact an emergency plumbing service directly."}
+                ? "Jusqu’à 3 soumissions gratuites et sans engagement dans le Grand Montréal (selon la disponibilité des installateurs). En cas de fuite active, contactez un service d’urgence."
+                : "Up to 3 free, no-obligation quotes in Greater Montreal (installer availability may affect how many you receive). For an active leak, contact an emergency plumbing service."}
             </p>
             <Link
               href={localizedPath("/#soumission", locale)}
               className="inline-flex items-center gap-2 bg-white text-cyan-600 px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
-              {locale === "fr" ? "Demander une soumission" : "Request a quote"}
+              {locale === "fr" ? "Comparer jusqu’à 3 soumissions gratuites" : "Compare up to 3 free quotes"}
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>

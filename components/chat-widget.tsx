@@ -69,7 +69,7 @@ export default function ChatWidget() {
         ...prev,
         {
           role: "assistant",
-          content: "Désolé, une erreur est survenue. Veuillez réessayer ou nous contacter directement.",
+          content: "Désolé, une erreur est survenue. Veuillez réessayer.",
         },
       ])
     } finally {
@@ -102,7 +102,7 @@ export default function ChatWidget() {
             <div className="bg-gradient-to-r from-cyan-600 to-cyan-700 text-white p-3 sm:p-4 rounded-t-lg flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-base sm:text-lg">Assistant Chauffe-Eau</h3>
-                <p className="text-xs text-white/80">Réponses instantanées</p>
+                <p className="text-xs text-white/80">Chauffe-eau électrique — Grand Montréal</p>
               </div>
               <button onClick={() => setIsOpen(false)} className="hover:bg-white/20 p-1.5 rounded-lg transition-colors">
                 <X className="w-5 h-5" />
@@ -152,7 +152,7 @@ export default function ChatWidget() {
                 lang={locale}
                 className="block w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-2 sm:py-2.5 rounded-lg font-bold text-xs sm:text-sm hover:from-amber-600 hover:to-orange-600 transition-all shadow-md hover:shadow-lg"
               >
-                {locale === "fr" ? "Contactez-nous pour une soumission" : "Request a quote"}
+                {locale === "fr" ? "Comparer jusqu’à 3 soumissions gratuites" : "Compare up to 3 free quotes"}
               </Link>
             </div>
 

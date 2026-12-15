@@ -14,9 +14,9 @@ const content = {
     subtitle: "Comprendre les éléments de sécurité indispensables pour une installation conforme et sécuritaire",
     diagramCaption: "Schéma conforme - Cliquez sur un composant",
     located: "Localisé sur le diagramme",
-    ctaTitle: "Besoin d'une installation professionnelle?",
-    ctaDesc: "Demandez une soumission gratuite pour votre installation.",
-    ctaButton: "Demander une soumission gratuite",
+    ctaTitle: "Installation d’un chauffe-eau électrique?",
+    ctaDesc: "Plateforme de comparaison dans le Grand Montréal : jusqu’à 3 soumissions gratuites et sans engagement (selon la disponibilité des installateurs).",
+    ctaButton: "Comparer jusqu’à 3 soumissions gratuites",
     components: [
       {
         id: "retention",
@@ -40,7 +40,7 @@ const content = {
     usefulLinks: "Liens Utiles",
     regions: "Régions Desservies",
     contact: "Contact",
-    contactDesc: "Service gratuit de mise en relation avec des installateurs",
+    contactDesc: "Plateforme gratuite de comparaison de soumissions (chauffe-eau électrique, Grand Montréal)",
   },
   en: {
     backHome: "Back to home",
@@ -48,9 +48,9 @@ const content = {
     subtitle: "Understanding the essential safety elements for a compliant and safe installation",
     diagramCaption: "Compliant diagram - Click on a component",
     located: "Located on the diagram",
-    ctaTitle: "Need a professional installation?",
-    ctaDesc: "Request a free quote for your installation.",
-    ctaButton: "Request a free quote",
+    ctaTitle: "Electric water heater installation?",
+    ctaDesc: "Comparison platform in Greater Montreal: up to 3 free, no-obligation quotes (installer availability may apply).",
+    ctaButton: "Compare up to 3 free quotes",
     components: [
       {
         id: "retention",
@@ -74,7 +74,7 @@ const content = {
     usefulLinks: "Useful Links",
     regions: "Regions Served",
     contact: "Contact",
-    contactDesc: "Free installer matching service",
+    contactDesc: "Free quote comparison platform (electric water heaters, Greater Montreal)",
   },
 }
 
