@@ -27,15 +27,13 @@ export default function PartenairesPage({ locale }: { locale: Locale }) {
         { step: "4", title: "La décision", desc: "Le propriétaire peut comparer jusqu’à 3 soumissions gratuites selon les disponibilités. Il choisit à qui confier les travaux." },
       ],
       creditNote: "Les demandes non pertinentes sont créditées. Vous ne payez jamais pour des demandes inutiles.",
-      pricingTitle: "Modèle économique transparent",
-      pricingSubtitle: "Choisissez la formule qui convient à votre volume d'activité",
-      starter: "Lot Starter",
-      starterDesc: "Idéal pour commencer et tester la plateforme",
-      pro: "Lot Pro",
-      proDesc: "Meilleur rapport qualité/prix pour volume régulier",
-      requests: "demandes",
-      popular: "POPULAIRE",
-      pricingNote: "Plus le volume est élevé, plus le coût unitaire diminue. Aucun engagement long terme.",
+      pricingTitle: "Accès et volume",
+      pricingSubtitle: "Les formules et les volumes se discutent après vérification RBQ et CMMTQ. Aucun tarif public n’est affiché ici.",
+      pricingPoint1Title: "Lancement",
+      pricingPoint1Desc: "Recevez vos premières demandes gratuitement pour tester la plateforme, sans engagement.",
+      pricingPoint2Title: "Volume ensuite",
+      pricingPoint2Desc: "Quand le flux vous convient, on ajuste ensemble le volume selon vos secteurs et votre capacité.",
+      pricingNote: "Inscrivez-vous ci-dessous : on vous rappelle les conditions lors du premier échange.",
       benefitsTitle: "Avantages pour les partenaires",
       benefits: [
         { icon: TrendingUp, title: "Secteurs ciblés", desc: "Précisez les villes où vous souhaitez recevoir des demandes.", color: "text-cyan-400" },
@@ -73,15 +71,13 @@ export default function PartenairesPage({ locale }: { locale: Locale }) {
         { step: "4", title: "The decision", desc: "Homeowners can compare up to 3 free quotes depending on availability. They decide whom to hire." },
       ],
       creditNote: "Irrelevant requests are credited. You never pay for useless requests.",
-      pricingTitle: "Transparent pricing model",
-      pricingSubtitle: "Choose the formula that suits your activity volume",
-      starter: "Starter Pack",
-      starterDesc: "Ideal to start and test the platform",
-      pro: "Pro Pack",
-      proDesc: "Best value for regular volume",
-      requests: "requests",
-      popular: "POPULAR",
-      pricingNote: "The higher the volume, the lower the unit cost. No long-term commitment.",
+      pricingTitle: "Access and volume",
+      pricingSubtitle: "Plans and volumes are discussed after RBQ and CMMTQ verification. No public rates are listed here.",
+      pricingPoint1Title: "Launch",
+      pricingPoint1Desc: "Receive your first requests free to test the platform, with no commitment.",
+      pricingPoint2Title: "Volume later",
+      pricingPoint2Desc: "When the flow works for you, we adjust volume together based on your areas and capacity.",
+      pricingNote: "Sign up below — we cover the terms on the first call.",
       benefitsTitle: "Benefits for partners",
       benefits: [
         { icon: TrendingUp, title: "Local requests", desc: "Specify the places where you want to receive requests.", color: "text-cyan-400" },
@@ -206,21 +202,13 @@ export default function PartenairesPage({ locale }: { locale: Locale }) {
           <p className="text-center text-slate-400 mb-10 max-w-2xl mx-auto">{c.pricingSubtitle}</p>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            <div className="bg-slate-800 border border-slate-700 rounded-xl p-6 text-center hover:border-cyan-500/50 transition-colors">
-              <h3 className="font-bold text-white mb-2">{c.starter}</h3>
-              <div className="text-3xl font-bold text-cyan-400 mb-1">50</div>
-              <div className="text-sm text-slate-400 mb-4">{c.requests}</div>
-              <p className="text-xs text-slate-500">{c.starterDesc}</p>
+            <div className="bg-slate-800 border border-slate-700 rounded-xl p-6">
+              <h3 className="font-bold text-white mb-2">{c.pricingPoint1Title}</h3>
+              <p className="text-sm text-slate-400">{c.pricingPoint1Desc}</p>
             </div>
-
-            <div className="bg-gradient-to-b from-cyan-900/50 to-slate-800 border-2 border-cyan-500 rounded-xl p-6 text-center relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                {c.popular}
-              </div>
-              <h3 className="font-bold text-white mb-2">{c.pro}</h3>
-              <div className="text-3xl font-bold text-cyan-400 mb-1">200</div>
-              <div className="text-sm text-slate-400 mb-4">{c.requests}</div>
-              <p className="text-xs text-slate-500">{c.proDesc}</p>
+            <div className="bg-slate-800 border border-cyan-500/40 rounded-xl p-6">
+              <h3 className="font-bold text-white mb-2">{c.pricingPoint2Title}</h3>
+              <p className="text-sm text-slate-400">{c.pricingPoint2Desc}</p>
             </div>
           </div>
 
