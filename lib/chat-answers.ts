@@ -3,11 +3,12 @@ export function normalizeChatText(value: string): string {
   return value
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
+    .replace(/['’]/g, " ")
     .toLowerCase()
 }
 
 function includesNorm(norm: string, phrase: string): boolean {
-  return norm.includes(normalizeChatText(phrase))
+  return norm.includes(phrase)
 }
 
 function includesAny(norm: string, phrases: string[]): boolean {
@@ -20,20 +21,16 @@ function hasWord(norm: string, word: string): boolean {
 }
 
 const FALLBACK =
-  "Bonjour! Je peux vous aider avec les chauffe-eau électriques résidentiels dans le Grand Montréal : installation, remplacement, réparation, soumissions et problèmes courants.\n\nRemplacementChauffeEau.ca transmet votre demande à des installateurs partenaires vérifiés (RBQ et CMMTQ); nous ne sommes pas le plombier sur place. En cas de fuite active, appelez un service de plomberie d’urgence.\n\nPrécisez votre question, ou utilisez le formulaire pour comparer jusqu’à 3 soumissions gratuites (selon les disponibilités), sans engagement."
+  "Je n’ai pas bien compris. Est-ce une question sur l’âge du réservoir, la capacité à choisir ou les travaux à prévoir? Je peux aussi vous expliquer comment comparer jusqu’à 3 soumissions gratuites selon les disponibilités dans votre secteur."
 
 const CONTACT_24H =
-  "Après le formulaire, nous vous garantissons un contact sous 24 h pour faire avancer votre demande. Ce délai concerne la prise de contact, pas le nombre de soumissions ni la date des travaux.\n\nLes installateurs partenaires répondent selon leurs disponibilités : vous pouvez comparer jusqu’à 3 soumissions gratuites, sans engagement."
+  "Après l’envoi du formulaire, nous vous garantissons un contact sous 24 h par téléphone ou par courriel. Ce délai concerne le premier échange, pas la date des travaux."
 
 const QUOTES_TIMING =
-  "Nous vous garantissons un contact sous 24 h après votre demande. Le moment où vous recevez chaque soumission dépend des installateurs disponibles dans votre secteur et du type de travaux : jusqu’à 3 soumissions gratuites sont possibles, pas garanties. Sans engagement."
+  `${CONTACT_24H}\n\nVous pouvez comparer jusqu’à 3 soumissions gratuites. Le délai pour les recevoir dépend des installateurs disponibles dans votre secteur et du type de travaux.`
 
 export function generateResponse(userMessage: string): string {
   const norm = normalizeChatText(userMessage)
-
-  if (includesNorm(norm, "gaz") && (includesNorm(norm, "chauffe") || includesNorm(norm, "eau chaude"))) {
-    return "Ce service couvre les chauffe-eau électriques résidentiels seulement, dans le Grand Montréal. Pour un appareil au gaz, contactez un entrepreneur qualifié pour ce type d’équipement."
-  }
 
   const activeLeak =
     includesAny(norm, [
@@ -42,18 +39,20 @@ export function generateResponse(userMessage: string): string {
       "beaucoup d eau",
       "inond",
       "eau au sol",
-      "bac de retention",
-      "bac recuperation",
+      "eau dans le bac",
+      "eau par terre",
+      "eau sur le plancher",
       "il coule",
       "ca coule",
       "coule partout",
       "coule sur le plancher",
     ]) ||
-    (includesNorm(norm, "fuite") && includesAny(norm, ["urgence", "urgent", "active"])) ||
+    hasWord(norm, "fuit") ||
+    (includesNorm(norm, "fuite") && !includesAny(norm, ["sans fuite", "pas de fuite", "aucune fuite"])) ||
     (includesNorm(norm, "coule") && includesAny(norm, ["partout", "sol", "plancher", "urgence", "chauffe-eau", "chauffe eau", "reservoir"]))
 
   if (activeLeak) {
-    return "En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne. Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.\n\nRemplacementChauffeEau.ca ne dépêche pas d’urgence. Une fois la situation stabilisée, demandez jusqu’à 3 soumissions gratuites via le formulaire (selon les disponibilités dans votre secteur)."
+    return "En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne. Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.\n\nRemplacementChauffeEau.ca ne dépêche pas de plombier en urgence."
   }
 
   const electricalDanger =
@@ -75,6 +74,14 @@ export function generateResponse(userMessage: string): string {
 
   if (includesAny(norm, ["deforme", "gonfle", "bombe"])) {
     return "Un réservoir déformé ou gonflé indique souvent une surpression ou un problème sérieux. N’essayez pas de réparer ou de percer le réservoir vous-même.\n\nCessez d’utiliser l’appareil, gardez vos distances et appelez sans délai un service de plomberie d’urgence."
+  }
+
+  if (hasWord(norm, "gaz") || includesAny(norm, ["propane", "piscine", "mazout"])) {
+    return "Notre service est réservé aux chauffe-eau électriques résidentiels du Grand Montréal. Pour un chauffe-piscine ou un appareil à combustion, adressez-vous à un entrepreneur spécialisé dans ce type d’équipement."
+  }
+
+  if (includesAny(norm, ["bac de retention", "bac de recuperation", "tuyau d evacuation"])) {
+    return "Le bac recueille l’eau sous le réservoir. Le tuyau d’évacuation, lui, dirige l’eau qui peut sortir de la soupape de décharge. Demandez à l’installateur où l’eau s’écoulera et si les raccordements sont inclus."
   }
 
   if (includesAny(norm, ["puis-je refuser", "refuser toutes", "refuser les offres"]) || (includesNorm(norm, "refuser") && includesAny(norm, ["offre", "soumission", "devis"]))) {
@@ -100,7 +107,7 @@ export function generateResponse(userMessage: string): string {
     return "Demandez par écrit si le prix est fixe pour les travaux prévus ou si des heures supplémentaires peuvent être facturées, et ce qui compterait comme un extra.\n\nPosez clairement : « Est-ce que vous repartez avec mon ancien chauffe-eau, sans frais supplémentaires? » Débrancher et emporter ne sont pas la même chose. Comparez jusqu’à 3 soumissions gratuites via le formulaire (selon disponibilités), sans engagement."
   }
 
-  if (includesAny(norm, ["prix", "cout", "tarif", "combien"]) && !includesAny(norm, ["comparer", "soumission", "devis"])) {
+  if (includesAny(norm, ["prix", "cout", "tarif", "combien ca", "combien pour"]) && !includesAny(norm, ["comparer", "soumission", "devis"])) {
     return "Je ne peux pas indiquer de montant ici : tout dépend du travail, de l’accès et de l’installateur. Demandez jusqu’à 3 soumissions gratuites via le formulaire (selon les disponibilités) et comparez le détail par écrit, sans engagement."
   }
 
@@ -150,12 +157,12 @@ export function generateResponse(userMessage: string): string {
     return "Quel âge a votre chauffe-eau? Est-ce qu’il coule? Ce sont les deux premières questions à préparer. Fuite active : appelez un service de plomberie d’urgence sans attendre une réponse en ligne.\n\nSans fuite visible, notez si l’eau est tiède ou froide et si tous les robinets sont touchés. Faites évaluer par un plombier licencié; ne démontez pas le panneau électrique vous-même."
   }
 
-  if (includesNorm(norm, "fuite") || (includesNorm(norm, "coule") && includesAny(norm, ["soupape", "reservoir", "vidange"]))) {
-    return "Fuite active : service de plomberie d’urgence immédiatement, sans attendre ce clavardage. Restez à l’écart de l’eau.\n\nFuite lente : faites inspecter par un plombier licencié pour confirmer réparation ou remplacement."
+  if (includesNorm(norm, "coule") && includesAny(norm, ["soupape", "vidange"])) {
+    return "Tenez-vous à distance : l’eau peut être très chaude. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre une réponse en ligne."
   }
 
   if (includesNorm(norm, "odeur") || includesAny(norm, ["mauvaise odeur", "sent mauvais", "puant"]) || hasWord(norm, "soufre")) {
-    return "Notez si l’odeur est seulement dans l’eau chaude ou aussi dans l’eau froide, et depuis quand.\n\nFaites diagnostiquer par un plombier licencié (RBQ). Entretien du réservoir et anode ne sont pas des travaux à faire seul sans formation."
+    return "Avez-vous remarqué cette odeur seulement dans l’eau chaude ou aussi dans l’eau froide? Précisez depuis quand et à quels robinets. Un plombier pourra vérifier la cause sur place."
   }
 
   if (includesAny(norm, ["pas assez", "manque", "suffisant"])) {

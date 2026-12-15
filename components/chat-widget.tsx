@@ -21,7 +21,7 @@ export default function ChatWidget() {
     {
       role: "assistant",
       content:
-        "Bonjour! Je réponds en français aux questions sur les chauffe-eau électriques résidentiels dans le Grand Montréal (FAQ publique : choix, soumissions, problèmes courants).\n\nRemplacementChauffeEau.ca est une plateforme de mise en relation, pas le plombier sur place. En cas de fuite active, appelez un service de plomberie d’urgence.",
+        "Bonjour! Je suis Jade, l’assistante virtuelle de RemplacementChauffeEau.ca. Je peux vous aider à préparer votre demande ou à comparer les options pour votre chauffe-eau électrique.\n\nSi votre chauffe-eau coule, appelez un service de plomberie d’urgence sans attendre.",
     },
   ])
   const [input, setInput] = useState("")
@@ -101,16 +101,16 @@ export default function ChatWidget() {
             {/* Header */}
             <div className="bg-gradient-to-r from-cyan-600 to-cyan-700 text-white p-3 sm:p-4 rounded-t-lg flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-base sm:text-lg">Assistant Chauffe-Eau</h3>
+                <h3 className="font-bold text-base sm:text-lg">Jade · Assistante virtuelle</h3>
                 <p className="text-xs text-white/80">Chauffe-eau électrique — Grand Montréal</p>
               </div>
-              <button onClick={() => setIsOpen(false)} className="hover:bg-white/20 p-1.5 rounded-lg transition-colors">
+              <button aria-label="Fermer le clavardage" onClick={() => setIsOpen(false)} className="hover:bg-white/20 p-1.5 rounded-lg transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 bg-slate-50">
+            <div role="log" aria-label="Conversation" className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4 bg-slate-50">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
                   <div
@@ -169,11 +169,13 @@ export default function ChatWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Posez votre question..."
+                  aria-label="Votre question"
                   className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 text-sm"
                   disabled={isLoading}
                 />
                 <button
                   type="submit"
+                  aria-label="Envoyer la question"
                   disabled={isLoading || !input.trim()}
                   className="bg-cyan-600 text-white p-2 sm:p-2.5 rounded-lg hover:bg-cyan-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >

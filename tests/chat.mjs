@@ -22,6 +22,19 @@ test("eau au sol is urgent leak", () => {
   assert.match(generateResponse("eau au sol dans le sous-sol"), /plomberie d.urgence/)
 })
 
+test("routine pan and capacity questions are not leak reports or pricing requests", () => {
+  assert.match(generateResponse("Le bac de rétention est-il inclus?"), /Le bac recueille/)
+  assert.match(generateResponse("Combien de gallons choisir?"), /40 gallons/)
+  assert.match(generateResponse("Mon chauffe-eau fuit, combien ça coûte?"), /plomberie d.urgence/)
+  assert.match(generateResponse("Plus d’eau chaude, pas de fuite"), /Quel âge/)
+})
+
+test("pool and fuel requests are outside residential electric service", () => {
+  for (const item of ["chauffe piscine", "chauffe-eau au propane", "au gaz"]) {
+    assert.match(generateResponse(item), /réservé aux chauffe-eau électriques résidentiels/)
+  }
+})
+
 test("contact within 24h is guaranteed", () => {
   const reply = generateResponse("Quand va-t-on me contacter?")
   assert.match(reply, /garantissons un contact sous 24 h/)
