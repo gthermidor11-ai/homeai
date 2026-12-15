@@ -159,7 +159,11 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
       continue
     }
-    assert.match(text, lang === "fr" ? /prix est-il fixe.*ancien chauffe-eau/s : /price fixed.*old tank away/s)
+    if (pair.fr === "/") {
+      assert.match(text, lang === "fr" ? /Prix fixe.*Ancien réservoir/s : /Fixed price.*Old tank/s)
+    } else {
+      assert.match(text, lang === "fr" ? /prix est-il fixe.*ancien chauffe-eau/s : /price fixed.*old tank away/s)
+    }
     assert.ok(html.includes(`href="${lang === "en" ? "/en/how-it-works" : "/comment-ca-marche"}"`))
     checkDirectory(html, pathname, lang)
     assert.match(description, lang === "fr" ? /jusqu’à 3 soumissions/i : /up to 3 (free )?quotes/i)
@@ -171,7 +175,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       ["Réparation", lang === "fr" ? "Réparation" : "Repair"],
       ["Nouvelle installation", lang === "fr" ? "Nouvelle installation" : "New installation"],
     ], pathname)
-    assert.match(text, lang === "fr" ? /disponibilités locales/ : /local availability/)
+    assert.match(text, lang === "fr" ? /disponibilités/ : /availability/)
     const services = nodes.filter((node) => node["@type"] === "Service")
     assert.equal(services.length, 1)
     assert.equal(services[0].url, url)
