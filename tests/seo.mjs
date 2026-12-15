@@ -197,7 +197,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(text, /Giant Expert Plus/)
     }
     if (pair.fr === "/") {
-      assert.match(text, lang === "fr" ? /On vous contacte par téléphone ou par courriel dans les 24 heures/ : /We’ll contact you by phone or email within 24 hours/)
+      assert.match(text, lang === "fr" ? /Vous serez contacté par téléphone ou par courriel dans les 24 heures/ : /You’ll get contacted by phone or email within 24 hours/)
       assert.match(html, /docs\.bradfordwhite\.com|giantinc\.com|rheem\.ca/)
     }
     if (lang === "en") {
