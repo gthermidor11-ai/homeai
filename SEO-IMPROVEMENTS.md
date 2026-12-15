@@ -1,20 +1,41 @@
 # SEO Improvements for RemplacementChauffeEau.ca
 
 ## Overview
-Comprehensive SEO optimization completed to improve Google search visibility and Google Ads quality score.
+The public site helps homeowners request a quote and find a water heater installer.
+Public installation rates are not displayed. The lead handler and email pricing
+are separate from the public page content.
+
+## Local verification
+
+Use Node 22 and the existing Bun lockfile. For local rendering only, the Resend
+client needs a nonempty key at initialization; the dummy value below cannot
+deliver quotes. Do not submit a real lead during smoke tests.
+
+```sh
+bun install --frozen-lockfile
+export RESEND_API_KEY=re_local_build_only
+npm run build
+npx tsc --noEmit
+npm run start -- -H 127.0.0.1 -p 4286
+```
+
+In another terminal run `node --test tests/seo.mjs`. The tests read the
+sitemap and public HTML, not Google’s index. Use Search Console to check actual
+indexing and non-brand clicks after release.
 
 ## What Was Done
 
 ### 1. Robots.txt Implementation (`app/robots.ts`)
 - Created dynamic robots.txt file
 - Allows all search engines to crawl the site
-- Blocks API routes and thank-you page from indexing
+- Disallows API crawling. `/merci` remains crawlable so crawlers see `noindex`.
 - Explicitly defines sitemap location
 - Sets host directive for canonical domain
 
 ### 2. Enhanced Metadata (All Pages)
 #### Layout-Level Improvements:
-- Extended keyword list (22 keywords covering all search intents)
+- Shared French metadata for the default pages. The English preference uses
+  a cookie. Add reciprocal hreflang only when distinct language URLs exist.
 - Improved meta descriptions with clear value propositions
 - Added Open Graph tags for social sharing
 - Implemented Twitter Card tags
@@ -24,8 +45,8 @@ Comprehensive SEO optimization completed to improve Google search visibility and
 #### Homepage (`app/page.tsx`):
 - Specific page metadata with canonical URL
 - JSON-LD structured data (WebSite schema)
-- Search action markup for enhanced search results
-- Optimized image loading (eager loading + high priority)
+- Shared model comparison and official RBQ and CMMTQ verification links
+- Deferred image loading and high priority for the visible desktop hero
 - Proper alt text with location keywords
 
 #### City Pages (`app/[city]/page.tsx`):
@@ -43,17 +64,14 @@ Comprehensive SEO optimization completed to improve Google search visibility and
 ### 3. Structured Data (JSON-LD)
 #### Homepage:
 - WebSite schema
-- LocalBusiness schema with service areas
-- AggregateRating (4.8/5 from 150 reviews)
-- Service types defined
-- Opening hours (24/7 emergency service)
+- Organization schema for the platform, not a local plumber
+- Service describes matching, not a free installation. No unsupported ratings,
+  opening hours, placeholder phone number or internal site search.
 
 #### City Pages:
 - Service schema per city
 - Organization schema
-- AreaServed schema
-- Offer schema (free service, $0 CAD)
-- ServiceChannel with specific URLs
+- Area served and URL tied to the location
 
 ### 4. URL Structure
 - Clean, keyword-rich URLs (e.g., `/laval`, `/montreal`)
@@ -63,35 +81,33 @@ Comprehensive SEO optimization completed to improve Google search visibility and
 
 ### 5. Sitemap (`app/sitemap.ts`)
 - Automatically generated XML sitemap
-- Homepage: Priority 1.0, Daily updates
-- City pages: Priority 0.9, Weekly updates
-- Static pages: Priority 0.8, Monthly updates
+- Homepage, FAQ, partner program and components guide
 - Includes all 15 city landing pages
-- Proper lastModified timestamps
+- No synthetic modification dates
 
 ### 6. Internal Linking
 - Cross-linking between city pages
 - Footer links to all major sections
-- Breadcrumb-style navigation
+- Links to the quote form, installer checks and product comparison
 - "Other cities" grid on each city page
 
 ### 7. Mobile Optimization
 - Responsive meta viewport
 - Mobile-first CSS approach
 - Touch-friendly form elements
-- Fast loading on mobile networks
+- Verify real-user load times in Search Console
 
 ### 8. Image Optimization
 - Descriptive alt text with keywords
 - Proper loading attributes (eager/lazy)
 - fetchPriority="high" for hero images
-- Compressed images via Next.js Image
+- Presized WebP product thumbnails with explicit dimensions
 
 ## Expected Results
 
 ### For Organic Search:
 1. **Better crawlability**: Robots.txt and sitemap help Google understand site structure
-2. **Rich snippets**: JSON-LD structured data may show star ratings in search
+2. **Structured data**: Identify the quote platform consistently
 3. **Local SEO**: City-specific pages target local searches
 4. **Internal link juice**: Cross-linking boosts page authority
 
@@ -130,9 +146,9 @@ Comprehensive SEO optimization completed to improve Google search visibility and
   - ✅ Landing page experience: Good (fast, mobile-friendly)
 
 ### 3. Google My Business (if applicable)
-- Create GMB profile for service areas
-- Link to website from GMB
-- Match NAP (Name, Address, Phone) everywhere
+- Do not create profiles for the matching platform or its service areas.
+  [Google excludes lead generation companies](https://support.google.com/business/answer/13763036?hl=en).
+  Eligible installers manage their own profiles.
 
 ### 4. Monitor & Iterate
 - Check Google Search Console weekly
@@ -145,18 +161,15 @@ Comprehensive SEO optimization completed to improve Google search visibility and
 ✅ Robots.txt configured
 ✅ Sitemap.xml generated
 ✅ Canonical URLs set
-✅ Meta descriptions under 160 chars
-✅ Title tags under 60 chars
+✅ Distinct page titles and descriptions
 ✅ H1 tags on every page
 ✅ JSON-LD structured data
 ✅ Open Graph tags
 ✅ Mobile-responsive
-✅ Fast loading (<3s)
 ✅ HTTPS enabled
 ✅ Image alt text
 ✅ Internal linking
 ✅ Google Ads tracking code
-✅ GTM container
 
 ## Common Issues & Fixes
 
