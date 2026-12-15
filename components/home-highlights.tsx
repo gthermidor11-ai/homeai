@@ -1,4 +1,4 @@
-import { ClipboardList, PhoneCall, BadgeCheck, Scale, Truck, ShieldCheck } from "lucide-react"
+import { ClipboardList, PhoneCall, BadgeCheck, Scale, Truck, ShieldCheck, ChevronDown } from "lucide-react"
 import { localizedPath } from "@/lib/locale"
 import type { Locale } from "@/lib/translations"
 
@@ -27,17 +27,26 @@ export default function HomeHighlights({ locale }: { locale: Locale }) {
     {
       icon: Scale,
       title: fr ? "Prix fixe" : "Fixed price",
-      line: fr ? "Confirmé par écrit" : "In writing",
+      summary: fr ? "Confirmé par écrit" : "In writing",
+      detail: fr
+        ? "Le total couvre-t-il les travaux convenus même s’ils prennent plus de temps? Demandez-le par écrit avant de comparer."
+        : "Does the total cover the agreed work even if it takes longer? Get that in writing before you compare.",
     },
     {
       icon: Truck,
       title: fr ? "Ancien réservoir" : "Old tank",
-      line: fr ? "Retrait inclus?" : "Haul-away included?",
+      summary: fr ? "Retrait inclus?" : "Haul-away included?",
+      detail: fr
+        ? "Qui débranche, descend et repart avec l’ancien appareil? Si le réservoir est loué, vérifiez le retour avec le fournisseur."
+        : "Who disconnects, carries and hauls away the old unit? If it’s rented, check return terms with the supplier.",
     },
     {
       icon: ShieldCheck,
       title: fr ? "Licence" : "Licence",
-      line: "RBQ · CMMTQ",
+      summary: "RBQ · CMMTQ",
+      detail: fr
+        ? "Demandez le nom légal et le numéro de licence, puis vérifiez-les sur les registres RBQ et CMMTQ."
+        : "Ask for the legal company name and licence number, then check them in the RBQ and CMMTQ directories.",
     },
   ]
 
@@ -60,12 +69,22 @@ export default function HomeHighlights({ locale }: { locale: Locale }) {
           {fr ? "Avant d’accepter une offre" : "Before you accept an offer"}
         </h2>
 
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
-          {checks.map(({ icon: Icon, title, line }) => (
-            <li key={title} className="flex flex-col items-center rounded-2xl bg-slate-50 px-2 py-3 text-center sm:px-3 sm:py-4">
-              <Icon className="size-6 text-cyan-700 sm:size-7" strokeWidth={1.75} aria-hidden />
-              <span className="mt-2 text-xs font-bold text-slate-800 sm:text-sm">{title}</span>
-              <span className="mt-0.5 text-[11px] leading-snug text-slate-500 sm:text-xs">{line}</span>
+        <ul className="mt-4 space-y-2 sm:mx-auto sm:max-w-2xl">
+          {checks.map(({ icon: Icon, title, summary, detail }) => (
+            <li key={title}>
+              <details className="group rounded-2xl bg-slate-50 open:bg-cyan-50/60">
+                <summary className="flex cursor-pointer list-none items-center gap-3 px-3 py-3 sm:px-4">
+                  <Icon className="size-5 shrink-0 text-cyan-700 sm:size-6" strokeWidth={1.75} aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold text-slate-800">{title}</span>
+                    <span className="text-xs text-slate-500">{summary}</span>
+                  </span>
+                  <ChevronDown className="size-4 shrink-0 text-slate-400 group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="border-t border-slate-200/80 px-3 pb-3 pt-2 text-sm leading-snug text-slate-600 sm:px-4">
+                  {detail}
+                </p>
+              </details>
             </li>
           ))}
         </ul>

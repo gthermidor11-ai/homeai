@@ -58,8 +58,8 @@ export default function ServiceAreaDirectory({ locale, regions, current }: Props
                         : "Anjou, Saint-Léonard… + West Island"
                       : hub === "laval"
                         ? french
-                          ? "Incl. Chomedey, Sainte-Rose"
-                          : "Incl. Chomedey, Sainte-Rose"
+                          ? "Tous les secteurs"
+                          : "All sectors"
                         : null}
                   </p>
                 )}
