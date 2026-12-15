@@ -14,17 +14,57 @@ export default function FAQClient() {
 
   const faqChoixFr = [
     {
+      question: "Nouvelle installation, remplacement ou réparation : quelle option choisir?",
+      answer: (
+        <>
+          <p className="mb-3">
+            <strong>Nouvelle installation</strong> : il n’y a pas encore de chauffe-eau au même emplacement (nouvelle construction, agrandissement, ajout d’un réservoir).
+          </p>
+          <p className="mb-3">
+            <strong>Installation / remplacement</strong> : un réservoir est déjà en place et doit être remplacé (fin de vie, fuite du réservoir, obligation d’assurance, capacité inadéquate). L’installateur retire l’ancien appareil et raccorde le nouveau.
+          </p>
+          <p className="mb-3">
+            <strong>Réparation</strong> : le réservoir est encore utilisable, mais un composant pose problème (thermostat, élément, soupape, anode). Une réparation peut suffire; l’installateur pourra dire si un remplacement vaut mieux selon l’état du réservoir.
+          </p>
+          <p>
+            Dans le{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              formulaire
+            </Link>
+            , choisissez l’option qui correspond à votre situation. Vous pourrez comparer jusqu’à 3 soumissions gratuites pour un chauffe-eau électrique dans le Grand Montréal, selon les disponibilités des installateurs partenaires dans votre secteur.
+          </p>
+        </>
+      ),
+    },
+    {
       question: "Comment connaître l'âge de mon chauffe-eau ?",
       answer: (
         <>
-          <p className="mb-3">Pour connaître l'âge de votre chauffe-eau, consultez l'étiquette apposée sur le réservoir.</p>
-          <p className="mb-3">Elle indique notamment :</p>
-          <ul className="list-disc pl-5 mb-3 space-y-1">
-            <li>la date de fabrication</li>
-            <li>la puissance des éléments</li>
-            <li>le numéro de série</li>
-          </ul>
-          <p>Si votre assureur demande la date d’installation, consultez la facture de l’installateur. Cette date peut différer de la date de fabrication.</p>
+          <p className="mb-3">Pour connaître l&apos;âge de votre chauffe-eau, consultez l&apos;étiquette sur le réservoir (date de fabrication, puissance des éléments, numéro de série). Le fabricant peut aussi déchiffrer l&apos;âge à partir du numéro de série.</p>
+          <p className="mb-3">
+            Pour la <strong>date d&apos;installation</strong>, la facture ou le contrat de l&apos;installateur fait souvent foi. Elle peut différer de la date de fabrication si l&apos;appareil a été en inventaire avant la pose.
+          </p>
+          <p>Il n&apos;existe pas d&apos;âge universel après lequel tous les assureurs exigent un remplacement. Chaque police est différente : suivez les instructions de votre assureur et gardez vos documents à portée de main.</p>
+        </>
+      ),
+    },
+    {
+      question: "Mon assureur demande de remplacer mon chauffe-eau : que faire?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Lisez la lettre ou l&apos;avis de votre assureur : il peut demander une preuve d&apos;âge, une inspection ou un remplacement dans un délai précis. Les critères varient d&apos;un contrat à l&apos;autre; il n&apos;y a pas de règle d&apos;âge identique pour tout le Québec.
+          </p>
+          <p className="mb-3">
+            Rassemblez la plaque signalétique, la facture d&apos;installation si vous l&apos;avez, et les photos utiles. Après les travaux, conservez la facture finale de l&apos;installateur : c&apos;est souvent ce document que l&apos;assureur veut pour clore le dossier.
+          </p>
+          <p>
+            RemplacementChauffeEau.ca n&apos;est pas le plombier : nous transmettons votre demande à des installateurs partenaires vérifiés qui réalisent les travaux. Pour comparer jusqu&apos;à 3 soumissions gratuites,{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              utilisez le formulaire
+            </Link>{" "}
+            (disponibilité selon votre secteur).
+          </p>
         </>
       ),
     },
@@ -32,15 +72,15 @@ export default function FAQClient() {
       question: "Quelle est la différence entre un chauffe-eau de 40 gallons et de 60 gallons ?",
       answer: (
         <>
-          <p className="mb-3">Le choix de la capacité dépend principalement du nombre d'occupants et de vos habitudes de consommation.</p>
-          <p className="mb-3">Un chauffe-eau de 40 gallons convient généralement aux logements occupés par une ou deux personnes, ou aux petits espaces avec une utilisation modérée.</p>
-          <p className="mb-3">Un chauffe-eau de 60 gallons est recommandé pour les familles de trois personnes ou plus, ou si vous possédez une grande baignoire ou un spa.</p>
+          <p className="mb-3">La capacité dépend surtout du nombre d&apos;occupants et de l&apos;usage (douche, bain, lave-vaisselle, etc.).</p>
+          <p className="mb-3">En général, 40 gallons convient à un ou deux occupants ou à un usage modéré.</p>
+          <p className="mb-3">60 gallons est souvent plus adapté pour trois personnes et plus, une grande baignoire ou une demande simultanée plus élevée.</p>
           <p>
-            Pour confirmer la capacité adaptée,{" "}
+            L&apos;installateur peut confirmer la capacité et les dimensions qui entrent dans l&apos;espace disponible. Vous pouvez{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              soumettez une demande gratuite et sans engagement
+              comparer jusqu&apos;à 3 soumissions gratuites
             </Link>{" "}
-            et comparez jusqu’à 3 soumissions, selon les disponibilités dans votre secteur.
+            dans le Grand Montréal, selon les disponibilités dans votre secteur.
           </p>
         </>
       ),
@@ -49,17 +89,57 @@ export default function FAQClient() {
 
   const faqChoixEn = [
     {
+      question: "New installation, replacement or repair: which do I need?",
+      answer: (
+        <>
+          <p className="mb-3">
+            <strong>New installation</strong>: there is no water heater at that location yet (new build, addition, extra tank).
+          </p>
+          <p className="mb-3">
+            <strong>Installation / replacement</strong>: a tank is already there and must be swapped (end of life, tank leak, insurer requirement, undersized unit). The installer removes the old unit and connects the new one.
+          </p>
+          <p className="mb-3">
+            <strong>Repair</strong>: the tank is still serviceable but a part is failing (thermostat, element, valve, anode). Repair may be enough; the installer can advise if replacement makes more sense given tank condition.
+          </p>
+          <p>
+            Pick the option that matches your situation in the{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              quote form
+            </Link>
+            . You can compare up to 3 free quotes for an electric water heater in Greater Montreal, depending on verified partner installer availability in your area.
+          </p>
+        </>
+      ),
+    },
+    {
       question: "How can I find out the age of my water heater?",
       answer: (
         <>
-          <p className="mb-3">To find out the age of your water heater, check the label on the tank.</p>
-          <p className="mb-3">It indicates:</p>
-          <ul className="list-disc pl-5 mb-3 space-y-1">
-            <li>the manufacturing date</li>
-            <li>the element power</li>
-            <li>the serial number</li>
-          </ul>
-          <p>If your insurer asks for the installation date, check the installer’s invoice. It may differ from the manufacturing date.</p>
+          <p className="mb-3">Check the label on the tank (manufacturing date, element rating, serial number). The manufacturer can often decode age from the serial number.</p>
+          <p className="mb-3">
+            For the <strong>installation date</strong>, the installer&apos;s invoice or contract is usually the best proof. It may differ from the manufacturing date if the unit sat in stock before install.
+          </p>
+          <p>There is no universal age when every insurer requires replacement. Policies differ—follow your insurer&apos;s instructions and keep your paperwork handy.</p>
+        </>
+      ),
+    },
+    {
+      question: "My insurer wants me to replace my water heater: what should I do?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Read your insurer&apos;s notice carefully. They may ask for proof of age, an inspection or replacement by a set date. Requirements vary by policy; there is no single age rule across Quebec.
+          </p>
+          <p className="mb-3">
+            Gather the rating label, installation invoice if you have it, and helpful photos. After the work, keep the installer&apos;s final invoice—insurers often need it to close the file.
+          </p>
+          <p>
+            RemplacementChauffeEau.ca connects you with verified partner installers; we are not the plumber doing the work. To compare up to 3 free quotes,{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              use the form
+            </Link>{" "}
+            (availability varies by area).
+          </p>
         </>
       ),
     },
@@ -67,15 +147,15 @@ export default function FAQClient() {
       question: "What is the difference between a 40-gallon and a 60-gallon water heater?",
       answer: (
         <>
-          <p className="mb-3">The choice of capacity depends mainly on the number of occupants and your consumption habits.</p>
-          <p className="mb-3">A 40-gallon water heater is generally suitable for homes occupied by one or two people, or small spaces with moderate use.</p>
-          <p className="mb-3">A 60-gallon water heater is recommended for families of three or more, or if you have a large bathtub or spa.</p>
+          <p className="mb-3">Capacity depends mainly on how many people live in the home and how you use hot water (showers, baths, dishwasher, etc.).</p>
+          <p className="mb-3">40 gallons often suits one or two occupants or lighter use.</p>
+          <p className="mb-3">60 gallons is commonly a better fit for three or more people, a large tub or heavier simultaneous demand.</p>
           <p>
-            To confirm the right capacity,{" "}
+            The installer can confirm capacity and whether the tank fits the space. You can{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              submit a free, no-obligation request
+              compare up to 3 free quotes
             </Link>{" "}
-            and compare up to 3 quotes, depending on availability in your area.
+            in Greater Montreal, depending on availability in your area.
           </p>
         </>
       ),
@@ -126,12 +206,51 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Vérifiez si chaque soumission couvre le même modèle, la main-d’œuvre, les raccordements et le retrait de l’ancien appareil.
+            Pour une <strong>installation ou un remplacement</strong> : même capacité et dimensions, modèle ou équivalent, raccordements, permis si requis, retrait et disposition de l&apos;ancien réservoir, mise en service et tests de sécurité.
           </p>
           <p className="mb-3">
-            Demandez le prix total et la date des travaux par écrit.
+            Pour une <strong>réparation</strong> : diagnostic, pièces, main-d&apos;œuvre, et ce qui se passe si le réservoir doit finalement être remplacé.
           </p>
-          <p>Distinguez la garantie du fabricant sur l&apos;équipement de celle sur la main-d&apos;œuvre offerte par l&apos;installateur.</p>
+          <p className="mb-3">
+            Dans tous les cas : prix total, taxes, date prévue, et ce qui est exclu (travaux électriques majeurs, réparations de plancher, etc.).
+          </p>
+          <p>Séparez la garantie du fabricant sur l&apos;équipement de la garantie de main-d&apos;œuvre de l&apos;installateur, et gardez les soumissions par écrit.</p>
+        </>
+      ),
+    },
+    {
+      question: "Pourquoi pourrais-je recevoir moins de 3 soumissions?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Jusqu&apos;à 3 soumissions gratuites est un maximum, pas une garantie. Le nombre de réponses dépend des installateurs partenaires disponibles dans votre secteur, de la nature des travaux (réparation, urgence, accès difficile) et de leur charge de travail.
+          </p>
+          <p className="mb-3">
+            Une demande très détaillée (type de travaux, capacité, municipalité, photos d&apos;accès) aide les installateurs à évaluer le mandat. En copropriété, précisez les contraintes d&apos;accès dès le départ.
+          </p>
+          <p>
+            RemplacementChauffeEau.ca transmet votre demande aux partenaires vérifiés; chaque installateur décide s&apos;il répond. Vous pouvez refuser toutes les offres sans frais.
+          </p>
+        </>
+      ),
+    },
+    {
+      question: "Chauffe-eau en condo dans le Grand Montréal : quoi prévoir?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Vérifiez auprès du syndicat ou de la gestion : règles pour les travaux, réservation d&apos;ascenseur ou de salle mécanique, heures autorisées et assurance responsabilité. Certains immeubles exigent un avis écrit avant l&apos;intervention.
+          </p>
+          <p className="mb-3">
+            Décrivez l&apos;accès dans le formulaire : étage, dimensions de portes et couloirs, présence d&apos;un bac de rétention, drain et espace pour retirer l&apos;ancien réservoir. Les photos larges de l&apos;emplacement sont souvent plus utiles qu&apos;un gros plan de la plaque.
+          </p>
+          <p>
+            Demandez dans chaque soumission si la livraison, la protection des lieux communs et le retrait du vieux réservoir sont inclus. Pour comparer jusqu&apos;à 3 soumissions gratuites,{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              indiquez votre secteur
+            </Link>{" "}
+            (selon les disponibilités des installateurs partenaires).
+          </p>
         </>
       ),
     },
@@ -182,12 +301,51 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">
-            Check whether each quote covers the same model, labour, connections and removal of the old tank.
+            For <strong>installation or replacement</strong>: same capacity and dimensions, model or equivalent, connections, permits if required, old tank removal and disposal, startup and safety checks.
           </p>
           <p className="mb-3">
-            Ask for the total price and installation date in writing.
+            For <strong>repair</strong>: diagnosis, parts, labour, and what happens if the tank must be replaced after all.
           </p>
-          <p>Separate the manufacturer&apos;s equipment warranty from the installer&apos;s labour warranty.</p>
+          <p className="mb-3">
+            In every case: total price, taxes, scheduled date, and exclusions (major electrical work, floor repairs, etc.).
+          </p>
+          <p>Separate the manufacturer&apos;s equipment warranty from the installer&apos;s labour warranty, and keep quotes in writing.</p>
+        </>
+      ),
+    },
+    {
+      question: "Why might I receive fewer than 3 quotes?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Up to 3 free quotes is a maximum, not a guarantee. How many installers respond depends on verified partner availability in your area, the type of job (repair, urgency, difficult access) and their workload.
+          </p>
+          <p className="mb-3">
+            A clear request (work type, capacity, municipality, access photos) helps installers assess the job. In a condo, mention access rules up front.
+          </p>
+          <p>
+            RemplacementChauffeEau.ca forwards your request to verified partners; each installer chooses whether to reply. You can decline all offers at no charge.
+          </p>
+        </>
+      ),
+    },
+    {
+      question: "Condo water heater in Greater Montreal: what should I plan for?",
+      answer: (
+        <>
+          <p className="mb-3">
+            Check with the syndicate or property manager: work rules, elevator or mechanical room booking, allowed hours and liability insurance. Some buildings require written notice before work starts.
+          </p>
+          <p className="mb-3">
+            Describe access in the form: floor, door and hallway sizes, drip pan, drain and space to remove the old tank. Wide photos of the whole area often help more than a close-up of the label.
+          </p>
+          <p>
+            Ask in each quote whether delivery, protection of common areas and old tank removal are included. To compare up to 3 free quotes,{" "}
+            <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              enter your service area
+            </Link>{" "}
+            (depending on partner installer availability).
+          </p>
         </>
       ),
     },
@@ -200,7 +358,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">L'eau est-elle tiède ou complètement froide ?</p>
           <p className="mb-3">Si l'eau est froide et qu'un problème électrique a été exclu, le réservoir pourrait être vide ou un composant défectueux.</p>
-          <p>Faites évaluer le problème par un plombier avant de décider de remplacer le réservoir.</p>
+          <p>Faites évaluer la situation par un plombier licencié avant de décider entre réparation et remplacement. Ne démontez pas les éléments ni le panneau électrique vous-même.</p>
         </>
       ),
     },
@@ -208,8 +366,8 @@ export default function FAQClient() {
       question: "L'eau chaude dégage une mauvaise odeur",
       answer: (
         <>
-          <p className="mb-3">Certaines sources d'eau peuvent contenir du soufre, ce qui peut causer une odeur désagréable sans être dangereuse.</p>
-          <p>Une réaction chimique entre l'eau et l'anode en magnésium peut aussi être responsable. Dans ce cas, le remplacement par une anode en aluminium et un nettoyage du réservoir sont recommandés.</p>
+          <p className="mb-3">Certaines sources d&apos;eau contiennent du soufre, ce qui peut donner une odeur désagréable sans signifier un danger immédiat.</p>
+          <p>Une anode ou des dépôts dans le réservoir peuvent aussi être en cause. Faites diagnostiquer la situation par un plombier licencié (RBQ) : l&apos;entretien du réservoir et le remplacement d&apos;anode ne sont pas des travaux à entreprendre seul sans formation.</p>
         </>
       ),
     },
@@ -217,9 +375,8 @@ export default function FAQClient() {
       question: "Le réservoir est déformé",
       answer: (
         <>
-          <p className="mb-3">Un problème de pression est probable.</p>
-          <p className="mb-3">Assurez-vous qu'une soupape de sûreté et un réservoir d'expansion sont installés correctement.</p>
-          <p>Contactez rapidement un plombier.</p>
+          <p className="mb-3">Un réservoir déformé ou gonflé indique souvent une surpression ou un problème sérieux. N&apos;essayez pas de réparer ou de percer le réservoir vous-même.</p>
+          <p>Coupez l&apos;alimentation électrique au disjoncteur si vous pouvez le faire en toute sécurité, évitez d&apos;utiliser l&apos;appareil et appelez sans délai un plombier licencié ou, en cas de fuite active, un service d&apos;urgence.</p>
         </>
       ),
     },
@@ -227,9 +384,9 @@ export default function FAQClient() {
       question: "Je n'ai pas assez d'eau chaude",
       answer: (
         <>
-          <p className="mb-3">Vérifiez que les conduites d'eau chaude et froide sont bien raccordées (non inversées).</p>
-          <p className="mb-3">Assurez-vous qu'il n'y a aucune fuite, que le thermostat est réglé à 60 °C (140 °F) et qu'il n'y a pas eu une demande inhabituelle d'eau chaude.</p>
-          <p>Si le problème persiste, il est possible que votre chauffe-eau ne soit plus adapté à vos besoins actuels.</p>
+          <p className="mb-3">Notez si le problème est récent ou si plusieurs personnes utilisent l&apos;eau chaude en même temps.</p>
+          <p className="mb-3">Vérifiez qu&apos;aucune robinetterie ne coule et qu&apos;aucune valve de dérivation (bidet, etc.) n&apos;envoie de l&apos;eau froide dans le circuit chaud. Ne manipulez pas le câblage ou les éléments chauffants vous-même.</p>
+          <p>Si la situation dure ou s&apos;aggrave, faites évaluer le chauffe-eau par un professionnel. Il pourra vérifier thermostat, éléments et capacité par rapport à vos besoins.</p>
         </>
       ),
     },
@@ -237,9 +394,9 @@ export default function FAQClient() {
       question: "Il y a de l'eau au sol ou dans le bac de rétention",
       answer: (
         <>
-          <p className="mb-3">Le chauffe-eau, un élément ou la soupape de sûreté peut être en cause.</p>
-          <p className="mb-3">Fermez l'arrivée d'eau froide, épongez l'eau et tentez d'identifier la source.</p>
-          <p>Si le problème persiste, une intervention urgente est nécessaire.</p>
+          <p className="mb-3">Une fuite peut venir du réservoir, d&apos;un raccord, de la soupape de sûreté ou d&apos;un élément. En cas de fuite importante, contactez un service d&apos;urgence plutôt que d&apos;attendre une réponse en ligne.</p>
+          <p className="mb-3">Si la fuite est lente et que vous savez comment fermer l&apos;arrivée d&apos;eau froide vers le chauffe-eau, vous pouvez le faire pour limiter les dégâts — sans toucher au panneau électrique si l&apos;eau risque d&apos;atteindre le câblage.</p>
+          <p>Faites inspecter l&apos;appareil par un plombier licencié pour confirmer la cause et la marche à suivre (réparation ou remplacement).</p>
         </>
       ),
     },
@@ -252,7 +409,7 @@ export default function FAQClient() {
         <>
           <p className="mb-3">Is the water lukewarm or completely cold?</p>
           <p className="mb-3">If the water is cold and an electrical problem has been ruled out, the tank may be empty or a component may be defective.</p>
-          <p>Have a plumber assess the problem before deciding whether to replace the tank.</p>
+          <p>Have a licensed plumber assess the situation before choosing repair or replacement. Do not open the electrical cover or remove heating elements on your own.</p>
         </>
       ),
     },
@@ -260,8 +417,8 @@ export default function FAQClient() {
       question: "The hot water has a bad smell",
       answer: (
         <>
-          <p className="mb-3">Some water sources may contain sulfur, which can cause an unpleasant smell without being dangerous.</p>
-          <p>A chemical reaction between the water and the magnesium anode can also be responsible. In this case, replacement with an aluminum anode and tank cleaning are recommended.</p>
+          <p className="mb-3">Some water supplies contain sulfur, which can cause an unpleasant smell without necessarily meaning immediate danger.</p>
+          <p>The anode or sediment in the tank can also contribute. Have a licensed plumber (RBQ) diagnose it—tank flushing and anode work are not DIY jobs without proper training.</p>
         </>
       ),
     },
@@ -269,9 +426,8 @@ export default function FAQClient() {
       question: "The tank is deformed",
       answer: (
         <>
-          <p className="mb-3">A pressure problem is likely.</p>
-          <p className="mb-3">Make sure a safety valve and expansion tank are properly installed.</p>
-          <p>Contact a plumber promptly.</p>
+          <p className="mb-3">A bulging or deformed tank often signals overpressure or a serious failure. Do not try to repair or puncture the tank yourself.</p>
+          <p>Shut off power at the breaker if you can do so safely, stop using the unit, and call a licensed plumber promptly—or emergency service if there is active leaking.</p>
         </>
       ),
     },
@@ -279,9 +435,9 @@ export default function FAQClient() {
       question: "I don't have enough hot water",
       answer: (
         <>
-          <p className="mb-3">Check that the hot and cold water pipes are properly connected (not reversed).</p>
-          <p className="mb-3">Make sure there are no leaks, that the thermostat is set to 60°C (140°F), and that there has not been an unusual demand for hot water.</p>
-          <p>If the problem persists, your water heater may no longer be suited to your current needs.</p>
+          <p className="mb-3">Note whether the issue is new or happens when several people use hot water at once.</p>
+          <p className="mb-3">Check for dripping fixtures or bypass valves sending cold into the hot line. Do not open the electrical cover or adjust heating elements on your own.</p>
+          <p>If it continues or worsens, have a professional assess the unit. They can check thermostat, elements and whether capacity still fits your household.</p>
         </>
       ),
     },
@@ -289,9 +445,9 @@ export default function FAQClient() {
       question: "There is water on the floor or in the drip pan",
       answer: (
         <>
-          <p className="mb-3">The water heater, an element, or the safety valve may be the cause.</p>
-          <p className="mb-3">Turn off the cold water supply, sponge up the water, and try to identify the source.</p>
-          <p>If the problem persists, urgent intervention is necessary.</p>
+          <p className="mb-3">Leaks can come from the tank, fittings, relief valve or an element. For a major leak, call emergency service rather than waiting for an online quote response.</p>
+          <p className="mb-3">If the leak is slow and you know how to shut off cold water to the heater, you may do that to limit damage—without touching electrical parts if water could reach wiring.</p>
+          <p>Have a licensed plumber inspect the unit to confirm the cause and whether repair or replacement is appropriate.</p>
         </>
       ),
     },
@@ -334,8 +490,8 @@ export default function FAQClient() {
             </h1>
             <p className="text-lg text-slate-600">
               {locale === "fr" 
-                ? "Réponses claires aux questions les plus fréquentes sur les chauffe-eau résidentiels"
-                : "Clear answers to the most frequently asked questions about residential water heaters"}
+                ? "Chauffe-eau électrique résidentiel dans le Grand Montréal : choix, soumissions et situations courantes"
+                : "Residential electric water heaters in Greater Montreal: choices, quotes and common situations"}
             </p>
           </div>
         </div>
