@@ -3,6 +3,7 @@ import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
 import QuoteHeading from "@/components/quote-heading"
+import QuotePhoto from "@/components/quote-photo"
 import { englishArea, getCityData, getAllCitySlugs } from "@/lib/city-data"
 import { serviceAreas } from "@/lib/service-areas"
 import ServiceAreaDirectory from "@/components/service-area-directory"
@@ -55,19 +56,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
               <QuoteHeading locale={locale} location={location} />
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
-                <div className="hidden lg:flex flex-col items-center justify-center">
-                  <img
-                    src="/images/hero-bg.jpg"
-                    width={1024}
-                    height={885}
-                    loading="lazy"
-                    fetchPriority="high"
-                    alt={locale === "fr"
-                      ? "Chauffe-eau électriques Giant Expert Plus, Bradford White et Rheem"
-                      : "Giant Expert Plus, Bradford White and Rheem electric water heaters"}
-                    className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"
-                  />
-                </div>
+                <QuotePhoto locale={locale} />
 
                 <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
                   <LeadForm key={city} regions={regions} current={city} />

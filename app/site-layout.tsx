@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Navigation from "@/components/navigation"
 import type { Locale } from "@/lib/translations"
@@ -9,8 +9,7 @@ import Script from "next/script"
 import { siteName, siteUrl, websiteSchema } from "@/lib/seo"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 
 export const metadata: Metadata = {
   title: siteName,
@@ -54,7 +53,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0e7490" },
   ],
   width: "device-width",
-  initialScale: 0.9,
+  initialScale: 1,
   maximumScale: 5,
 }
 
@@ -75,7 +74,7 @@ export function SiteLayout({ children, locale }: { children: React.ReactNode; lo
         </Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
-      <body className={`font-sans antialiased`}>
+      <body className={`${geist.variable} font-sans antialiased`}>
         <LocaleProvider locale={locale}>
           <Navigation locale={locale} />
           {children}

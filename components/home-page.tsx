@@ -2,6 +2,7 @@ import { serviceAreas } from "@/lib/service-areas"
 import ServiceAreaDirectory from "@/components/service-area-directory"
 import LeadForm from "@/components/lead-form"
 import QuoteHeading from "@/components/quote-heading"
+import QuotePhoto from "@/components/quote-photo"
 import ProductInsights from "@/components/product-insights"
 import { quoteService } from "@/lib/seo"
 import { localizedPath } from "@/lib/locale"
@@ -26,17 +27,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <QuoteHeading locale={locale} />
 
               <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
-                <div className="hidden lg:flex flex-col items-center justify-center">
-                  <img
-                    src="/images/hero-bg.jpg"
-                    alt={locale === "fr" ? "Modèles de chauffe-eau résidentiels" : "Residential water heater models"}
-                    className="w-full max-w-md h-auto drop-shadow-2xl rounded-lg"
-                    width={1024}
-                    height={885}
-                    loading="lazy"
-                    fetchPriority="high"
-                  />
-                </div>
+                <QuotePhoto locale={locale} />
 
                 <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
                   <LeadForm regions={regions} />

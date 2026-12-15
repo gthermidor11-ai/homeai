@@ -22,6 +22,7 @@ export default function ServiceAreaDirectory({ locale, regions, current }: Props
     return (
       <Link
         href={localizedPath(`/${slug}`, locale)}
+        prefetch={false}
         className="inline-flex items-center gap-1 py-1 text-cyan-800 underline decoration-cyan-700/35 underline-offset-4 hover:decoration-current"
       >
         {label}
