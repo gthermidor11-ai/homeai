@@ -43,21 +43,21 @@ export default function Navigation({ locale }: { locale: Locale }) {
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-14 sm:h-16">
-          <Link href={localizedPath("/", locale)} className="flex items-center gap-2 group">
-            <div className="flex items-center gap-2">
-              <svg className="w-7 h-7 sm:w-8 sm:h-8 flex-shrink-0" viewBox="0 0 100 100" fill="none">
-                <rect x="30" y="15" width="40" height="70" rx="4" fill="#0891b2" />
-                <rect x="32" y="17" width="36" height="66" rx="2" fill="#e2e8f0" />
-                <circle cx="50" cy="30" r="4" fill="#0891b2" />
-                <rect x="44" y="40" width="12" height="20" rx="2" fill="#0891b2" />
-                <path d="M25 20 L28 20" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" />
-                <path d="M72 20 L75 20" stroke="#0891b2" strokeWidth="3" strokeLinecap="round" />
-                <rect x="35" y="75" width="30" height="3" rx="1.5" fill="#64748b" />
-              </svg>
-              <div className="font-black text-[clamp(0.875rem,4.6vw,1.125rem)] sm:text-xl text-slate-800">
-                Remplacement<span className="text-cyan-600">ChauffeEau</span>.ca
-              </div>
-            </div>
+          <Link
+            href={localizedPath("/", locale)}
+            className="flex min-w-0 items-center gap-2 group"
+            aria-label="RemplacementChauffeEau.ca"
+          >
+            <img
+              src="/logo-mark.svg"
+              alt=""
+              width={40}
+              height={40}
+              className="size-9 shrink-0 object-contain sm:size-10"
+            />
+            <span className="truncate font-black text-[clamp(0.875rem,4.2vw,1.125rem)] text-slate-800 sm:text-xl">
+              Remplacement<span className="text-cyan-600">ChauffeEau</span>.ca
+            </span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">
