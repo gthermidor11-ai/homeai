@@ -68,13 +68,13 @@ export default function ThankYouClient() {
               className="text-sm sm:text-base text-slate-600 px-2 transition-opacity duration-500 delay-100"
               style={{ opacity: showContent ? 1 : 0 }}
             >
-              {locale === "fr" 
-                ? "Nous analysons vos soumissions. En tant qu'utilisateur de notre plateforme, vous bénéficiez d'un accès privilégié."
-                : "We are analyzing your quotes. As a user of our platform, you benefit from privileged access."}
+              {locale === "fr"
+                ? "Vos coordonnées et les détails du projet ont été transmis à un installateur partenaire vérifié pour préparer une soumission. Cette demande ne confirme pas un rendez-vous et ne vous engage à rien."
+                : "Your contact and project details were sent to a verified partner installer to prepare a quote. This request does not book an appointment or commit you to any work."}
             </p>
           </div>
 
-          {/* Priority Partner Card */}
+          {/* Next steps & optional priority contact */}
           <div 
             className="bg-white rounded-xl shadow-2xl p-4 sm:p-6 border-4 border-amber-400 transition-opacity duration-500 delay-300"
             style={{ opacity: showContent ? 1 : 0 }}

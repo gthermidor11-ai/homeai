@@ -560,11 +560,7 @@ export default function LeadForm() {
             </div>
           </div>
 
-          <p className="text-sm text-slate-600">
-            {locale === "fr"
-              ? "RemplacementChauffeEau.ca transmet vos coordonnées et les détails du projet à Chauffe-Eau SOS, une entreprise de plomberie partenaire, pour préparer une soumission. Cette demande gratuite ne vous engage à rien et ne confirme pas un rendez-vous."
-              : "RemplacementChauffeEau.ca sends your contact and project details to Chauffe-Eau SOS, a plumbing partner, to prepare a quote. Your free request does not book an appointment or commit you to any work."}
-          </p>
+          <p className="text-sm text-slate-600">{t.form.disclosure}</p>
 
           {error && (
             <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg text-red-700 text-sm">{error}</div>

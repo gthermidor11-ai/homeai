@@ -39,6 +39,8 @@ export const translations = {
       seeMore: "Voir détails",
       seeLess: "Voir moins",
       anyBrand: "Peu importe",
+      disclosure:
+        "RemplacementChauffeEau.ca transmet vos coordonnées et les détails du projet à un installateur partenaire vérifié (licence RBQ et adhésion à la CMMTQ) pour préparer une soumission. Cette demande gratuite ne vous engage à rien et ne confirme pas un rendez-vous.",
     },
     wizard: {
       progress: "Étape",
@@ -202,6 +204,8 @@ export const translations = {
       seeMore: "See details",
       seeLess: "See less",
       anyBrand: "Any brand",
+      disclosure:
+        "RemplacementChauffeEau.ca sends your contact and project details to a verified partner installer (RBQ licence and CMMTQ membership) to prepare a quote. Your free request does not book an appointment or commit you to any work.",
     },
     wizard: {
       progress: "Step",
