@@ -28,7 +28,6 @@ export const metadata: Metadata = {
     },
   },
   category: "Home Services",
-  generator: "v0.app",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

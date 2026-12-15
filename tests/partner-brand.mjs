@@ -52,8 +52,8 @@ test("thank-you page repeats no-obligation partner disclosure without naming a p
   assert.match(thankYou, /installateurs partenaires vérifiés.*disponibilités.*jusqu’à 3 soumissions/)
   assert.match(thankYou, /verified partner installers.*availability.*up to 3 free quotes/)
   assert.match(thankYou, /t\.hero\.followUp/)
-  assert.match(thankYou, /Aucun rendez-vous n’est réservé/)
-  assert.match(thankYou, /No appointment has been booked/)
+  assert.match(thankYou, /ne confirme pas de rendez-vous.*soumission garantie.*envoi sur place/s)
+  assert.match(thankYou, /does not confirm an appointment.*guaranteed quote.*on-site dispatch/s)
 })
 
 function confirmationEmailBlock(routeSource) {

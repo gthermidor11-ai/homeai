@@ -32,6 +32,10 @@ const QUOTES_TIMING =
 export function generateResponse(userMessage: string): string {
   const norm = normalizeChatText(userMessage)
 
+  if (includesNorm(norm, "gaz") && (includesNorm(norm, "chauffe") || includesNorm(norm, "eau chaude"))) {
+    return "Ce service couvre les chauffe-eau électriques résidentiels seulement, dans le Grand Montréal. Pour un appareil au gaz, contactez un entrepreneur qualifié pour ce type d’équipement."
+  }
+
   const activeLeak =
     includesAny(norm, [
       "fuite active",

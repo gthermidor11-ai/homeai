@@ -97,6 +97,8 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.ok(title && description, pathname)
     if (lang === "fr") assert.doesNotMatch(title, /Water Heater|Become a Partner/)
     else assert.match(title, /water heater/i)
+    assert.match(html, /hreflang="x-default"/)
+    assert.doesNotMatch(html, /name="generator" content="v0\.app"/)
     titles.add(title)
     descriptions.add(description)
     const text = html.replace(/<script\b[^>]*>.*?<\/script>/gs, "").replace(/<[^>]+>/g, "")
@@ -122,7 +124,11 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     const comparison = lang === "fr" ? /jusqu’à 3 soumissions gratuites/i : /up to 3 free quotes/i
     assert.match(text, comparison, pathname)
     assert.doesNotMatch(text, /demandez une soumission|request a (free )?quote\b/i)
-    if (["/faq", "/installation-composants"].includes(pair.fr)) continue
+    if (pair.fr === "/installation-composants") {
+      assert.match(title, lang === "fr" ? /électrique/i : /electric water heater/i)
+      continue
+    }
+    if (pair.fr === "/faq") continue
     if (pair.fr !== "/") {
       const trail = nodes.find(node => node["@type"] === "BreadcrumbList")?.itemListElement
       const home = lang === "en" ? "/en" : "/"

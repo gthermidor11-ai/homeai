@@ -11,6 +11,7 @@ export function pageMetadata(path: string, locale: Locale, title: string, descri
   const languages = {
     "fr-CA": siteUrl + localizedPath(path, "fr"),
     "en-CA": siteUrl + localizedPath(path, "en"),
+    "x-default": siteUrl + localizedPath(path, "fr"),
   }
   const images = [{
     url: `${siteUrl}/share-${locale}.jpg`,

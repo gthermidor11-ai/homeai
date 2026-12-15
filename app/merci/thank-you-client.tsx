@@ -29,8 +29,13 @@ export default function ThankYouClient() {
 
             <p className="mt-3 text-sm sm:text-base text-slate-600 px-2">
               {locale === "fr"
-                ? "Nous transmettons votre demande aux installateurs partenaires vérifiés de votre secteur. Selon leurs disponibilités, vous pourrez comparer jusqu’à 3 soumissions gratuites. Vous êtes libre de toutes les refuser. Aucun rendez-vous n’est réservé."
-                : "We share your request with verified partner installers in your area. Depending on availability, you can compare up to 3 free quotes. You can decline all offers. No appointment has been booked."}
+                ? "Nous transmettons votre demande aux installateurs partenaires vérifiés de votre secteur. Selon leurs disponibilités, vous pourrez comparer jusqu’à 3 soumissions gratuites. Vous êtes libre de toutes les refuser."
+                : "We share your request with verified partner installers in your area. Depending on availability, you can compare up to 3 free quotes. You can decline all offers."}
+            </p>
+            <p className="mt-2 text-xs sm:text-sm text-slate-500 px-2">
+              {locale === "fr"
+                ? "Ce message ne confirme pas de rendez-vous, d’installation, de soumission garantie ni d’un envoi sur place."
+                : "This does not confirm an appointment, installation, guaranteed quote, or on-site dispatch."}
             </p>
             <Link href={localizedPath("/comment-ca-marche", locale)} className="mt-5 inline-block text-cyan-800 font-semibold underline underline-offset-4">
               {t.hero.checklist}

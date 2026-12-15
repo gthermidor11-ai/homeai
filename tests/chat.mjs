@@ -29,6 +29,12 @@ test("routine pan and capacity questions are not leak reports or pricing request
   assert.match(generateResponse("Plus d’eau chaude, pas de fuite"), /Quel âge/)
 })
 
+test("gas water heater requests are declined as out of scope", () => {
+  const reply = generateResponse("Mon chauffe-eau au gaz ne chauffe plus")
+  assert.match(reply, /électriques résidentiels seulement/)
+  assert.doesNotMatch(reply, /nos techniciens|Contactez-nous demain/i)
+})
+
 test("pool and fuel requests are outside residential electric service", () => {
   for (const item of ["chauffe piscine", "chauffe-eau au propane", "au gaz"]) {
     assert.match(generateResponse(item), /réservé aux chauffe-eau électriques résidentiels/)
