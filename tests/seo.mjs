@@ -122,8 +122,9 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     const buttons = [...html.matchAll(/<button\b[^>]*value="([^"]+)"[^>]*>(.*?)<\/button>/gs)]
       .map(([, value, body]) => [value, body.replace(/<[^>]+>/g, "").trim()])
     assert.deepEqual(buttons, [
-      ["group", lang === "fr" ? "Installation / Remplacement" : "Installation / Replacement"],
+      ["Remplacement", lang === "fr" ? "Installation / Remplacement" : "Installation / Replacement"],
       ["Réparation", lang === "fr" ? "Réparation" : "Repair"],
+      ["Nouvelle installation", lang === "fr" ? "Nouvelle installation" : "New installation"],
     ], pathname)
     assert.match(text, lang === "fr" ? /disponibilités locales/ : /local availability/)
     const services = nodes.filter((node) => node["@type"] === "Service")

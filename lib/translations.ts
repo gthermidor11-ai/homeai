@@ -50,7 +50,6 @@ export const translations = {
       socialProof: "Installateurs vérifiés : licence RBQ et adhésion à la CMMTQ",
       step1Title: "Quel service vous faut-il?",
       step1Subtitle: "Chauffe-eau électriques seulement",
-      installationQuestion: "Y a-t-il un chauffe-eau à remplacer?",
       step2Title: "Combien de chauffe-eau?",
       step2Subtitle: "Indiquez le nombre d'appareils",
       step3Title: "Quelle capacité?",
@@ -68,10 +67,7 @@ export const translations = {
     workTypes: {
       installationGroup: "Installation / Remplacement",
       newInstallation: "Nouvelle installation",
-      noTank: "Aucun appareil à remplacer",
-      existingTank: "Retrait de l’ancien appareil",
-      Remplacement: "Remplacement",
-      Réparation: "Réparation",
+      repair: "Réparation",
     },
     capacities: {
       "40gal": "40 gallons",
@@ -206,7 +202,6 @@ export const translations = {
       socialProof: "We verify installers’ RBQ licences and CMMTQ membership",
       step1Title: "What service do you need?",
       step1Subtitle: "Electric water heaters only",
-      installationQuestion: "Is there a water heater to replace?",
       step2Title: "How many water heaters?",
       step2Subtitle: "Indicate the number of units",
       step3Title: "What capacity?",
@@ -224,10 +219,7 @@ export const translations = {
     workTypes: {
       installationGroup: "Installation / Replacement",
       newInstallation: "New installation",
-      noTank: "No existing tank to replace",
-      existingTank: "Replacing an existing tank",
-      Remplacement: "Replacement",
-      Réparation: "Repair",
+      repair: "Repair",
     },
     capacities: {
       "40gal": "40 gallons",
