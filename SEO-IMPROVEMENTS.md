@@ -130,6 +130,11 @@ indexing and non-brand clicks after release.
 - Confirmation email keeps a bilingual recap and removes the buy-vs-rent upsell.
 - FAQ chat answers residential electric questions in French, escalates active
   leaks to emergency plumbing and does not present the platform as an installer.
+- Réparation leads receive admin alert + confirmation only. The delayed flat
+  tank “SOUMISSION OFFICIELLE” ($1,399 / $1,499) is for installation and
+  replacement, not repair.
+- FAQ routes publish FAQPage JSON-LD for the main AEO questions (contact timing,
+  up to 3 quotes, verification, fixed price / haul-away).
 
 ## After release
 

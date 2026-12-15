@@ -115,6 +115,8 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(text, /RBQ.*CMMTQ/s)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
       assert.match(title, lang === "fr" ? /électrique/i : /electric water heater/i)
+      assert.match(html, /"@type":"FAQPage"/)
+      assert.match(html, lang === "fr" ? /Quand va-t-on me contacter après l’envoi du formulaire\?/ : /How soon will I hear back after submitting the form\?/)
     }
     if (pair.fr === "/partenaires") continue
     const comparison = lang === "fr" ? /jusqu’à 3 soumissions gratuites/i : /up to 3 free quotes/i

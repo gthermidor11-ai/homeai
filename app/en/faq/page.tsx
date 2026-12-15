@@ -1,4 +1,5 @@
 import FAQClient from "@/app/faq/faq-client"
+import { faqPageSchema } from "@/lib/faq-schema"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata(
@@ -9,5 +10,14 @@ export const metadata = pageMetadata(
 )
 
 export default function Page() {
-  return <FAQClient />
+  const schema = faqPageSchema("en")
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
+      <FAQClient />
+    </>
+  )
 }
