@@ -15,7 +15,7 @@ const content = {
     diagramCaption: "Schéma conforme - Cliquez sur un composant",
     located: "Localisé sur le diagramme",
     ctaTitle: "Installation d’un chauffe-eau électrique?",
-    ctaDesc: "Plateforme de comparaison dans le Grand Montréal : jusqu’à 3 soumissions gratuites et sans engagement (selon la disponibilité des installateurs).",
+    ctaDesc: "Le service est gratuit et sans engagement. Le nombre de réponses dépend des disponibilités dans votre secteur du Grand Montréal.",
     ctaButton: "Comparer jusqu’à 3 soumissions gratuites",
     components: [
       {
@@ -49,7 +49,7 @@ const content = {
     diagramCaption: "Compliant diagram - Click on a component",
     located: "Located on the diagram",
     ctaTitle: "Electric water heater installation?",
-    ctaDesc: "Comparison platform in Greater Montreal: up to 3 free, no-obligation quotes (installer availability may apply).",
+    ctaDesc: "The service is free, with no obligation. The number of responses depends on installer availability in your area of Greater Montreal.",
     ctaButton: "Compare up to 3 free quotes",
     components: [
       {

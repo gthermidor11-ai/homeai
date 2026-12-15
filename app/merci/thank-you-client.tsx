@@ -36,8 +36,8 @@ export default function ThankYouClient() {
 
             <p className="text-sm sm:text-base text-slate-600 px-2">
               {locale === "fr"
-                ? "Nous avons bien reçu vos coordonnées et les détails de votre projet pour un chauffe-eau électrique dans le Grand Montréal. Cette demande est gratuite et sans engagement; elle ne confirme pas un rendez-vous."
-                : "We have received your contact information and project details for an electric water heater in Greater Montreal. This request is free with no obligation and does not book an appointment."}
+                ? "Vos coordonnées et les détails de votre projet servent à vous mettre en contact avec les installateurs partenaires vérifiés de votre secteur. Selon leurs disponibilités, vous pourrez comparer jusqu’à 3 soumissions gratuites. Votre demande est sans engagement et ne confirme pas de rendez-vous."
+                : "We use your contact and project details to connect you with verified partner installers in your area. Depending on availability, you can compare up to 3 free quotes. Your request does not book an appointment or commit you to any work."}
             </p>
           </div>
 

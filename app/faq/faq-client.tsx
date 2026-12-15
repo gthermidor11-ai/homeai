@@ -40,7 +40,7 @@ export default function FAQClient() {
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               soumettez une demande gratuite et sans engagement
             </Link>{" "}
-            et comparez jusqu&apos;à trois soumissions d&apos;installateurs, selon leur disponibilité dans votre secteur.
+            et comparez jusqu’à 3 soumissions, selon les disponibilités dans votre secteur.
           </p>
         </>
       ),
@@ -75,7 +75,7 @@ export default function FAQClient() {
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               submit a free, no-obligation request
             </Link>{" "}
-            and compare up to three installer quotes, depending on availability in your area.
+            and compare up to 3 quotes, depending on availability in your area.
           </p>
         </>
       ),
@@ -84,24 +84,24 @@ export default function FAQClient() {
 
   const faqSoumissionFr = [
     {
-      question: "Comment demander une soumission sur le site?",
+      question: "Comment demander jusqu’à 3 soumissions gratuites?",
       answer: (
         <>
           <p className="mb-3">
             Dans le{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
-              formulaire de soumission
+              formulaire
             </Link>, indiquez le type de travaux, la capacité du réservoir et votre secteur, puis vos coordonnées.
           </p>
           <p>
-            Ce site est une plateforme de comparaison pour l&apos;installation, le remplacement ou la réparation de chauffe-eau électriques dans le Grand Montréal. Selon la disponibilité des installateurs, vous pourrez comparer jusqu&apos;à trois soumissions gratuites et sans engagement.
+            Vous pouvez comparer jusqu’à 3 soumissions gratuites pour l’installation, le remplacement ou la réparation d’un chauffe-eau électrique dans le Grand Montréal. Le nombre de réponses dépend des disponibilités dans votre secteur.
           </p>
         </>
       ),
     },
     {
-      question: "Dois-je accepter une soumission?",
-      answer: "Non. La demande est gratuite et sans engagement. Vous pouvez refuser toutes les offres sans frais. L’envoi du formulaire ne réserve pas de rendez-vous.",
+      question: "Puis-je refuser toutes les offres?",
+      answer: "Oui. La demande est gratuite et sans engagement. Vous pouvez refuser toutes les offres sans frais. L’envoi du formulaire ne réserve pas de rendez-vous.",
     },
     {
       question: "Comment les installateurs sont-ils vérifiés?",
@@ -139,7 +139,7 @@ export default function FAQClient() {
 
   const faqSoumissionEn = [
     {
-      question: "How do I request a quote on this site?",
+      question: "How do I request up to 3 free quotes?",
       answer: (
         <>
           <p className="mb-3">
@@ -150,14 +150,14 @@ export default function FAQClient() {
             to describe the work, tank capacity and your area. Enter your contact details in the last step.
           </p>
           <p>
-            This site is a comparison platform for electric water heater installation, replacement or repair in Greater Montreal. Depending on installer availability, you may compare up to three free, no-obligation quotes.
+            You can compare up to 3 free quotes for electric water heater installation, replacement or repair in Greater Montreal. The number of responses depends on installer availability in your area.
           </p>
         </>
       ),
     },
     {
-      question: "Do I have to accept a quote?",
-      answer: "No. Requesting a quote is free, and you can decline all offers without a fee. Submitting the form does not book an appointment.",
+      question: "Can I decline all offers?",
+      answer: "Yes. The service is free and you can decline all offers without a fee. Submitting the form does not book an appointment.",
     },
     {
       question: "How are installers verified?",

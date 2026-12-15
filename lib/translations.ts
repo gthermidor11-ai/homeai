@@ -9,8 +9,8 @@ export const translations = {
       partners: "Partenaires",
     },
     hero: {
-      h1Generic: "Chauffe-eau électrique dans le Grand Montréal",
-      h1City: "Installation de chauffe-eau électrique",
+      h1Generic: "Remplacement de chauffe-eau électrique dans le Grand Montréal",
+      h1City: "Installation et remplacement de chauffe-eau électrique",
       subtitle: "Comparez jusqu’à 3 soumissions gratuites",
       compareTitle: "Comment comparer jusqu’à 3 soumissions?",
       compareDesc: "Précisez les travaux, la capacité du réservoir et votre secteur. Le nombre de réponses dépend des disponibilités locales. Pour une installation ou un remplacement, comparez le modèle, le retrait de l’ancien réservoir et les garanties. Pour une réparation, vérifiez si le diagnostic, les pièces et la main-d’œuvre sont inclus.",
@@ -39,7 +39,7 @@ export const translations = {
       seeLess: "Voir moins",
       anyBrand: "Peu importe",
       disclosure:
-        "RemplacementChauffeEau.ca transmet vos coordonnées et les détails de votre projet à des installateurs partenaires vérifiés (licence RBQ et adhésion à la CMMTQ), selon les disponibilités. Vous pouvez recevoir jusqu’à 3 soumissions gratuites, sans engagement. Aucun rendez-vous n’est réservé.",
+        "RemplacementChauffeEau.ca transmet vos coordonnées et les détails de votre projet aux partenaires disponibles dans votre secteur. Chaque installateur partenaire vérifié détient une licence RBQ et est membre de la CMMTQ. Jusqu’à 3 soumissions gratuites selon les disponibilités, sans engagement ni rendez-vous automatique.",
     },
     wizard: {
       progress: "Étape",
@@ -161,8 +161,8 @@ export const translations = {
       partners: "Partners",
     },
     hero: {
-      h1Generic: "Electric water heaters in Greater Montreal",
-      h1City: "Electric water heater installation",
+      h1Generic: "Electric water heater replacement in Greater Montreal",
+      h1City: "Electric water heater installation and replacement",
       subtitle: "Compare up to 3 free quotes",
       compareTitle: "How do I compare up to 3 quotes?",
       compareDesc: "Describe the work, tank size and location. The number of responses depends on local availability. For installation or replacement, compare the model, old tank removal and warranty coverage. For repairs, check whether diagnostics, parts and labour are included.",
@@ -191,7 +191,7 @@ export const translations = {
       seeLess: "See less",
       anyBrand: "Any brand",
       disclosure:
-        "RemplacementChauffeEau.ca shares your contact and project details with available, verified partner installers (RBQ licence and CMMTQ membership). You can receive up to 3 free quotes, depending on availability. Your request does not book an appointment or commit you to any work.",
+        "RemplacementChauffeEau.ca shares your contact and project details with available partners in your area. We check each verified partner installer’s RBQ licence and CMMTQ membership. You can compare up to 3 free quotes depending on availability. Your request does not book an appointment or commit you to any work.",
     },
     wizard: {
       progress: "Step",
