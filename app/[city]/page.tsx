@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata, quoteService } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import LeadForm from "@/components/lead-form"
 import ProductInsights from "@/components/product-insights"
@@ -17,42 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city } = await params
   const cityData = getCityData(city)
 
-  if (!cityData) {
-    return {
-      title: "City not found | Ville non trouvée",
-    }
-  }
-
-  return {
-    title: `${cityData.metaTitle} | Water Heater ${cityData.displayName}`,
-    description: `${cityData.metaDescription} | Compare 3 free quotes for water heater installation in ${cityData.displayName}.`,
-    alternates: {
-      canonical: `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-      languages: {
-        "fr-CA": `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-        "en-CA": `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-      },
-    },
-    openGraph: {
-      title: cityData.metaTitle,
-      description: cityData.metaDescription,
-      url: `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-      type: "website",
-      locale: "fr_CA",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: `Installation de chauffe-eau à ${cityData.displayName} - Comparez 3 soumissions gratuites`,
-        },
-      ],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  }
+  if (!cityData) notFound()
+  return pageMetadata(`/${cityData.slug}`, cityData.metaTitle, cityData.metaDescription)
 }
 
 export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
@@ -65,44 +32,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     notFound()
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: locale === "fr" ? "Installation et Remplacement de Chauffe-Eau" : "Water Heater Installation and Replacement",
-    name: locale === "fr" ? `Remplacement Chauffe-Eau à ${cityData.displayName}` : `Water Heater Replacement in ${cityData.displayName}`,
-    description: locale === "fr" 
-      ? `Service de comparaison de 3 soumissions gratuites pour l'installation et le remplacement de chauffe-eau à ${cityData.displayName}, Québec. Plombiers certifiés RBQ.`
-      : `Compare 3 free quotes for water heater installation and replacement in ${cityData.displayName}, Quebec. RBQ certified plumbers.`,
-    url: `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-    provider: {
-      "@type": "Organization",
-      name: "RemplacementChauffeEau.ca",
-      url: "https://www.remplacementchauffeeau.ca",
-      logo: "https://www.remplacementchauffeeau.ca/logo.svg",
-      description: locale === "fr" 
-        ? "Service de soumissions gratuites pour installation de chauffe-eau au Québec"
-        : "Free quote service for water heater installation in Quebec",
-    },
-    areaServed: {
-      "@type": "City",
-      name: cityData.name,
-      addressRegion: "QC",
-      addressCountry: "CA",
-    },
-    availableChannel: {
-      "@type": "ServiceChannel",
-      serviceUrl: `https://www.remplacementchauffeeau.ca/${cityData.slug}`,
-    },
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "CAD",
-      description: locale === "fr" 
-        ? "Service de comparaison gratuit - 3 soumissions sans engagement"
-        : "Free comparison service - 3 quotes with no obligation",
-    },
-  }
-
+  const jsonLd = quoteService(cityData.displayName, `/${cityData.slug}`, locale === "en")
   const otherCities = cityList.filter((c) => c.slug !== cityData.slug)
 
   return (
@@ -134,7 +64,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 </div>
 
                 <div className="w-full max-w-lg mx-auto lg:mx-0">
-                  <LeadForm locale={locale} />
+                  <LeadForm />
                 </div>
               </div>
 

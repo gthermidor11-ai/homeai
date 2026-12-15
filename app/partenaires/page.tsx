@@ -3,21 +3,13 @@ import { CheckCircle, Users, TrendingUp, Shield, Zap, DollarSign, MapPin } from 
 import Link from "next/link"
 import { getLocale } from "@/lib/locale"
 import { getTranslation } from "@/lib/translations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata = {
-  title: "Devenir Partenaire | Become a Partner | RemplacementChauffeEau.ca",
-  description:
-    "Recevez des demandes de clients qualifiés en chauffe-eau dans le Grand Montréal. Receive qualified water heater customer leads in Greater Montreal.",
-  keywords:
-    "partenaire plombier, demandes clients chauffe-eau, leads plomberie Montréal, entrepreneurs chauffe-eau, soumissions plomberie Grand Montréal",
-  alternates: {
-    canonical: "https://www.remplacementchauffeeau.ca/partenaires",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-}
+export const metadata = pageMetadata(
+  "/partenaires",
+  "Installateurs de chauffe-eau | Devenir partenaire",
+  "Recevez des demandes de soumission pour des chauffe-eau dans le Grand Montréal. Découvrez le fonctionnement du réseau et les modalités de participation.",
+)
 
 export default async function PartenairesPage() {
   const locale = await getLocale()

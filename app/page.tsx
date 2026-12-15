@@ -1,28 +1,14 @@
 import LeadForm from "@/components/lead-form"
 import ProductInsights from "@/components/product-insights"
-import type { Metadata } from "next"
+import { pageMetadata, quoteService } from "@/lib/seo"
 import { getLocale } from "@/lib/locale"
 import { getTranslation } from "@/lib/translations"
 
-export const metadata: Metadata = {
-  title: "Remplacement Chauffe-Eau Grand Montréal | 3 Soumissions Gratuites | Water Heater Montreal",
-  description:
-    "Comparez 3 soumissions gratuites de plombiers certifiés RBQ pour le remplacement ou l'installation de votre chauffe-eau dans le Grand Montréal. Compare 3 free quotes from certified plumbers for water heater replacement in Greater Montreal.",
-  alternates: {
-    canonical: "https://www.remplacementchauffeeau.ca",
-    languages: {
-      "fr-CA": "https://www.remplacementchauffeeau.ca",
-      "en-CA": "https://www.remplacementchauffeeau.ca",
-    },
-  },
-  openGraph: {
-    title: "Remplacement Chauffe-Eau Grand Montréal | 3 Soumissions Gratuites",
-    description:
-      "Comparez 3 soumissions gratuites de plombiers certifiés pour votre chauffe-eau. Service rapide dans tout le Grand Montréal.",
-    url: "https://www.remplacementchauffeeau.ca",
-    type: "website",
-  },
-}
+export const metadata = pageMetadata(
+  "/",
+  "Remplacement de chauffe-eau | Soumissions dans le Grand Montréal",
+  "Demandez une soumission gratuite pour remplacer votre chauffe-eau dans le Grand Montréal. Comparez les prix installés, les garanties et les délais.",
+)
 
 export default async function HomePage() {
   const locale = await getLocale()
@@ -33,19 +19,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Remplacement Chauffe-Eau Grand Montréal",
-            url: "https://www.remplacementchauffeeau.ca",
-            description:
-              "Service de comparaison de soumissions gratuites pour le remplacement et l'installation de chauffe-eau dans le Grand Montréal",
-            potentialAction: {
-              "@type": "SearchAction",
-              target: "https://www.remplacementchauffeeau.ca/{search_term_string}",
-              "query-input": "required name=search_term_string",
-            },
-          }),
+          __html: JSON.stringify(quoteService(locale === "fr" ? "Grand Montréal" : "Greater Montreal", "/", locale === "en")),
         }}
       />
       <div className="bg-slate-50 relative">

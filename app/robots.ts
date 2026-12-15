@@ -6,11 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/merci"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
+        // Crawlers must be able to read the noindex directive on /merci.
         disallow: ["/api/"],
       },
     ],
