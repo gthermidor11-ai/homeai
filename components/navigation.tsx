@@ -49,13 +49,13 @@ export default function Navigation({ locale }: { locale: Locale }) {
             aria-label="RemplacementChauffeEau.ca"
           >
             <img
-              src="/logo-mark.svg"
-              alt=""
-              width={40}
-              height={40}
-              className="size-9 shrink-0 object-contain sm:size-10"
+              src="/brand-logo.png"
+              alt="RemplacementChauffeEau.ca"
+              width={72}
+              height={72}
+              className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
             />
-            <span className="truncate font-black text-[clamp(0.875rem,4.2vw,1.125rem)] text-slate-800 sm:text-xl">
+            <span className="truncate font-black text-[clamp(0.8rem,3.8vw,1.05rem)] text-slate-800 sm:text-lg">
               Remplacement<span className="text-cyan-600">ChauffeEau</span>.ca
             </span>
           </Link>

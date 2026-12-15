@@ -33,7 +33,7 @@ export function pageMetadata(path: string, locale: Locale, title: string, descri
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": organizationId, name: siteName, url: siteUrl, logo: `${siteUrl}/apple-icon.png` },
+    { "@type": "Organization", "@id": organizationId, name: siteName, url: siteUrl, logo: `${siteUrl}/brand-logo.png` },
     { "@type": "WebSite", name: siteName, url: siteUrl, inLanguage: ["fr-CA", "en-CA"], publisher: { "@id": organizationId } },
   ],
 }
