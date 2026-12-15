@@ -56,7 +56,7 @@ export const cityData: Record<string, CityData> = {
     localText: "Si le sous-sol est aménagé, dites où se trouve le drain le plus proche du chauffe-eau. Pour une réparation, notez si le problème touche tous les robinets ou seulement un étage. Pour un remplacement, demandez si le bac, son raccordement et la protection des planchers figurent dans la soumission.",
     metaTitle: "Chauffe-eau électrique sur la Rive-Sud | Jusqu’à 3 soumissions",
     metaDescription: "Sur la Rive-Sud de Montréal, comparez jusqu’à 3 soumissions pour un chauffe-eau électrique. Vérifiez si le bac de récupération et son raccordement sont inclus.",
-    englishMetaTitle: "Electric Water Heater on Montreal's South Shore | Up to 3 Quotes",
+    englishMetaTitle: "Electric Water Heater — Montreal South Shore | Up to 3 Quotes",
     englishMetaDescription: "On Montreal’s South Shore, compare up to 3 quotes for electric water heater installation, replacement and repair in Longueuil, Brossard and Châteauguay.",
     additionalInfo: [
       "Indiquez la municipalité exacte et les contraintes d’accès (allée, garage, copropriété).",
@@ -73,7 +73,7 @@ export const cityData: Record<string, CityData> = {
     localText: "Si le réservoir est dans le garage ou dans une annexe, dites à l’installateur si la pièce est chauffée tout l’hiver. Pour une réparation, indiquez aussi à quel moment le problème se manifeste, par exemple au premier usage le matin ou après quelques douches.",
     metaTitle: "Chauffe-eau électrique sur la Rive-Nord | Jusqu’à 3 soumissions",
     metaDescription: "Sur la Rive-Nord de Montréal, comparez jusqu’à 3 soumissions pour un chauffe-eau électrique. Vérifiez les conditions de livraison et d’installation.",
-    englishMetaTitle: "Electric Water Heater on Montreal's North Shore | Up to 3 Quotes",
+    englishMetaTitle: "Electric Water Heater — Montreal North Shore | Up to 3 Quotes",
     englishMetaDescription: "Compare up to 3 quotes for electric water heater installation on Montreal’s North Shore. Check whether delivery and installation happen on the same visit.",
     additionalInfo: [
       "Indiquez où un véhicule peut s’arrêter et la distance jusqu’au local du chauffe-eau (garage, sous-sol, annexe).",
@@ -241,9 +241,9 @@ export const cityData: Record<string, CityData> = {
     displayName: "Saint-Jean-sur-Richelieu",
     localInfo: "À Saint-Luc ou à Iberville, précisez si le réservoir à remplacer vous appartient ou s’il est loué. En cas de location, vérifiez les conditions de fin de contrat avec le fournisseur avant de planifier une visite.",
     localText: "Demandez au fournisseur où retourner l’ancien appareil, puis confirmez par écrit qui s’en charge. L’enlèvement par l’installateur ne met pas nécessairement fin au contrat de location. Pour un réservoir qui vous appartient, comparez ce que chaque soumission prévoit pour le raccordement et la mise en service.",
-    metaTitle: "Chauffe-eau électrique à Saint-Jean-sur-Richelieu | Jusqu’à 3 soumissions",
+    metaTitle: "Chauffe-eau électrique à St-Jean-sur-Richelieu | Jusqu’à 3 soumissions",
     metaDescription: "À Saint-Jean-sur-Richelieu, comparez jusqu’à 3 soumissions pour remplacer votre chauffe-eau électrique. Vérifiez qui retourne le réservoir loué.",
-    englishMetaTitle: "Electric Water Heater in Saint-Jean-sur-Richelieu | Up to 3 Quotes",
+    englishMetaTitle: "Electric Water Heater in St-Jean-sur-Richelieu | Up to 3 Quotes",
     englishMetaDescription: "Compare up to 3 quotes for an electric water heater in Saint-Jean-sur-Richelieu. Owned or rented tank—check return rules, scope, warranty and removal.",
     additionalInfo: [
       "Indiquez le quartier et les journées où une visite est possible lors du suivi.",
