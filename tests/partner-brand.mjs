@@ -1,0 +1,58 @@
+// Static checks: customer-facing sources must not name a specific plumbing partner.
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+import { test } from "node:test"
+
+const root = join(import.meta.dirname, "..")
+const partnerIdentity = /chauffe[-\s]*eau[-\s]*sos|chauffeeausos/i
+
+function read(relPath) {
+  return readFileSync(join(root, relPath), "utf8")
+}
+
+const customerFacingPaths = [
+  "components/lead-form.tsx",
+  "components/home-page.tsx",
+  "components/city-page.tsx",
+  "components/navigation.tsx",
+  "components/partners-page.tsx",
+  "components/chat-widget.tsx",
+  "app/merci/thank-you-client.tsx",
+  "app/faq/faq-client.tsx",
+  "lib/translations.ts",
+]
+
+test("customer-facing UI sources do not name Chauffe-Eau SOS", () => {
+  for (const rel of customerFacingPaths) {
+    const text = read(rel)
+    assert.doesNotMatch(text, partnerIdentity, rel)
+  }
+})
+
+test("lead wizard keeps neutral verified-partner disclosure (FR and EN)", () => {
+  const translations = read("lib/translations.ts")
+  assert.match(translations, /installateur partenaire vérifié/)
+  assert.match(translations, /verified partner installer/)
+  assert.doesNotMatch(translations, partnerIdentity)
+
+  const leadForm = read("components/lead-form.tsx")
+  assert.match(leadForm, /t\.form\.disclosure/)
+  assert.doesNotMatch(leadForm, partnerIdentity)
+})
+
+test("thank-you page repeats no-obligation partner disclosure without naming a partner", () => {
+  const thankYou = read("app/merci/thank-you-client.tsx")
+  assert.doesNotMatch(thankYou, partnerIdentity)
+  assert.match(thankYou, /installateur partenaire vérifié/)
+  assert.match(thankYou, /verified partner installer/)
+})
+
+test("customer email templates in submit-lead do not expose partner identity", () => {
+  const route = read("app/api/submit-lead/route.ts")
+  const adminStart = route.indexOf("// Send immediate admin notification")
+  const adminEnd = route.indexOf("// Schedule quote email")
+  assert.ok(adminStart > 0 && adminEnd > adminStart)
+  const customerTemplates = route.slice(0, adminStart) + route.slice(adminEnd)
+  assert.doesNotMatch(customerTemplates, partnerIdentity)
+})
