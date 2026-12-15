@@ -1,39 +1,9 @@
 import type { MetadataRoute } from "next"
-import { cityData } from "@/lib/city-data"
+import { getAllCitySlugs } from "@/lib/city-data"
+import { siteUrl } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.remplacementchauffeeau.ca"
-
-  // Homepage
-  const routes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-  ]
-
-  // Static pages
-  const staticPages = ["/faq", "/partenaires", "/installation-composants"]
-  staticPages.forEach((page) => {
-    routes.push({
-      url: `${baseUrl}${page}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    })
-  })
-
-  // Dynamic city pages - main landing pages
-  Object.keys(cityData).forEach((citySlug) => {
-    routes.push({
-      url: `${baseUrl}/${citySlug}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    })
-  })
-
-  return routes
+  // A build timestamp is not a reliable last-modified date for individual pages.
+  const slugs = ["", "faq", "partenaires", "installation-composants", ...getAllCitySlugs()]
+  return slugs.map((slug) => ({ url: `${siteUrl}/${slug}` }))
 }

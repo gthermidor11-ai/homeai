@@ -7,7 +7,7 @@ const organizationId = `${siteUrl}/#organization`
 // The English preference uses a cookie, not a separate crawlable URL.
 export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = new URL(path, siteUrl).href
-  const images = [{ url: "/og-image.jpg", width: 1200, height: 630, alt: siteName }]
+  const images = [{ url: "/og-image.jpg", width: 1024, height: 1024, alt: siteName }]
   return {
     title: { absolute: title },
     description,
