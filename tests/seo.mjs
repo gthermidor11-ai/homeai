@@ -98,7 +98,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
     assert.ok(title && description, pathname)
     if (lang === "fr") assert.doesNotMatch(title, /Water Heater|Become a Partner/)
     else assert.match(title, /water heater/i)
-    assert.match(html, /hreflang="x-default"/)
+    assert.match(html, /hreflang="x-default"/i)
     assert.doesNotMatch(html, /name="generator" content="v0\.app"/)
     titles.add(title)
     descriptions.add(description)
