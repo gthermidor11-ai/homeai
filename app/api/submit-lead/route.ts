@@ -9,7 +9,7 @@ function getResend() {
 function getPrice(capacity: string, quantity: string): { unitPrice: number; label: string } {
   const qty = parseInt(quantity || "1", 10) || 1
   const is60gal = capacity?.includes("60") || capacity?.toLowerCase().includes("60")
-  const unitPrice = is60gal ? 1499 : 1399
+  const unitPrice = is60gal ? 1615 : 1515
   return { unitPrice, label: `${unitPrice} $` }
 }
 
