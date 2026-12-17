@@ -23,11 +23,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
       />
       <div className="bg-slate-50 relative">
         <div className="relative z-10 flex flex-col">
-          <main className="flex items-start pt-2 pb-3 sm:py-6 lg:py-8 px-4 sm:px-6">
+          <main className="flex items-start pt-1 pb-2 sm:py-6 lg:py-8 px-4 sm:px-6">
             <div className="container mx-auto max-w-7xl w-full">
               <QuoteHeading locale={locale} />
 
-              <div className="grid lg:grid-cols-2 gap-4 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
+              <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
                 <QuotePhoto locale={locale} />
 
                 <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">

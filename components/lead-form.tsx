@@ -84,7 +84,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
 
   const [formData, setFormData] = useState<FormData>(() => ({
     workType: "",
-    quantity: "1",
+    quantity: "",
     capacity: "",
     brand: "",
     city: regions.flatMap(({ areas }) => areas).find(({ slug }) => slug === current)?.value ?? "",
@@ -95,7 +95,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
     postalCode: "",
   }))
 
-  const totalSteps = 3
+  const totalSteps = 6
   const progress = (step / totalSteps) * 100
   const choices = [
     { value: "Remplacement", label: t.workTypes.installationGroup, icon: ArrowLeftRight },
@@ -164,13 +164,8 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
     }
   }
 
-  const canSubmit =
-    formData.city !== "" &&
-    formData.timeline !== "" &&
-    formData.name !== "" &&
-    formData.email !== "" &&
-    formData.phone !== "" &&
-    formData.postalCode !== ""
+  const canProceedStep5 = formData.city !== "" && formData.timeline !== ""
+  const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== "" && formData.postalCode !== ""
 
   return (
     <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 border-4 border-cyan-500 relative">
@@ -232,33 +227,84 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
         </div>
       )}
 
-      {/* Step 2: size, with quantity and brand on the same screen */}
+      {/* Step 2: Quantity */}
       {step === 2 && (
-        <div className="space-y-4 animate-in fade-in duration-300">
-          <div className="text-center">
-            <h2 className="text-xl font-black text-slate-800 sm:text-3xl">{t.wizard.step2Title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{t.wizard.step2Subtitle}</p>
+        <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step2Title}</h2>
+            <p className="text-slate-600">{t.wizard.step2Subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            {([
-              ["1", locale === "fr" ? "1 réservoir" : "1 tank"],
-              ["2", locale === "fr" ? "2 réservoirs" : "2 tanks"],
-              ["3+", "3+"],
-            ] as const).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={formData.quantity === value}
-                onClick={() => updateFormData("quantity", value)}
-                className="rounded-lg border-2 px-2 py-2 text-sm font-bold text-slate-800 aria-pressed:border-cyan-600 aria-pressed:bg-cyan-50 border-slate-300"
-              >
-                {label}
-              </button>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                updateFormData("quantity", "1")
+                setTimeout(goToNextStep, 200)
+              }}
+              className={`p-8 rounded-xl border-3 transition-all duration-200 ${
+                formData.quantity === "1"
+                  ? "border-cyan-600 bg-cyan-50 shadow-xl scale-105"
+                  : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
+              }`}
+            >
+              <div className="text-5xl font-black text-cyan-600 mb-4">1</div>
+              <h3 className="text-xl font-bold text-slate-800">{locale === "fr" ? "Un chauffe-eau" : "One water heater"}</h3>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                updateFormData("quantity", "2")
+                setTimeout(goToNextStep, 200)
+              }}
+              className={`p-8 rounded-xl border-3 transition-all duration-200 ${
+                formData.quantity === "2"
+                  ? "border-cyan-600 bg-cyan-50 shadow-xl scale-105"
+                  : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
+              }`}
+            >
+              <div className="text-5xl font-black text-cyan-600 mb-4">2</div>
+              <h3 className="text-xl font-bold text-slate-800">{locale === "fr" ? "Deux chauffe-eau" : "Two water heaters"}</h3>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                updateFormData("quantity", "3+")
+                setTimeout(goToNextStep, 200)
+              }}
+              className={`p-8 rounded-xl border-3 transition-all duration-200 ${
+                formData.quantity === "3+"
+                  ? "border-cyan-600 bg-cyan-50 shadow-xl scale-105"
+                  : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
+              }`}
+            >
+              <div className="text-5xl font-black text-cyan-600 mb-4">3+</div>
+              <h3 className="text-xl font-bold text-slate-800">{locale === "fr" ? "Trois ou plus" : "Three or more"}</h3>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <button
+            type="button"
+            onClick={goToPreviousStep}
+            className="flex items-center gap-2 text-slate-600 hover:text-slate-800 transition-colors mx-auto mt-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {t.wizard.back}
+          </button>
+        </div>
+      )}
+
+      {/* Step 3: Capacity */}
+      {step === 3 && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step3Title}</h2>
+            <p className="text-slate-600">{t.wizard.step3Subtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <button
               type="button"
               onClick={() => {
@@ -311,25 +357,10 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </button>
           </div>
 
-          <p className="text-xs font-semibold text-slate-500">{t.form.brand}</p>
-          <div className="flex flex-wrap gap-2">
-            {["Giant", "Rheem", "Bradford White", "John Wood", t.form.anyBrand].map((brand) => (
-              <button
-                key={brand}
-                type="button"
-                aria-pressed={formData.brand === brand}
-                onClick={() => updateFormData("brand", brand)}
-                className="rounded-full border px-3 py-1.5 text-xs font-semibold text-slate-700 aria-pressed:border-cyan-600 aria-pressed:bg-cyan-50 aria-pressed:text-cyan-900 border-slate-300"
-              >
-                {brand}
-              </button>
-            ))}
-          </div>
-
           <button
             type="button"
             onClick={goToPreviousStep}
-            className="mx-auto flex items-center gap-2 text-slate-600 hover:text-slate-800"
+            className="flex items-center gap-2 text-slate-600 hover:text-slate-800 transition-colors mx-auto mt-6"
           >
             <ArrowLeft className="w-4 h-4" />
             {t.wizard.back}
@@ -337,11 +368,51 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
         </div>
       )}
 
-      {step === 3 && (
+      {/* Step 4: Brand */}
+      {step === 4 && (
         <div className="space-y-6 animate-in fade-in duration-300">
-          <div className="text-center">
-            <h2 className="text-xl font-black text-slate-800 sm:text-3xl">{t.wizard.step3Title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{t.hero.followUp}</p>
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step4Title}</h2>
+            <p className="text-slate-600">{t.wizard.step4Subtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-2 gap-4">
+            {["Giant", "Bradford White", "Rheem", "John Wood", t.form.anyBrand].map((brand) => (
+              <button
+                type="button"
+                key={brand}
+                onClick={() => {
+                  updateFormData("brand", brand)
+                  setTimeout(goToNextStep, 200)
+                }}
+                className={`p-6 sm:p-8 rounded-xl border-3 transition-all duration-200 ${
+                  formData.brand === brand
+                    ? "border-cyan-600 bg-cyan-50 shadow-xl scale-105"
+                    : "border-slate-300 hover:border-cyan-400 hover:shadow-lg"
+                }`}
+              >
+                <div className="text-lg sm:text-xl font-bold text-slate-800">{brand}</div>
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={goToPreviousStep}
+            className="flex items-center gap-2 text-slate-600 hover:text-slate-800 transition-colors mx-auto mt-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {t.wizard.back}
+          </button>
+        </div>
+      )}
+
+      {/* Step 5: Location & Timeline */}
+      {step === 5 && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step5Title}</h2>
+            <p className="text-slate-600">{t.wizard.step5Subtitle}</p>
           </div>
 
           <div className="space-y-4">
@@ -397,6 +468,39 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                 </p>
               )}
             </div>
+          </div>
+
+          <div className="flex gap-4 pt-4">
+            <button
+              type="button"
+              onClick={goToPreviousStep}
+              className="flex items-center gap-2 text-slate-600 hover:text-slate-800 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              {t.wizard.back}
+            </button>
+            <button
+              type="button"
+              onClick={goToNextStep}
+              disabled={!canProceedStep5}
+              className={`flex-1 py-4 px-8 rounded-xl font-bold text-lg transition-all duration-200 ${
+                canProceedStep5
+                  ? "bg-gradient-to-r from-cyan-500 to-cyan-600 text-white hover:shadow-xl hover:scale-105"
+                  : "bg-slate-300 text-slate-500 cursor-not-allowed"
+              }`}
+            >
+              {t.wizard.continue}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Step 6: Contact Info */}
+      {step === 6 && (
+        <div className="space-y-6 animate-in fade-in duration-300">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">{t.wizard.step6Title}</h2>
+            <p className="text-slate-600">{t.hero.followUp}</p>
           </div>
 
           <div className="space-y-4">
