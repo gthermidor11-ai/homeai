@@ -27,10 +27,10 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <div className="container mx-auto max-w-7xl w-full">
               <QuoteHeading locale={locale} />
 
-              <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
+              <div className="grid items-start gap-5 md:grid-cols-2 md:items-center md:gap-8 max-w-6xl mx-auto">
                 <QuotePhoto locale={locale} />
 
-                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
+                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto md:mx-0">
                   <LeadForm regions={regions} />
                 </div>
               </div>

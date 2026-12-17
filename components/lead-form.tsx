@@ -8,7 +8,6 @@ import type { ServiceAreas } from "@/lib/service-areas"
 import { Input } from "@/components/ui/input"
 import {
   Wrench,
-  ArrowLeftRight,
   Home,
   HelpCircle,
   MapPin,
@@ -34,6 +33,18 @@ interface FormData {
   email: string
   phone: string
   postalCode: string
+}
+
+function TankIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 80" className={className} fill="none" aria-hidden>
+      <path d="M22 16h6M36 16h6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path d="M24 16v6M40 16v6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <rect x="16" y="22" width="32" height="46" rx="6" stroke="currentColor" strokeWidth="3" />
+      <rect x="26" y="34" width="12" height="16" rx="2" stroke="currentColor" strokeWidth="2.5" />
+      <circle cx="32" cy="58" r="2" fill="currentColor" />
+    </svg>
+  )
 }
 
 const GOOGLE_ADS_CONVERSION_SEND_TO = "AW-17876672727/zmjRCLCroOQbENfBocxC"
@@ -98,7 +109,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   const totalSteps = 6
   const progress = (step / totalSteps) * 100
   const choices = [
-    { value: "Remplacement", label: t.workTypes.installationGroup, icon: ArrowLeftRight },
+    { value: "Remplacement", label: t.workTypes.installationGroup, icon: TankIcon },
     { value: "Réparation", label: t.workTypes.repair, icon: Wrench },
     { value: "Nouvelle installation", label: t.workTypes.newInstallation, icon: Home },
   ] as const
@@ -209,7 +220,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
             </p>
           </div>
 
-          <div className="grid auto-rows-fr gap-2 min-[480px]:grid-cols-3">
+          <div className="grid auto-rows-fr grid-cols-3 gap-2">
             {choices.map(({ value, label, icon: Icon }) => (
               <button
                 key={value}
@@ -220,10 +231,10 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                   updateFormData("workType", value)
                   goToNextStep()
                 }}
-                className="flex min-h-16 items-center gap-3 rounded-xl border-2 border-slate-300 px-3 py-3 text-left font-bold text-slate-800 transition-colors hover:border-cyan-500 hover:bg-cyan-50 aria-pressed:border-cyan-600 aria-pressed:bg-cyan-50 min-[480px]:min-h-36 min-[480px]:flex-col min-[480px]:justify-center min-[480px]:px-1 min-[480px]:text-center min-[480px]:text-sm"
+                className="flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-slate-300 px-1 py-3 text-center text-xs font-bold text-slate-800 transition-colors hover:border-cyan-500 hover:bg-cyan-50 aria-pressed:border-cyan-600 aria-pressed:bg-cyan-50 sm:min-h-36 sm:text-sm"
               >
-                <Icon aria-hidden className="size-7 shrink-0 text-cyan-600 min-[480px]:size-10" />
-                <span className="text-balance min-[480px]:min-h-10">{label}</span>
+                <Icon aria-hidden className="size-8 shrink-0 text-cyan-600 sm:size-10" />
+                <span className="text-balance leading-tight">{label}</span>
               </button>
             ))}
           </div>

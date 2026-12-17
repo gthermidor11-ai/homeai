@@ -62,10 +62,10 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
               />
               <QuoteHeading locale={locale} location={location} />
 
-              <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-start lg:items-center max-w-6xl mx-auto">
+              <div className="grid items-start gap-5 md:grid-cols-2 md:items-center md:gap-8 max-w-6xl mx-auto">
                 <QuotePhoto locale={locale} />
 
-                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto lg:mx-0">
+                <div id="soumission" className="scroll-mt-24 w-full max-w-lg mx-auto md:mx-0">
                   <LeadForm key={city} regions={regions} current={city} />
                 </div>
               </div>
