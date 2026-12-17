@@ -79,6 +79,7 @@ export const translations = {
     timelines: {
       asap: "Dès que possible / Urgence",
       week: "Dans la semaine",
+      weekNote: "Meilleur prix",
       month: "Dans le mois",
       other: "Autre",
     },
@@ -191,6 +192,7 @@ export const translations = {
     timelines: {
       asap: "As soon as possible / Emergency",
       week: "Within 1 week",
+      weekNote: "Best price",
       month: "Within 1 month",
       other: "Other",
     },

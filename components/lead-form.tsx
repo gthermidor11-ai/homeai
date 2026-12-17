@@ -484,6 +484,9 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                     }`}
                   >
                     <span className="block">{t.timelines[key]}</span>
+                    {key === "week" && (
+                      <span className="mt-1 block text-xs font-semibold text-cyan-800">{t.timelines.weekNote}</span>
+                    )}
                   </button>
                 ))}
               </div>
