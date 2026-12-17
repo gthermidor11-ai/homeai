@@ -118,7 +118,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   const handleSubmit = async () => {
     if (submitInFlightRef.current || isSubmitting) return
 
-    if (!formData.name || !formData.email || !formData.phone || !formData.postalCode) {
+    if (!formData.name || !formData.email || !formData.phone || (formData.city === "Autre" && !formData.postalCode.trim())) {
       setError(locale === "fr" ? "Veuillez remplir tous les champs obligatoires" : "Please fill all required fields")
       return
     }
@@ -164,8 +164,11 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
     }
   }
 
-  const canProceedStep5 = formData.city !== "" && formData.timeline !== ""
-  const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== "" && formData.postalCode !== ""
+  const canProceedStep5 =
+    formData.city !== "" &&
+    formData.timeline !== "" &&
+    (formData.city !== "Autre" || formData.postalCode.trim() !== "")
+  const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== ""
 
   return (
     <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 border-4 border-cyan-500 relative">
@@ -424,7 +427,11 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
               <select
                 id="service-area"
                 value={formData.city}
-                onChange={(e) => updateFormData("city", e.target.value)}
+                onChange={(e) => {
+                  const city = e.target.value
+                  updateFormData("city", city)
+                  if (city !== "Autre") updateFormData("postalCode", "")
+                }}
                 className="w-full p-4 rounded-lg border-2 border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200 text-base bg-white"
               >
                 <option value="">{t.form.selectCity}</option>
@@ -435,8 +442,28 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                     ))}
                   </optgroup>
                 ))}
+                <option value="Autre">{t.form.otherCity}</option>
               </select>
             </div>
+
+            {formData.city === "Autre" && (
+              <div>
+                <label htmlFor="lead-postal" className="text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
+                  <MapPinned className="w-5 h-5 text-cyan-600" />
+                  {t.form.postalCode}
+                </label>
+                <Input
+                  id="lead-postal"
+                  autoComplete="postal-code"
+                  type="text"
+                  value={formData.postalCode}
+                  onChange={(e) => updateFormData("postalCode", e.target.value.toUpperCase())}
+                  className="w-full p-4 rounded-lg border-2 border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200 text-base h-12"
+                  placeholder="H7V 1A1"
+                  maxLength={7}
+                />
+              </div>
+            )}
 
             <div>
               <label className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
@@ -460,13 +487,6 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
                   </button>
                 ))}
               </div>
-              {formData.timeline === "asap" && (
-                <p role="status" className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
-                  {locale === "fr"
-                    ? "Ce formulaire ne déclenche pas de visite d’urgence. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne."
-                    : "This form doesn’t dispatch emergency help. If your tank is leaking now, call an emergency plumbing service instead of waiting for an online reply."}
-                </p>
-              )}
             </div>
           </div>
 
@@ -552,22 +572,6 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
               />
             </div>
 
-            <div>
-              <label htmlFor="lead-postal" className="block text-sm font-bold text-slate-700 mb-2 flex items-center gap-2">
-                <MapPinned className="w-5 h-5 text-cyan-600" />
-                {t.form.postalCode}
-              </label>
-              <Input
-                id="lead-postal"
-                autoComplete="postal-code"
-                type="text"
-                value={formData.postalCode}
-                onChange={(e) => updateFormData("postalCode", e.target.value.toUpperCase())}
-                className="w-full p-4 rounded-lg border-2 border-slate-300 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-200 text-base h-12"
-                placeholder="H7V 1A1"
-                maxLength={7}
-              />
-            </div>
           </div>
 
           <p className="text-sm text-slate-600">{t.form.disclosure}</p>

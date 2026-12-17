@@ -233,7 +233,7 @@ export async function POST(request: Request) {
           <p><strong>Email:</strong> ${email}</p>
           <p><strong>Téléphone:</strong> ${phone}</p>
           <p><strong>Ville:</strong> ${city}</p>
-          <p><strong>Code Postal:</strong> ${postalCode}</p>
+          ${postalCode ? `<p><strong>Code Postal:</strong> ${postalCode}</p>` : ""}
           <h3>Projet</h3>
           <p><strong>Service:</strong> ${workType}</p>
           <p><strong>Quantité:</strong> ${quantity || "1"}</p>
