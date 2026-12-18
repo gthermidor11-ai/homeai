@@ -1,9 +1,11 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { track } from "@vercel/analytics"
 import { getTranslation } from "@/lib/translations"
 import { localizedPath } from "@/lib/locale"
 import { useLocale } from "@/lib/locale-context"
+import { markFormStep, readVisitSource } from "@/components/visit-tracker"
 import type { ServiceAreas } from "@/lib/service-areas"
 import { Input } from "@/components/ui/input"
 import {
@@ -148,6 +150,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
           ...formData,
           sourceUrl: typeof window !== "undefined" ? window.location.href : "",
           sourcePage: typeof window !== "undefined" ? window.location.pathname : "",
+          source: readVisitSource(),
         }),
       })
 
@@ -180,6 +183,11 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
     formData.timeline !== "" &&
     (formData.city !== "Autre" || formData.postalCode.trim() !== "")
   const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== ""
+
+  useEffect(() => {
+    if (!markFormStep(step)) return
+    track("Form step", { step: String(step), source: readVisitSource() })
+  }, [step])
 
   return (
     <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 border-4 border-cyan-500 relative">

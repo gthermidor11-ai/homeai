@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
+import { track } from "@vercel/analytics/server"
 import { translations } from "@/lib/translations"
+import { asVisitSource } from "@/lib/visit-source"
 
 function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
@@ -39,7 +41,8 @@ export async function POST(request: Request) {
     if (forbidden) return forbidden
 
     const body = await request.json()
-    const { name, email, phone, city, postalCode, workType, quantity, brand, capacity, timeline, details, sourceUrl, sourcePage } = body
+    const { name, email, phone, city, postalCode, workType, quantity, brand, capacity, timeline, details, sourceUrl, sourcePage, source } = body
+    const visitSource = asVisitSource(source)
     const resend = getResend()
     const repairOnly = isRepairRequest(workType)
 
@@ -242,7 +245,8 @@ export async function POST(request: Request) {
           <p><strong>Échéancier:</strong> ${timeline || "Non spécifié"}</p>
           ${details ? `<p><strong>Notes:</strong> ${details}</p>` : ""}
           <hr />
-          <p style="color:#666;font-size:12px;">Source: ${sourcePage || "/"}</p>
+          <p style="color:#666;font-size:12px;">Page: ${sourcePage || "/"}</p>
+          <p style="color:#666;font-size:12px;">Trafic: ${visitSource}</p>
         `,
       })
       console.log("[v0] Admin notification sent")
@@ -360,6 +364,12 @@ export async function POST(request: Request) {
     })
     } catch (confirmError) {
       console.error("[v0] Confirmation email failed:", confirmError)
+    }
+
+    try {
+      await track("Lead", { source: visitSource }, { request })
+    } catch (trackError) {
+      console.error("[v0] Lead analytics failed:", trackError)
     }
 
     return NextResponse.json({ success: true, quoteNumber, quoteEmailError: error ? error.message : null })

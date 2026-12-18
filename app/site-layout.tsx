@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import Navigation from "@/components/navigation"
+import VisitTracker from "@/components/visit-tracker"
 import type { Locale } from "@/lib/translations"
 import { LocaleProvider } from "@/lib/locale-context"
 import Script from "next/script"
@@ -72,6 +73,7 @@ export function SiteLayout({ children, locale }: { children: React.ReactNode; lo
       </head>
       <body className={`${geist.variable} font-sans antialiased`}>
         <LocaleProvider locale={locale}>
+          <VisitTracker />
           <Navigation locale={locale} />
           {children}
           <Analytics />
