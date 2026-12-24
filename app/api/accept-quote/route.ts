@@ -23,6 +23,37 @@ function tooManyAttempts(request: Request) {
   return false
 }
 
+interface WorkAddress {
+  street: string
+  unit: string
+  city: string
+  postalCode: string
+}
+
+const POSTAL_CODE = /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/
+
+function parseAddress(value: unknown): WorkAddress | null {
+  if (!value || typeof value !== "object") return null
+  const { street, unit, city, postalCode } = value as Record<string, unknown>
+  if (typeof street !== "string" || typeof city !== "string" || typeof postalCode !== "string") return null
+  if (unit !== undefined && typeof unit !== "string") return null
+
+  const clean = (text: string) => text.replace(/[\r\n\t]+/g, " ").trim()
+  const address = {
+    street: clean(street),
+    unit: clean(unit ?? ""),
+    city: clean(city),
+    postalCode: clean(postalCode).toUpperCase(),
+  }
+
+  if (address.street.length < 3 || address.street.length > 120 || !/\d/.test(address.street)) return null
+  if (address.unit.length > 40) return null
+  if (address.city.length < 2 || address.city.length > 80) return null
+  if (!POSTAL_CODE.test(address.postalCode)) return null
+  address.postalCode = address.postalCode.replace(/[ -]/g, "").replace(/^(.{3})(.{3})$/, "$1 $2")
+  return address
+}
+
 export async function POST(request: Request) {
   const site = request.headers.get("sec-fetch-site")
   if (site && site !== "same-origin") {
@@ -36,6 +67,11 @@ export async function POST(request: Request) {
   const result = verifyAcceptToken(body?.token)
   if (!result.ok) {
     return NextResponse.json({ error: result.reason === "expired" ? "EXPIRED" : "INVALID_TOKEN" }, { status: 400 })
+  }
+
+  const address = parseAddress(body?.address)
+  if (!address) {
+    return NextResponse.json({ error: "INVALID_ADDRESS" }, { status: 400 })
   }
 
   const { quote } = result
@@ -57,7 +93,9 @@ export async function POST(request: Request) {
         <p><strong>Nom:</strong> ${escapeText(quote.name)}</p>
         <p><strong>Courriel:</strong> ${escapeText(quote.email)}</p>
         <p><strong>Téléphone:</strong> ${escapeText(quote.phone)}</p>
-        <p><strong>Ville:</strong> ${escapeText(quote.city)}</p>
+        <p><strong>Ville (demande):</strong> ${escapeText(quote.city)}</p>
+        <h3>Adresse exacte des travaux</h3>
+        <p>${escapeText(address.street)}${address.unit ? `, unité ${escapeText(address.unit)}` : ""}<br />${escapeText(address.city)}, ${escapeText(address.postalCode)}</p>
         <h3>Soumission</h3>
         <p><strong>Service:</strong> ${escapeText(quote.service)}${quote.description ? ` — ${escapeText(quote.description)}` : ""}</p>
         <p><strong>Total avant taxes:</strong> ${escapeText(total)}</p>
