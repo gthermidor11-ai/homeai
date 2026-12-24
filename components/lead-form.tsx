@@ -157,9 +157,19 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
       const result = await response.json()
 
       if (!response.ok || !isSuccessfulLeadResponse(result)) {
+        const code = typeof result === "object" && result !== null && "error" in result ? result.error : null
+        const messages: Record<string, string> = locale === "fr"
+          ? {
+              INVALID_REQUEST: "Veuillez vérifier vos renseignements et réessayer.",
+              RATE_LIMITED: "Trop de demandes. Veuillez réessayer plus tard.",
+            }
+          : {
+              INVALID_REQUEST: "Please check your information and try again.",
+              RATE_LIMITED: "Too many requests. Please try again later.",
+            }
         throw new Error(
-          typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
-            ? result.error
+          typeof code === "string" && messages[code]
+            ? messages[code]
             : locale === "fr" ? "Impossible de confirmer l’envoi. Veuillez réessayer." : "Could not confirm your request. Please try again.",
         )
       }
