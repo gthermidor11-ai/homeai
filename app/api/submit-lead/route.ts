@@ -12,6 +12,9 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
+const SITE_QUOTE_DELAY_MINUTES = 5
+const BLUEMOON_QUOTE_DELAY_MINUTES = 23
+
 const QUANTITIES = ["1", "2", "3+"]
 const CAPACITIES = ["40 Gal", "60 Gal", "Autre"]
 const WORK_TYPES = ["Nouvelle installation", "Remplacement", "Réparation", "Installation", "Urgence", "Repair"]
@@ -159,11 +162,7 @@ export async function POST(request: Request) {
     // Schedule priced quote for installation/replacement only — never for Réparation.
     let error: { message: string } | null = null
     if (quoteHtml) {
-      // Set to 20 to restore the delayed send once testing is done.
-      const quoteDelayMinutes = 0
-      const scheduledAt = quoteDelayMinutes > 0
-        ? new Date(Date.now() + quoteDelayMinutes * 60 * 1000).toISOString()
-        : undefined
+      const scheduledAt = new Date(Date.now() + BLUEMOON_QUOTE_DELAY_MINUTES * 60 * 1000).toISOString()
       const quoteResult = await resend.emails.send({
         from: "Bluemoon Plumbing <noreply@remplacementchauffeeau.ca>",
         to: [email],
@@ -190,7 +189,7 @@ export async function POST(request: Request) {
           replyTo: "inforemplacementchauffeeau@gmail.com",
           subject: `Soumission ${siteQuoteNumber} — Chauffe-eau A. O. Smith ${capacityLabel} — ${city}`,
           html: siteQuoteHtml,
-          // Testing: sent immediately. Add scheduledAt (now + 10 min) to restore the delay.
+          scheduledAt: new Date(Date.now() + SITE_QUOTE_DELAY_MINUTES * 60 * 1000).toISOString(),
         })
         if (siteResult.error) console.error("[v0] Site quote email failed:", siteResult.error)
       } catch (siteError) {
