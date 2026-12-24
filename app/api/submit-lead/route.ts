@@ -1,4 +1,5 @@
 import { escapeText, renderQuote } from "@/lib/quote-email"
+import { renderSiteQuote, SITE_QUOTE_PRICES } from "@/lib/site-quote-email"
 import { allowLead } from "@/lib/lead-limit"
 import { acceptUrl, createAcceptToken } from "@/lib/quote-accept"
 import { NextResponse } from "next/server"
@@ -105,6 +106,24 @@ export async function POST(request: Request) {
       acceptUrl: acceptUrl(acceptToken),
     }) : null
 
+    // Second quote, issued by the website itself: A. O. Smith, 40 or 60 gal only.
+    const sitePrice = SITE_QUOTE_PRICES[capacity]
+    const siteQuoteNumber = `RCE-${quoteNumber.slice(3)}`
+    const siteToken = manualPricing || !sitePrice ? null : createAcceptToken({
+      quoteNumber: siteQuoteNumber, name, email, phone, city,
+      service: quoteService,
+      description: `A. O. Smith · ${capacity}`,
+      total: qty * sitePrice,
+      issuedAt: Date.now(),
+      issuer: "site",
+    })
+    const siteQuoteHtml = siteToken ? renderSiteQuote({
+      name, email, phone, city, postalCode, capacity, timeline, details,
+      service: quoteService,
+      quoteNumber: siteQuoteNumber, qty, unitPrice: sitePrice,
+      acceptUrl: acceptUrl(siteToken),
+    }) : null
+
     // Send immediate admin notification
     try {
       await resend.emails.send({
@@ -161,6 +180,22 @@ export async function POST(request: Request) {
       }
     } else {
       console.log("[v0] Skipping priced quote email for repair request")
+    }
+
+    if (siteQuoteHtml) {
+      try {
+        const siteResult = await resend.emails.send({
+          from: "RemplacementChauffeEau.ca <noreply@remplacementchauffeeau.ca>",
+          to: [email],
+          replyTo: "inforemplacementchauffeeau@gmail.com",
+          subject: `Soumission ${siteQuoteNumber} — Chauffe-eau A. O. Smith ${capacityLabel} — ${city}`,
+          html: siteQuoteHtml,
+          scheduledAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+        })
+        if (siteResult.error) console.error("[v0] Site quote email failed:", siteResult.error)
+      } catch (siteError) {
+        console.error("[v0] Site quote email failed:", siteError)
+      }
     }
 
     // Send confirmation email to customer (even if quote email failed)

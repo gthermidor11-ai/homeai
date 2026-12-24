@@ -49,10 +49,10 @@ export async function POST(request: Request) {
       from: "Soumissions <noreply@remplacementchauffeeau.ca>",
       to: [NOTIFY_EMAIL],
       replyTo: quote.email,
-      subject: `Soumission acceptée — ${quote.quoteNumber} — ${quote.name} — ${quote.city}`,
+      subject: `Soumission acceptée (${quote.issuer === "site" ? "RemplacementChauffeEau.ca" : "Bluemoon Plumbing"}) — ${quote.quoteNumber} — ${quote.name} — ${quote.city}`,
       html: `
         <h2>Soumission acceptée</h2>
-        <p>Le client a cliqué sur « Accepter la soumission » ${escapeText(quote.quoteNumber)}.</p>
+        <p>Le client a cliqué sur « Accepter la soumission » ${escapeText(quote.quoteNumber)} (${quote.issuer === "site" ? "soumission A. O. Smith de RemplacementChauffeEau.ca" : "soumission Bluemoon Plumbing"}).</p>
         <h3>Client</h3>
         <p><strong>Nom:</strong> ${escapeText(quote.name)}</p>
         <p><strong>Courriel:</strong> ${escapeText(quote.email)}</p>

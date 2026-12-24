@@ -23,14 +23,30 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
           SOUMISSION OFFICIELLE
         </div>
         <div className="flex flex-col gap-6 px-6 pb-8 pt-6">
-          <Image
-            src="/bluemoon-plumbing.png"
-            alt="Bluemoon Plumbing"
-            width={564}
-            height={171}
-            className="mx-auto h-auto w-52"
-            priority
-          />
+          {result.ok && result.quote.issuer === "site" ? (
+            <div className="flex items-center justify-center gap-3">
+              <Image
+                src="/brand-logo.png"
+                alt=""
+                width={48}
+                height={48}
+                className="size-12 rounded-lg"
+                priority
+              />
+              <span className="text-xl font-bold text-foreground">
+                Remplacement<span className="text-accent">ChauffeEau</span>.ca
+              </span>
+            </div>
+          ) : (
+            <Image
+              src="/bluemoon-plumbing.png"
+              alt="Bluemoon Plumbing"
+              width={564}
+              height={171}
+              className="mx-auto h-auto w-52"
+              priority
+            />
+          )}
           {result.ok ? (
             <AcceptQuoteButton
               token={token as string}

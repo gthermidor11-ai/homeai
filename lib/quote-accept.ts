@@ -13,6 +13,7 @@ export interface AcceptedQuote {
   description: string
   total: number
   issuedAt: number
+  issuer?: "site"
 }
 
 // No dedicated secret is configured, so the signing key is derived from the Resend key.
@@ -60,6 +61,7 @@ export function verifyAcceptToken(token: unknown, now = Date.now()): TokenResult
     if (!strings.every((value) => typeof value === "string") || !Number.isFinite(quote.total) || !Number.isFinite(quote.issuedAt)) {
       return { ok: false, reason: "invalid" }
     }
+    if (quote.issuer !== undefined && quote.issuer !== "site") return { ok: false, reason: "invalid" }
     if (now - quote.issuedAt > QUOTE_VALIDITY_DAYS * 24 * 60 * 60 * 1000) return { ok: false, reason: "expired" }
     return { ok: true, quote }
   } catch {
