@@ -190,7 +190,7 @@ export async function POST(request: Request) {
           replyTo: "inforemplacementchauffeeau@gmail.com",
           subject: `Soumission ${siteQuoteNumber} — Chauffe-eau A. O. Smith ${capacityLabel} — ${city}`,
           html: siteQuoteHtml,
-          scheduledAt: new Date(Date.now() + 10 * 60 * 1000).toISOString(),
+          // Testing: sent immediately. Add scheduledAt (now + 10 min) to restore the delay.
         })
         if (siteResult.error) console.error("[v0] Site quote email failed:", siteResult.error)
       } catch (siteError) {
