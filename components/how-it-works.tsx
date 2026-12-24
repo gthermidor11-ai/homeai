@@ -73,7 +73,6 @@ const guide = {
         "Garantie fabricant (cuve/pièces) vs garantie installateur (main-d’œuvre/déplacements).",
       ],
     ],
-    safety: "Fuite active? Appelez un plombier d’urgence maintenant.",
     sources: "Liens utiles",
     verification: "Vérifier RBQ / CMMTQ",
     consumer: "Conseils OPC (plombier)",
@@ -140,7 +139,6 @@ const guide = {
         "Manufacturer warranty (tank/parts) vs installer warranty (labour/return visits).",
       ],
     ],
-    safety: "Active leak? Call emergency plumbing now.",
     sources: "Useful links",
     verification: "Check RBQ / CMMTQ",
     consumer: "OPC hiring advice (FR)",
@@ -171,9 +169,6 @@ export default function HowItWorks({ locale }: { locale: Locale }) {
             />
           </div>
           <p className="mt-5 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">{copy.followUp}</p>
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm">
-            {copy.safety}
-          </p>
           <Button asChild className="mt-4 h-auto w-full bg-cyan-800 py-3 text-base font-bold text-white hover:bg-cyan-900">
             <a href={path("/#soumission")}>
               {t.hero.subtitle}
