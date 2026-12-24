@@ -14,6 +14,7 @@ interface Quote {
   quoteNumber: string
   qty: number
   unitPrice: number
+  acceptUrl: string
 }
 
 export function escapeText(value: unknown) {
@@ -47,7 +48,6 @@ export function renderQuote(q: Quote, now = new Date()) {
   const when = q.timeline && Object.hasOwn(timing, q.timeline) ? timing[q.timeline as keyof typeof timing] : q.timeline
   const number = escapeText(q.quoteNumber)
   const contact = 'inforemplacementchauffeeau@gmail.com'
-  const subject = encodeURIComponent(`Confirmation de la soumission ${q.quoteNumber}`)
   return `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bluemoon Plumbing — Soumission ${number}</title>
@@ -74,9 +74,9 @@ export function renderQuote(q: Quote, now = new Date()) {
     ${[`<strong>${escapeText(q.service)} de chauffe-eau électrique</strong>${description ? `<br>${escapeText(description)}` : ''}<br>${q.qty} × ${money(q.unitPrice)}`, 'Raccordement de plomberie et mise en marche', 'Inspection finale de conformité'].map((item,i) => `<tr><td width="18" valign="top" style="padding:11px 0 10px 12px"><div style="background:${blue};color:#fff;text-align:center;font:bold 14px/18px Arial;border-radius:50%;width:18px">+</div></td><td style="padding:9px 12px;${i ? `border-top:1px solid ${pale}` : ''}">${item}</td></tr>`).join('')}
   </table>
   ${q.details ? `<h2 style="${heading}">Notes du client</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${escapeText(q.details)}</p>` : ''}
-  <p style="margin:18px 0"><strong>Garantie incluse</strong><br>8 ans sur la cuve, 6 ans sur les pièces et 1 an sur la main-d’œuvre.</p>
+  <p style="margin:18px 0"><strong>Garantie incluse</strong><br>8 ans sur la cuve, 1 an sur les pièces et 1 an sur la main-d’œuvre.</p>
   <table ${table} bgcolor="${navy}" style="border-radius:9px"><tr><td style="padding:15px;color:#fff;font-weight:bold">Total avant taxes applicables</td><td align="right" style="padding:15px;color:#fff;white-space:nowrap;font-size:22px;font-weight:bold">${money(q.qty*q.unitPrice)}</td></tr></table>
-  <a href="mailto:${contact}?subject=${subject}" style="display:block;background:${blue};color:#fff;border-radius:9px;text-align:center;text-decoration:none;padding:15px;margin-top:16px;font-size:17px;font-weight:bold">Confirmer par courriel</a>
-  <p style="text-align:center;margin:16px 0 0;font-size:14px;color:${navy}">Vous pouvez aussi répondre directement à ce courriel.<br><strong>Bluemoon Plumbing</strong></p>
+  <a href="${escapeText(q.acceptUrl)}" style="display:block;background:${blue};color:#fff;border-radius:9px;text-align:center;text-decoration:none;padding:15px;margin-top:16px;font-size:17px;font-weight:bold">Accepter la soumission</a>
+  <p style="text-align:center;margin:16px 0 0;font-size:14px;color:${navy}">Pour plus d’information, écrivez-nous à <a href="mailto:${contact}" style="color:${blue};font-weight:bold">${contact}</a> ou répondez à ce courriel.<br><strong>Bluemoon Plumbing</strong></p>
 </td></tr></table></td></tr></table></body></html>`
 }

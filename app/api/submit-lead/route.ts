@@ -1,5 +1,6 @@
 import { escapeText, renderQuote } from "@/lib/quote-email"
 import { allowLead } from "@/lib/lead-limit"
+import { acceptUrl, createAcceptToken } from "@/lib/quote-accept"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { track } from "@vercel/analytics/server"
@@ -89,11 +90,20 @@ export async function POST(request: Request) {
     const service = workType === "Nouvelle installation" || workType === "Remplacement" || workType === "Réparation"
       ? workType
       : "Installation"
-    const quoteHtml = manualPricing ? null : renderQuote({
-      name, email, phone, city, postalCode, brand, capacity, timeline, details,
-      service: workType === "Urgence" ? "Installation urgente" : service,
-      quoteNumber, qty, unitPrice,
+    const quoteService = workType === "Urgence" ? "Installation urgente" : service
+    const acceptToken = manualPricing ? null : createAcceptToken({
+      quoteNumber, name, email, phone, city,
+      service: quoteService,
+      description: [capacity, brand].filter(Boolean).join(" · "),
+      total: qty * unitPrice,
+      issuedAt: Date.now(),
     })
+    const quoteHtml = acceptToken ? renderQuote({
+      name, email, phone, city, postalCode, brand, capacity, timeline, details,
+      service: quoteService,
+      quoteNumber, qty, unitPrice,
+      acceptUrl: acceptUrl(acceptToken),
+    }) : null
 
     // Send immediate admin notification
     try {
