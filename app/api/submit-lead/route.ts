@@ -130,7 +130,11 @@ export async function POST(request: Request) {
     // Schedule priced quote for installation/replacement only — never for Réparation.
     let error: { message: string } | null = null
     if (quoteHtml) {
-      const scheduledAt = new Date(Date.now() + 20 * 60 * 1000).toISOString()
+      // Set to 20 to restore the delayed send once testing is done.
+      const quoteDelayMinutes = 0
+      const scheduledAt = quoteDelayMinutes > 0
+        ? new Date(Date.now() + quoteDelayMinutes * 60 * 1000).toISOString()
+        : undefined
       const quoteResult = await resend.emails.send({
         from: "Bluemoon Plumbing <noreply@remplacementchauffeeau.ca>",
         to: [email],
