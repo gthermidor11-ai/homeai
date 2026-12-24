@@ -55,6 +55,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               service={result.quote.service}
               description={result.quote.description}
               total={result.quote.total}
+              city={result.quote.city}
               contact={CONTACT}
             />
           ) : (
