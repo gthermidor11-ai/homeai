@@ -111,7 +111,7 @@ test("partner page does not publish pack volumes or unit rates", () => {
 test("Réparation skips the automated priced install quote email", () => {
   const route = read("app/api/submit-lead/route.ts")
   assert.match(route, /function isRepairRequest/)
-  assert.match(route, /repairOnly \? null/)
+  assert.match(route, /manualPricing \? null/)
   assert.match(route, /Skipping priced quote email for repair request/)
   assert.match(route, /if \(quoteHtml\)/)
   assert.match(route, /sec-fetch-site/)

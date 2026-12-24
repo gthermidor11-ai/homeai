@@ -56,7 +56,7 @@ export function generateResponse(userMessage: string): string {
     (includesNorm(norm, "coule") && includesAny(norm, ["partout", "sol", "plancher", "urgence", "chauffe-eau", "chauffe eau", "reservoir"]))
 
   if (activeLeak) {
-    return "En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne. Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.\n\nRemplacementChauffeEau.ca ne dépêche pas de plombier en urgence."
+    return "Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.\n\nRemplacementChauffeEau.ca ne dépêche pas de plombier en urgence."
   }
 
   const electricalDanger =
@@ -158,11 +158,11 @@ export function generateResponse(userMessage: string): string {
     includesAny(norm, ["plus d eau chaude", "pas d eau chaude", "ne chauffe plus", "ne chauffe pas", "pas assez chaud"]) ||
     (includesAny(norm, ["pas", "plus", "aucune"]) && includesNorm(norm, "eau chaude"))
   ) {
-    return "Quel âge a votre chauffe-eau? Est-ce qu’il coule? Ce sont les deux premières questions à préparer. Fuite active : appelez un service de plomberie d’urgence sans attendre une réponse en ligne.\n\nSans fuite visible, notez si l’eau est tiède ou froide et si tous les robinets sont touchés. Faites évaluer par un plombier licencié; ne démontez pas le panneau électrique vous-même."
+    return "Quel âge a votre chauffe-eau? Est-ce qu’il coule? Ce sont les deux premières questions à préparer.\n\nSans fuite visible, notez si l’eau est tiède ou froide et si tous les robinets sont touchés. Faites évaluer par un plombier licencié; ne démontez pas le panneau électrique vous-même."
   }
 
   if (includesNorm(norm, "coule") && includesAny(norm, ["soupape", "vidange"])) {
-    return "Tenez-vous à distance : l’eau peut être très chaude. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre une réponse en ligne."
+    return "Tenez-vous à distance : l’eau peut être très chaude."
   }
 
   if (includesNorm(norm, "odeur") || includesAny(norm, ["mauvaise odeur", "sent mauvais", "puant"]) || hasWord(norm, "soufre")) {

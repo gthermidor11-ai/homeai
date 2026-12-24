@@ -336,7 +336,7 @@ export default function FAQClient() {
       question: "Il n'y a plus d'eau chaude",
       answer: (
         <>
-          <p className="mb-3"><strong>Quel âge a votre chauffe-eau? Est-ce qu’il coule?</strong> Ce sont les deux premières questions à préparer pour le plombier. S’il y a une fuite active, éloignez-vous de la zone mouillée et appelez un service de plomberie d’urgence sans attendre de réponse en ligne.</p>
+          <p className="mb-3"><strong>Quel âge a votre chauffe-eau? Est-ce qu’il coule?</strong> Ce sont les deux premières questions à préparer pour le plombier.</p>
           <p className="mb-3">S’il n’y a pas de fuite visible, notez si l’eau est tiède ou complètement froide et si le problème touche tous les robinets. Si vous ne connaissez pas l’âge du réservoir, une photo de son étiquette peut aider.</p>
           <p>Faites évaluer la situation par un plombier licencié avant de décider entre réparation et remplacement. Ne démontez pas les éléments ni le panneau électrique vous-même.</p>
         </>
@@ -374,7 +374,6 @@ export default function FAQClient() {
       question: "Il y a de l'eau au sol ou dans le bac de rétention",
       answer: (
         <>
-          <p className="mb-3">En cas de fuite active, appelez un service de plomberie d’urgence sans attendre de réponse en ligne. Restez à l’écart de l’eau et ne touchez pas aux équipements électriques.</p>
           <p>Faites inspecter l&apos;appareil par un plombier licencié pour confirmer la cause et la marche à suivre (réparation ou remplacement).</p>
         </>
       ),
@@ -386,7 +385,7 @@ export default function FAQClient() {
       question: "There is no more hot water",
       answer: (
         <>
-          <p className="mb-3"><strong>How old is your water heater? Is it leaking?</strong> Start with those two details when you call a plumber. If there’s an active leak, stay clear of the wet area and call an emergency plumbing service now. Don’t wait for an online reply.</p>
+          <p className="mb-3"><strong>How old is your water heater? Is it leaking?</strong> Start with those two details when you call a plumber.</p>
           <p className="mb-3">If there’s no visible leak, note whether the water is lukewarm or completely cold and whether every tap is affected. If you’re unsure of the tank’s age, a photo of the label can help.</p>
           <p>Have a licensed plumber assess the situation before choosing repair or replacement. Do not open the electrical cover or remove heating elements on your own.</p>
         </>
@@ -406,7 +405,7 @@ export default function FAQClient() {
       answer: (
         <>
           <p className="mb-3">A bulging or deformed tank often signals overpressure or a serious failure. Do not try to repair or puncture the tank yourself.</p>
-          <p>Stop using the unit, keep your distance and call an emergency plumbing service right away.</p>
+          <p>Stop using the unit and keep your distance.</p>
         </>
       ),
     },
@@ -424,7 +423,6 @@ export default function FAQClient() {
       question: "There is water on the floor or in the drip pan",
       answer: (
         <>
-          <p className="mb-3">For an active leak, call an emergency plumbing service now instead of waiting for an online reply. Stay clear of the water and don’t touch electrical equipment.</p>
           <p>Have a licensed plumber inspect the unit to confirm the cause and whether repair or replacement is appropriate.</p>
         </>
       ),
@@ -506,8 +504,8 @@ export default function FAQClient() {
             </h2>
             <p className="text-lg text-white/90 mb-6">
               {locale === "fr"
-                ? "Jusqu’à 3 soumissions gratuites et sans engagement dans le Grand Montréal (selon la disponibilité des installateurs). En cas de fuite active, contactez un service d’urgence."
-                : "Up to 3 free, no-obligation quotes in Greater Montreal (installer availability may affect how many you receive). For an active leak, contact an emergency plumbing service."}
+                ? "Jusqu’à 3 soumissions gratuites et sans engagement dans le Grand Montréal (selon la disponibilité des installateurs)."
+                : "Up to 3 free, no-obligation quotes in Greater Montreal (installer availability may affect how many you receive)."}
             </p>
             <Link
               href={localizedPath("/#soumission", locale)}
