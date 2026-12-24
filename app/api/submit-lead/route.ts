@@ -1,4 +1,5 @@
-import { renderQuote } from "@/lib/quote-email"
+import { escapeText, renderQuote } from "@/lib/quote-email"
+import { allowLead } from "@/lib/lead-limit"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { track } from "@vercel/analytics/server"
@@ -9,11 +10,17 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY)
 }
 
-function getPrice(capacity: string, quantity: string): { unitPrice: number; label: string } {
-  const qty = parseInt(quantity || "1", 10) || 1
-  const is60gal = capacity?.includes("60") || capacity?.toLowerCase().includes("60")
-  const unitPrice = is60gal ? 1615 : 1515
-  return { unitPrice, label: `${unitPrice} $` }
+const QUANTITIES = ["1", "2", "3+"]
+const CAPACITIES = ["40 Gal", "60 Gal", "Autre"]
+const WORK_TYPES = ["Nouvelle installation", "Remplacement", "Réparation", "Installation", "Urgence", "Repair"]
+const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
+
+function clean(value: unknown, max: number) {
+  return typeof value === "string" ? value.trim().slice(0, max) : ""
+}
+
+function getUnitPrice(capacity: string) {
+  return capacity === "60 Gal" ? 1615 : 1515
 }
 
 function isRepairRequest(workType: string | undefined) {
@@ -37,15 +44,43 @@ export async function POST(request: Request) {
     const forbidden = assertSameOriginMutation(request)
     if (forbidden) return forbidden
 
-    const body = await request.json()
-    const { name, email, phone, city, postalCode, workType, quantity, brand, capacity, timeline, details, sourceUrl, sourcePage, source } = body
-    const visitSource = asVisitSource(source)
-    const resend = getResend()
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== "object") {
+      return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 })
+    }
+
+    const name = clean(body.name, 100)
+    const email = clean(body.email, 254)
+    const phone = clean(body.phone, 30)
+    const city = clean(body.city, 100)
+    const postalCode = clean(body.postalCode, 10)
+    const workType = clean(body.workType, 40)
+    const brand = clean(body.brand, 60)
+    const timeline = clean(body.timeline, 60)
+    const details = clean(body.details, 2000)
+    const sourcePage = clean(body.sourcePage, 200)
+    const visitSource = asVisitSource(body.source)
     const repairOnly = isRepairRequest(workType)
 
-    const { unitPrice } = getPrice(capacity, quantity)
-    const qty = parseInt(quantity || "1", 10) || 1
-    const totalBeforeApplicableTaxes = unitPrice * qty
+    if (!name || !phone || !city || !EMAIL_PATTERN.test(email) || !WORK_TYPES.includes(workType)) {
+      return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 })
+    }
+
+    const quantity = QUANTITIES.includes(body.quantity) ? (body.quantity as string) : ""
+    const capacity = CAPACITIES.includes(body.capacity) ? (body.capacity as string) : ""
+    if (!repairOnly && (!quantity || !capacity)) {
+      return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 })
+    }
+
+    if (!allowLead(request, email)) {
+      return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 })
+    }
+
+    const resend = getResend()
+    // Repairs, 3+ tanks and unspecified capacities need a manual price, not a fixed quote.
+    const manualPricing = repairOnly || quantity === "3+" || capacity === "Autre"
+    const unitPrice = getUnitPrice(capacity)
+    const qty = manualPricing ? 0 : Number(quantity)
     const quoteNumber = generateQuoteNumber()
 
     const capacityLabel = capacity || "Non spécifiée"
@@ -54,8 +89,7 @@ export async function POST(request: Request) {
     const service = workType === "Nouvelle installation" || workType === "Remplacement" || workType === "Réparation"
       ? workType
       : "Installation"
-    // Repairs require an individual assessment, not a flat installation quote.
-    const quoteHtml = repairOnly ? null : renderQuote({
+    const quoteHtml = manualPricing ? null : renderQuote({
       name, email, phone, city, postalCode, brand, capacity, timeline, details,
       service: workType === "Urgence" ? "Installation urgente" : service,
       quoteNumber, qty, unitPrice,
@@ -71,21 +105,21 @@ export async function POST(request: Request) {
         html: `
           <h2>Nouvelle demande de soumission</h2>
           <h3>Client</h3>
-          <p><strong>Nom:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Téléphone:</strong> ${phone}</p>
-          <p><strong>Ville:</strong> ${city}</p>
-          ${postalCode ? `<p><strong>Code Postal:</strong> ${postalCode}</p>` : ""}
+          <p><strong>Nom:</strong> ${escapeText(name)}</p>
+          <p><strong>Email:</strong> ${escapeText(email)}</p>
+          <p><strong>Téléphone:</strong> ${escapeText(phone)}</p>
+          <p><strong>Ville:</strong> ${escapeText(city)}</p>
+          ${postalCode ? `<p><strong>Code Postal:</strong> ${escapeText(postalCode)}</p>` : ""}
           <h3>Projet</h3>
-          <p><strong>Service:</strong> ${workType}</p>
-          <p><strong>Quantité:</strong> ${quantity || "1"}</p>
-          <p><strong>Capacité:</strong> ${capacityLabel}</p>
-          <p><strong>Marque:</strong> ${brandLabel}</p>
-          <p><strong>Échéancier:</strong> ${timeline || "Non spécifié"}</p>
-          ${details ? `<p><strong>Notes:</strong> ${details}</p>` : ""}
+          <p><strong>Service:</strong> ${escapeText(workType)}</p>
+          <p><strong>Quantité:</strong> ${escapeText(quantity || "1")}</p>
+          <p><strong>Capacité:</strong> ${escapeText(capacityLabel)}</p>
+          <p><strong>Marque:</strong> ${escapeText(brandLabel)}</p>
+          <p><strong>Échéancier:</strong> ${escapeText(timeline || "Non spécifié")}</p>
+          ${details ? `<p><strong>Notes:</strong> ${escapeText(details)}</p>` : ""}
           <hr />
-          <p style="color:#666;font-size:12px;">Page: ${sourcePage || "/"}</p>
-          <p style="color:#666;font-size:12px;">Trafic: ${visitSource}</p>
+          <p style="color:#666;font-size:12px;">Page: ${escapeText(sourcePage || "/")}</p>
+          <p style="color:#666;font-size:12px;">Trafic: ${escapeText(visitSource)}</p>
         `,
       })
       console.log("[v0] Admin notification sent")
@@ -138,7 +172,7 @@ export async function POST(request: Request) {
           </div>
           
           <div style="padding: 30px; background: #f8fafc;">
-            <h2 style="color: #0891b2; margin-top: 0;">Merci ${name}!</h2>
+            <h2 style="color: #0891b2; margin-top: 0;">Merci ${escapeText(name)}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
               Nous avons reçu votre demande pour un chauffe-eau électrique. Selon les disponibilités des installateurs partenaires vérifiés de votre secteur, vous pourrez comparer jusqu’à 3 soumissions gratuites, sans engagement.
@@ -151,16 +185,16 @@ export async function POST(request: Request) {
             
             <h3 style="color: #0891b2; margin-top: 30px;">R&eacute;capitulatif de votre demande</h3>
             <ul style="background: white; padding: 20px; border-radius: 8px; line-height: 1.8;">
-              <li><strong>Service:</strong> ${workType}</li>
-              <li><strong>Nombre de chauffe-eau:</strong> ${quantity || "Non sp&eacute;cifi&eacute;"}</li>
-              <li><strong>Capacit&eacute;:</strong> ${capacityLabel}</li>
-              <li><strong>Ville:</strong> ${city}</li>
+              <li><strong>Service:</strong> ${escapeText(workType)}</li>
+              <li><strong>Nombre de chauffe-eau:</strong> ${quantity ? escapeText(quantity) : "Non sp&eacute;cifi&eacute;"}</li>
+              <li><strong>Capacit&eacute;:</strong> ${escapeText(capacityLabel)}</li>
+              <li><strong>Ville:</strong> ${escapeText(city)}</li>
               <li><strong>Moment souhaité :</strong> ${timing("fr")}</li>
             </ul>
             
             <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;" />
             
-            <h2 style="color: #0891b2;">Thank you, ${name}!</h2>
+            <h2 style="color: #0891b2;">Thank you, ${escapeText(name)}!</h2>
             
             <p style="font-size: 16px; line-height: 1.6; color: #334155;">
               We’ve received your electric water heater request. Depending on the availability of verified partner installers in your area, you can compare up to 3 free quotes with no obligation.
@@ -174,9 +208,9 @@ export async function POST(request: Request) {
             <h3 style="color: #0891b2; margin-top: 30px;">Your request summary</h3>
             <ul style="background: white; padding: 20px; border-radius: 8px; line-height: 1.8;">
               <li><strong>Service:</strong> ${englishService}</li>
-              <li><strong>Number of water heaters:</strong> ${quantity || "Not specified"}</li>
-              <li><strong>Capacity:</strong> ${capacity === "Autre" ? "Other" : capacity || "Not specified"}</li>
-              <li><strong>City:</strong> ${city}</li>
+              <li><strong>Number of water heaters:</strong> ${escapeText(quantity || "Not specified")}</li>
+              <li><strong>Capacity:</strong> ${escapeText(capacity === "Autre" ? "Other" : capacity || "Not specified")}</li>
+              <li><strong>City:</strong> ${escapeText(city)}</li>
               <li><strong>Preferred timing:</strong> ${timing("en")}</li>
             </ul>
             
@@ -211,15 +245,9 @@ export async function POST(request: Request) {
       console.error("[v0] Lead analytics failed:", trackError)
     }
 
-    return NextResponse.json({ success: true, quoteNumber, quoteEmailError: error ? error.message : null })
+    return NextResponse.json({ success: true, quoteNumber, quoteEmailError: error ? "QUOTE_SEND_FAILED" : null })
   } catch (error) {
     console.error("[v0] API error:", error)
-    return NextResponse.json(
-      {
-        error: error instanceof Error ? error.message : "Internal server error",
-        details: error,
-      },
-      { status: 500 },
-    )
+    return NextResponse.json({ error: "REQUEST_FAILED" }, { status: 500 })
   }
 }
