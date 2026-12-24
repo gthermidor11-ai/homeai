@@ -1,0 +1,78 @@
+import { NextResponse } from "next/server"
+import { Resend } from "resend"
+import { escapeText } from "@/lib/quote-email"
+import { verifyAcceptToken } from "@/lib/quote-accept"
+
+const NOTIFY_EMAIL = "chauffeeausos@gmail.com"
+const MAX_TRACKED = 2000
+
+// Per-instance memory: stops repeat clicks from re-sending, but is not shared across serverless instances.
+const accepted = new Set<string>()
+const attempts = new Map<string, number[]>()
+
+function tooManyAttempts(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown"
+  const now = Date.now()
+  const recent = (attempts.get(ip) ?? []).filter((time) => now - time < 10 * 60 * 1000)
+  if (attempts.size > MAX_TRACKED) attempts.clear()
+  if (recent.length >= 10) {
+    attempts.set(ip, recent)
+    return true
+  }
+  attempts.set(ip, [...recent, now])
+  return false
+}
+
+export async function POST(request: Request) {
+  const site = request.headers.get("sec-fetch-site")
+  if (site && site !== "same-origin") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+  if (tooManyAttempts(request)) {
+    return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 })
+  }
+
+  const body = await request.json().catch(() => null)
+  const result = verifyAcceptToken(body?.token)
+  if (!result.ok) {
+    return NextResponse.json({ error: result.reason === "expired" ? "EXPIRED" : "INVALID_TOKEN" }, { status: 400 })
+  }
+
+  const { quote } = result
+  if (accepted.has(quote.quoteNumber)) {
+    return NextResponse.json({ success: true, alreadyAccepted: true })
+  }
+
+  const total = quote.total.toLocaleString("fr-CA", { style: "currency", currency: "CAD" })
+  try {
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: "Soumissions <noreply@remplacementchauffeeau.ca>",
+      to: [NOTIFY_EMAIL],
+      replyTo: quote.email,
+      subject: `Soumission acceptée — ${quote.quoteNumber} — ${quote.name} — ${quote.city}`,
+      html: `
+        <h2>Soumission acceptée</h2>
+        <p>Le client a cliqué sur « Accepter la soumission » ${escapeText(quote.quoteNumber)}.</p>
+        <h3>Client</h3>
+        <p><strong>Nom:</strong> ${escapeText(quote.name)}</p>
+        <p><strong>Courriel:</strong> ${escapeText(quote.email)}</p>
+        <p><strong>Téléphone:</strong> ${escapeText(quote.phone)}</p>
+        <p><strong>Ville:</strong> ${escapeText(quote.city)}</p>
+        <h3>Soumission</h3>
+        <p><strong>Service:</strong> ${escapeText(quote.service)}${quote.description ? ` — ${escapeText(quote.description)}` : ""}</p>
+        <p><strong>Total avant taxes:</strong> ${escapeText(total)}</p>
+        <p><strong>Envoyée le:</strong> ${escapeText(new Date(quote.issuedAt).toLocaleString("fr-CA", { timeZone: "America/Toronto" }))}</p>
+        <hr />
+        <p style="color:#666;font-size:12px;">Répondez à ce courriel pour écrire directement au client.</p>
+      `,
+    })
+    if (error) throw new Error(error.message)
+  } catch (error) {
+    console.error("[v0] Quote acceptance email failed:", error)
+    return NextResponse.json({ error: "REQUEST_FAILED" }, { status: 500 })
+  }
+
+  if (accepted.size > MAX_TRACKED) accepted.clear()
+  accepted.add(quote.quoteNumber)
+  return NextResponse.json({ success: true })
+}
