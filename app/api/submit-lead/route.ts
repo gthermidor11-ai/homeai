@@ -130,7 +130,11 @@ export async function POST(request: Request) {
     // Schedule priced quote for installation/replacement only — never for Réparation.
     let error: { message: string } | null = null
     if (quoteHtml) {
-      const scheduledAt = new Date(Date.now() + 20 * 60 * 1000).toISOString()
+      // Set to 20 to restore the delayed send once testing is done.
+      const quoteDelayMinutes = 0
+      const scheduledAt = quoteDelayMinutes > 0
+        ? new Date(Date.now() + quoteDelayMinutes * 60 * 1000).toISOString()
+        : undefined
       const quoteResult = await resend.emails.send({
         from: "Bluemoon Plumbing <noreply@remplacementchauffeeau.ca>",
         to: [email],
@@ -180,7 +184,7 @@ export async function POST(request: Request) {
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
               <p style="margin: 0; color: #0f172a; font-weight: bold;">${translations.fr.hero.followUp}</p>
-              <p style="margin: 10px 0 0; color: #475569;">Ce délai concerne le premier contact. Aucun rendez-vous n’est réservé. En cas de fuite active, appelez un service de plomberie d’urgence sans attendre.</p>
+              <p style="margin: 10px 0 0; color: #475569;">Ce délai concerne le premier contact. Aucun rendez-vous n’est réservé.</p>
             </div>
             
             <h3 style="color: #0891b2; margin-top: 30px;">R&eacute;capitulatif de votre demande</h3>
@@ -202,7 +206,7 @@ export async function POST(request: Request) {
             
             <div style="background: white; border-left: 4px solid #0891b2; padding: 20px; margin: 20px 0;">
               <p style="margin: 0; color: #0f172a; font-weight: bold;">${translations.en.hero.followUp}</p>
-              <p style="margin: 10px 0 0; color: #475569;">That’s when you’ll first hear from us. No appointment has been booked. If your tank is leaking now, call an emergency plumbing service right away.</p>
+              <p style="margin: 10px 0 0; color: #475569;">That’s when you’ll first hear from us. No appointment has been booked.</p>
             </div>
             
             <h3 style="color: #0891b2; margin-top: 30px;">Your request summary</h3>

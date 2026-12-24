@@ -10,7 +10,7 @@ test("electric water heater question is not treated as electrical danger", () =>
 
 test("il coule triggers active leak guidance without keyword gate", () => {
   const reply = generateResponse("il coule")
-  assert.match(reply, /plomberie d.urgence/)
+  assert.match(reply, /Restez à l’écart de l’eau/)
 })
 
 test("étincelles and disjoncteur are electrical danger", () => {
@@ -19,13 +19,13 @@ test("étincelles and disjoncteur are electrical danger", () => {
 })
 
 test("eau au sol is urgent leak", () => {
-  assert.match(generateResponse("eau au sol dans le sous-sol"), /plomberie d.urgence/)
+  assert.match(generateResponse("eau au sol dans le sous-sol"), /Restez à l’écart de l’eau/)
 })
 
 test("routine pan and capacity questions are not leak reports or pricing requests", () => {
   assert.match(generateResponse("Le bac de rétention est-il inclus?"), /Le bac recueille/)
   assert.match(generateResponse("Combien de gallons choisir?"), /40 gallons/)
-  assert.match(generateResponse("Mon chauffe-eau fuit, combien ça coûte?"), /plomberie d.urgence/)
+  assert.match(generateResponse("Mon chauffe-eau fuit, combien ça coûte?"), /Restez à l’écart de l’eau/)
   assert.match(generateResponse("Plus d’eau chaude, pas de fuite"), /Quel âge/)
 })
 
