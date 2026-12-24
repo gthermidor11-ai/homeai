@@ -117,11 +117,11 @@ export const cityData: Record<string, CityData> = {
   },
   terrebonne: {
     slug: "terrebonne",
-    englishAdvice: "In Lachenaie, La Plaine or Vieux-Terrebonne, say whether you still have hot water and whether you see moisture under the tank when an installer follows up—planned replacements and complete failures do not follow the same timeline. For an active leak, call an emergency plumber directly; do not wait for a callback from a quote request.",
+    englishAdvice: "In Lachenaie, La Plaine or Vieux-Terrebonne, say whether you still have hot water and whether you see moisture under the tank when an installer follows up—planned replacements and complete failures do not follow the same timeline.",
     name: "Terrebonne",
     displayName: "Terrebonne",
     localInfo: "À Lachenaie, à La Plaine ou dans le Vieux-Terrebonne, indiquez si le chauffe-eau fonctionne encore et si vous remplacez par précaution ou après une panne. Un projet planifié et une perte complète d’eau chaude n’impliquent pas les mêmes délais.",
-    localText: "En cas de fuite active, contactez directement un service de plomberie d’urgence sans attendre une réponse en ligne. Pour un projet planifié, demandez si la date proposée dépend du stock et quelles informations l’installateur voudra sur l’âge du réservoir et son état.",
+    localText: "Pour un projet planifié, demandez si la date proposée dépend du stock et quelles informations l’installateur voudra sur l’âge du réservoir et son état.",
     metaTitle: "Chauffe-eau électrique à Terrebonne | Jusqu’à 3 soumissions",
     metaDescription: "De Lachenaie à La Plaine, comparez jusqu’à 3 soumissions pour remplacer votre chauffe-eau électrique à Terrebonne. Vérifiez la disponibilité du modèle.",
     englishMetaTitle: "Electric Water Heater in Terrebonne | Up to 3 Quotes",
