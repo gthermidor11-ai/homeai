@@ -16,6 +16,7 @@ interface SiteQuote {
   qty: number
   unitPrice: number
   acceptUrl: string
+  openPixelUrl?: string
 }
 
 const ink = '#0b2a35'
@@ -98,6 +99,7 @@ export function renderSiteQuote(q: SiteQuote, now = new Date()) {
 
   <table ${table} style="margin-top:30px"><tr><td align="center">
     <a href="${escapeText(q.acceptUrl)}" style="display:block;background:${teal};color:#ffffff;border-radius:12px;text-decoration:none;padding:17px;font-size:18px;font-weight:bold">Accepter la soumission</a>
+    ${q.openPixelUrl ? `<img src="${escapeText(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">` : ''}
     <p style="margin:10px 0 0;font-size:13px;color:${slate}">Un clic pour confirmer. Nous communiquerons ensuite avec vous pour planifier l’installation.</p>
   </td></tr></table>
 </td></tr>

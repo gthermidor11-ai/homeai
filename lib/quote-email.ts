@@ -15,6 +15,7 @@ interface Quote {
   qty: number
   unitPrice: number
   acceptUrl: string
+  openPixelUrl?: string
 }
 
 export function escapeText(value: unknown) {
@@ -77,6 +78,7 @@ export function renderQuote(q: Quote, now = new Date()) {
   <p style="margin:18px 0"><strong>Garantie incluse</strong><br>8 ans sur la cuve, 1 an sur les pièces et 1 an sur la main-d’œuvre.</p>
   <table ${table} bgcolor="${navy}" style="border-radius:9px"><tr><td style="padding:15px;color:#fff;font-weight:bold">Total avant taxes applicables</td><td align="right" style="padding:15px;color:#fff;white-space:nowrap;font-size:22px;font-weight:bold">${money(q.qty*q.unitPrice)}</td></tr></table>
   <a href="${escapeText(q.acceptUrl)}" style="display:block;background:${blue};color:#fff;border-radius:9px;text-align:center;text-decoration:none;padding:15px;margin-top:16px;font-size:17px;font-weight:bold">Accepter la soumission</a>
+  ${q.openPixelUrl ? `<img src="${escapeText(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">` : ''}
   <p style="text-align:center;margin:16px 0 0;font-size:14px;color:${navy}">Pour plus d’information, écrivez-nous à <a href="mailto:${contact}" style="color:${blue};font-weight:bold">${contact}</a> ou répondez à ce courriel.<br><strong>Bluemoon Plumbing</strong></p>
 </td></tr></table></td></tr></table></body></html>`
 }

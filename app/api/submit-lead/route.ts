@@ -2,6 +2,7 @@ import { escapeText, renderQuote } from "@/lib/quote-email"
 import { renderSiteQuote, SITE_QUOTE_PRICES } from "@/lib/site-quote-email"
 import { allowLead } from "@/lib/lead-limit"
 import { acceptUrl, createAcceptToken } from "@/lib/quote-accept"
+import { openPixelUrl, recordQuoteEvent } from "@/lib/quote-track"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { track } from "@vercel/analytics/server"
@@ -107,6 +108,7 @@ export async function POST(request: Request) {
       service: quoteService,
       quoteNumber, qty, unitPrice,
       acceptUrl: acceptUrl(acceptToken),
+      openPixelUrl: openPixelUrl(quoteNumber, "bluemoon"),
     }) : null
 
     // Second quote, issued by the website itself: A. O. Smith, 40 or 60 gal only.
@@ -125,6 +127,7 @@ export async function POST(request: Request) {
       service: quoteService,
       quoteNumber: siteQuoteNumber, qty, unitPrice: sitePrice,
       acceptUrl: acceptUrl(siteToken),
+      openPixelUrl: openPixelUrl(siteQuoteNumber, "site"),
     }) : null
 
     // Send immediate admin notification
@@ -291,6 +294,41 @@ export async function POST(request: Request) {
       await track("Lead", { source: visitSource }, { request })
     } catch (trackError) {
       console.error("[v0] Lead analytics failed:", trackError)
+    }
+
+    const pageUrl = sourcePage.startsWith("/") ? `https://www.remplacementchauffeeau.ca${sourcePage}` : "https://www.remplacementchauffeeau.ca/"
+    await recordQuoteEvent({
+      action: "lead_saved",
+      pageUrl,
+      quoteNumber,
+      name, email, phone, city,
+      source: visitSource,
+      capacity: capacityLabel,
+      detail: workType,
+    })
+    if (quoteHtml) {
+      await recordQuoteEvent({
+        action: "quote_scheduled",
+        pageUrl,
+        quoteNumber,
+        issuer: "bluemoon",
+        name, email, phone, city,
+        source: visitSource,
+        capacity: capacityLabel,
+        detail: `${BLUEMOON_QUOTE_DELAY_MINUTES} min`,
+      })
+    }
+    if (siteQuoteHtml) {
+      await recordQuoteEvent({
+        action: "quote_scheduled",
+        pageUrl,
+        quoteNumber: siteQuoteNumber,
+        issuer: "site",
+        name, email, phone, city,
+        source: visitSource,
+        capacity: capacityLabel,
+        detail: `${SITE_QUOTE_DELAY_MINUTES} min`,
+      })
     }
 
     return NextResponse.json({ success: true, quoteNumber, quoteEmailError: error ? "QUOTE_SEND_FAILED" : null })

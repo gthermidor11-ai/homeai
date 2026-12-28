@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { escapeText } from "@/lib/quote-email"
 import { verifyAcceptToken } from "@/lib/quote-accept"
+import { recordQuoteEvent } from "@/lib/quote-track"
 
 const NOTIFY_EMAIL = "chauffeeausos@gmail.com"
 const MAX_TRACKED = 2000
@@ -71,6 +72,15 @@ export async function POST(request: Request) {
 
   const address = parseAddress(body?.address)
   if (!address) {
+    await recordQuoteEvent({
+      action: "accept_failed",
+      quoteNumber: result.quote.quoteNumber,
+      issuer: result.quote.issuer === "site" ? "site" : "bluemoon",
+      name: result.quote.name,
+      email: result.quote.email,
+      city: result.quote.city,
+      detail: "INVALID_ADDRESS",
+    })
     return NextResponse.json({ error: "INVALID_ADDRESS" }, { status: 400 })
   }
 
@@ -112,5 +122,15 @@ export async function POST(request: Request) {
 
   if (accepted.size > MAX_TRACKED) accepted.clear()
   accepted.add(quote.quoteNumber)
+  await recordQuoteEvent({
+    action: "accept_ok",
+    quoteNumber: quote.quoteNumber,
+    issuer: quote.issuer === "site" ? "site" : "bluemoon",
+    name: quote.name,
+    email: quote.email,
+    phone: quote.phone,
+    city: address.city,
+    detail: address.postalCode,
+  })
   return NextResponse.json({ success: true })
 }

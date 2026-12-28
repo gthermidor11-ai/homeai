@@ -48,8 +48,8 @@ export default function PrivacyPage({ locale }: { locale: Locale }) {
                 {fr ? "formulaire de demande" : "request form"}
               </Link>
               {fr
-                ? ", nous recueillons notamment votre nom, courriel, téléphone, ville ou code postal, type de travaux, capacité du réservoir et les détails que vous fournissez. Un témoin sur votre navigateur retient si la visite vient d’une annonce, d’une recherche ou d’un accès direct, et la dernière étape du formulaire atteinte. Il ne contient ni nom ni coordonnées. Le chat FAQ peut enregistrer les messages que vous envoyez pour y répondre."
-                : ", we collect your name, email, phone, city or postal code, type of work, tank capacity and any details you provide. A cookie on your browser stores whether the visit came from an ad, a search, or a direct visit, and the last form step reached. It does not store your name or contact details. The FAQ chat may store the messages you send so we can reply."}
+                ? ", nous recueillons notamment votre nom, courriel, téléphone, ville ou code postal, type de travaux, capacité du réservoir et les détails que vous fournissez. Un témoin sur votre navigateur retient si la visite vient d’une annonce, d’une recherche ou d’un accès direct, et la dernière étape du formulaire atteinte. Il ne contient ni nom ni coordonnées. Lorsque vous ouvrez une soumission ou cliquez pour l’accepter, nous enregistrons cette action pour savoir où la demande s’arrête. Le chat FAQ peut enregistrer les messages que vous envoyez pour y répondre."
+                : ", we collect your name, email, phone, city or postal code, type of work, tank capacity and any details you provide. A cookie on your browser stores whether the visit came from an ad, a search, or a direct visit, and the last form step reached. It does not store your name or contact details. When you open a quote or click to accept it, we record that action so we can see where the request stopped. The FAQ chat may store the messages you send so we can reply."}
             </p>
           </section>
 

@@ -1,7 +1,9 @@
 import Image from "next/image"
 import type { Metadata } from "next"
 import { AcceptQuoteButton } from "@/components/accept-quote-button"
+import { QuoteActivity } from "@/components/quote-activity"
 import { verifyAcceptToken } from "@/lib/quote-accept"
+import { recordQuoteEvent } from "@/lib/quote-track"
 
 export const metadata: Metadata = {
   title: "Accepter la soumission | Bluemoon Plumbing",
@@ -15,6 +17,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   const { t } = await searchParams
   const token = Array.isArray(t) ? t[0] : t
   const result = verifyAcceptToken(token)
+  if (result.ok) {
+    await recordQuoteEvent({
+      action: "accept_page",
+      quoteNumber: result.quote.quoteNumber,
+      issuer: result.quote.issuer === "site" ? "site" : "bluemoon",
+      name: result.quote.name,
+      email: result.quote.email,
+      phone: result.quote.phone,
+      city: result.quote.city,
+      pageUrl: "https://www.remplacementchauffeeau.ca/soumission/accepter",
+    })
+  }
 
   return (
     <main className="flex min-h-[70vh] items-start justify-center bg-secondary px-4 py-8 sm:py-14">
@@ -48,6 +62,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
             />
           )}
           {result.ok ? (
+            <>
+            <QuoteActivity token={token as string} />
             <AcceptQuoteButton
               token={token as string}
               quoteNumber={result.quote.quoteNumber}
@@ -58,6 +74,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
               city={result.quote.city}
               contact={CONTACT}
             />
+            </>
           ) : (
             <div className="flex flex-col gap-3 text-center">
               <h1 className="text-xl font-bold text-primary text-balance">
