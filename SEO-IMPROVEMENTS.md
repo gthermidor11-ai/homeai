@@ -168,5 +168,8 @@ indexing and non-brand clicks after release.
 - For a new non-city page, add both route entries, map any translated slug
   in `lib/locale.ts`, and update `app/sitemap.ts` and `tests/seo.mjs`.
   `/reparer-ou-remplacer` and `/en/repair-or-replace` sort a repair or
-  replacement request; they do not diagnose the tank.
+  replacement request; they do not diagnose the tank. Under the helper,
+  the page explains tank age from about 8 years, tank warranties of 6, 8
+  or 10 years, extended labour coverage, and the difference between water
+  that turns cold and no hot water at all.
   Use `pageMetadata` for alternates and `localizedPath` for internal links.

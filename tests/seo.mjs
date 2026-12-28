@@ -169,6 +169,10 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(text, lang === "fr" ? /Ce n’est pas un diagnostic/ : /This is not a diagnosis/)
       assert.match(text, lang === "fr" ? /N’ouvrez pas le panneau électrique/ : /Do not open the electrical cover/)
       assert.match(text, lang === "fr" ? /Le réservoir est-il déformé ou gonflé/ : /Is the tank deformed or swollen/)
+      assert.match(text, lang === "fr" ? /À partir d’environ 8 ans/ : /From about 8 years on/)
+      assert.match(text, lang === "fr" ? /n’est pas de 10 ans pour tous/ : /not 10 years on every heater/)
+      assert.match(text, lang === "fr" ? /garantie prolongée de main-d’œuvre/ : /extended labour warranty/)
+      assert.match(text, lang === "fr" ? /plus d’eau chaude du tout/ : /no hot water at all/)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
       continue
     }

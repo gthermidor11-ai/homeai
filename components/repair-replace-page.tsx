@@ -83,6 +83,25 @@ const copy = {
     formNote: "Premier contact garanti sous 24 h par téléphone ou courriel. Ce délai ne fixe pas la date des travaux.",
     faq: "Questions fréquentes",
     how: "Comment ça marche",
+    notesTitle: "Ce qui compte vraiment avant de décider",
+    notes: [
+      {
+        title: "L’année du réservoir",
+        body: "L’âge pèse plus que le reste. Un chauffe-eau électrique à réservoir dure souvent entre 8 et 12 ans. À partir d’environ 8 ans, l’appareil entre dans une période où une panne coûte souvent plus cher à réparer qu’à remplacer. L’année à retenir est celle de la plaque signalétique, sur le côté du réservoir. L’année où vous avez emménagé ne dit rien.",
+      },
+      {
+        title: "La garantie n’est pas de 10 ans pour tous",
+        body: "La garantie indiquée en années porte surtout sur le réservoir : s’il fuit pendant cette période, le fabricant fournit en général un appareil de remplacement. Ce n’est pas 10 ans sur chaque modèle. Au Québec, un Giant Standard est souvent garanti 6 ans contre la fuite du réservoir et 1 an sur les pièces. Un Cascade est souvent à 8 ans pour le réservoir et 5 ans pour les pièces. Un Super Cascade est souvent à 10 ans et 5 ans. John Wood et Rheem vendent aussi des modèles résidentiels à 6 ans. La durée part en général de la date d’installation. Même quand le fabricant fournit le réservoir, le retrait, la pose et la reprise de l’ancien appareil restent souvent à part.",
+      },
+      {
+        title: "La garantie de main-d’œuvre",
+        body: "La main-d’œuvre du fabricant dure souvent un an seulement. Une garantie prolongée de main-d’œuvre, si elle a été achetée, peut couvrir le déplacement et la pose pendant quelques années de plus. Elle est distincte de la garantie du réservoir. Elle ne répare pas un réservoir qui fuit par la paroi. Si vous ne savez pas si vous en avez une, la facture d’installation le dit en général.",
+      },
+      {
+        title: "Ce que fait l’eau chaude",
+        body: "Deux plaintes se ressemblent et ne se traitent pas de la même façon. Si l’eau devient froide de plus en plus vite, ou reste tiède, une partie du réservoir ne chauffe souvent plus. Sur un chauffe-eau électrique, c’est souvent un élément ou un thermostat. Sur un appareil de moins d’environ 8 ans, sans fuite du réservoir, une réparation est le premier geste raisonnable. S’il n’y a plus d’eau chaude du tout, à tous les robinets, la cause peut être le courant, un disjoncteur, ou le circuit de chauffage. Si le disjoncteur déclenche et redéclenche, laissez-le ouvert. Dans les deux cas, n’ouvrez pas les panneaux et ne démontez pas les éléments. Un plombier ou un électricien licencié confirme sur place.",
+      },
+    ],
   },
   en: {
     title: "Repair or replace the water heater?",
@@ -150,6 +169,25 @@ const copy = {
     formNote: "First contact is guaranteed within 24 hours by phone or email. That delay does not set the work date.",
     faq: "FAQ",
     how: "How it works",
+    notesTitle: "What actually matters before you decide",
+    notes: [
+      {
+        title: "The year of the tank",
+        body: "Age weighs more than the rest. A tank-style electric water heater often lasts 8 to 12 years. From about 8 years on, the unit is in the range where a fault often costs more to repair than the repair is worth. The year that counts is on the rating plate, on the side of the tank. The year you moved in does not tell you the age.",
+      },
+      {
+        title: "The warranty is not 10 years on every heater",
+        body: "The warranty stated in years is mainly about the tank: if it leaks during that period, the maker usually supplies a replacement heater. It is not 10 years on every model. In Quebec, a Giant Standard is often warranted for 6 years against a tank leak and 1 year on parts. A Cascade is often 8 years on the tank and 5 years on parts. A Super Cascade is often 10 years and 5 years. John Wood and Rheem also sell 6-year residential models. The term usually starts on the installation date. Even when the maker supplies the tank, removal, installation and haul-away are often separate.",
+      },
+      {
+        title: "The labour warranty",
+        body: "The manufacturer’s labour coverage often lasts only one year. An extended labour warranty, if one was bought, can cover the visit and the installation for a few more years. It is separate from the tank warranty. It does not repair a tank that leaks through the shell. If you do not know whether you have one, the installation invoice usually says so.",
+      },
+      {
+        title: "What the hot water is doing",
+        body: "Two complaints look alike and are not handled the same way. If the water turns cold faster than it used to, or stays lukewarm, part of the tank is often no longer heating. On an electric heater, that is often an element or a thermostat. On a unit under about 8 years, with no tank leak, a repair is the reasonable first step. If there is no hot water at all, at every tap, the cause can be the power supply, a breaker, or the heating circuit. If the breaker trips and trips again, leave it off. In both cases, do not open the covers or remove the elements. A licensed plumber or electrician confirms on site.",
+      },
+    ],
   },
 } as const
 
@@ -281,6 +319,18 @@ export default function RepairReplacePage({ locale }: { locale: Locale }) {
               </button>
             </>
           ) : null}
+        </section>
+
+        <section className="mt-8">
+          <h2 className="text-2xl font-black tracking-tight text-slate-900">{text.notesTitle}</h2>
+          <div className="mt-4 grid gap-4">
+            {text.notes.map((note) => (
+              <article key={note.title} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <h3 className="text-lg font-bold text-slate-900">{note.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">{note.body}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="mt-8 border-t border-slate-200 py-5">
