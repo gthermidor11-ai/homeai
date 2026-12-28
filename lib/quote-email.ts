@@ -22,6 +22,23 @@ export function escapeText(value: unknown) {
   return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
 }
 
+export function escapeHref(url: string) {
+  return url.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+}
+
+/** Table-based CTA: full cell is tappable in Gmail, Apple Mail, and Outlook. */
+export function renderAcceptButton(acceptUrl: string, bgColor: string) {
+  const href = escapeHref(acceptUrl)
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px">
+<tr><td align="center">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr><td align="center" bgcolor="${bgColor}" style="border-radius:12px;">
+<a href="${href}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:16px 28px;font-size:17px;font-weight:bold;line-height:1.25;color:#ffffff;text-decoration:none;">Accepter la soumission</a>
+</td></tr></table>
+<p style="margin:12px 0 0;font-size:13px;line-height:1.45;color:#475569;text-align:center">Si le bouton ne répond pas, <a href="${href}" target="_blank" rel="noopener noreferrer" style="color:${bgColor};font-weight:bold;text-decoration:underline">ouvrez ce lien</a>.</p>
+</td></tr></table>`
+}
+
 const navy = '#103c78'
 const blue = '#0871cb'
 const pale = '#e6f2ff'
@@ -55,7 +72,7 @@ export function renderQuote(q: Quote, now = new Date()) {
 <style>@media only screen and (max-width:480px){.pad{padding-left:15px!important;padding-right:15px!important}.outer{padding:0!important}.dates td{display:block!important;width:auto!important;padding:5px 12px!important}}</style></head>
 <body style="margin:0;background:${pale};font:15px/1.5 Arial,sans-serif;color:#101e3d;">
 <table ${table} bgcolor="${pale}"><tr><td class="outer" align="center" style="padding:26px 8px">
-<table ${table} bgcolor="#ffffff" style="max-width:600px;border-radius:14px;overflow:hidden;text-align:left;font:15px/1.5 Arial,sans-serif;color:#101e3d;">
+<table ${table} bgcolor="#ffffff" style="max-width:600px;border-radius:14px;text-align:left;font:15px/1.5 Arial,sans-serif;color:#101e3d;">
 <tr><td class="pad" bgcolor="${navy}" style="padding:12px 30px">
   <table ${table}><tr><td style="color:#fff;font-size:14px;font-weight:bold;letter-spacing:1px">SOUMISSION OFFICIELLE</td><td align="right" style="color:#fff;font-size:14px;white-space:nowrap">${number}</td></tr></table>
 </td></tr>
@@ -77,8 +94,8 @@ export function renderQuote(q: Quote, now = new Date()) {
   ${q.details ? `<h2 style="${heading}">Notes du client</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${escapeText(q.details)}</p>` : ''}
   <p style="margin:18px 0"><strong>Garantie incluse</strong><br>8 ans sur la cuve, 1 an sur les pièces et 1 an sur la main-d’œuvre.</p>
   <table ${table} bgcolor="${navy}" style="border-radius:9px"><tr><td style="padding:15px;color:#fff;font-weight:bold">Total avant taxes applicables</td><td align="right" style="padding:15px;color:#fff;white-space:nowrap;font-size:22px;font-weight:bold">${money(q.qty*q.unitPrice)}</td></tr></table>
-  <a href="${escapeText(q.acceptUrl)}" style="display:block;background:${blue};color:#fff;border-radius:9px;text-align:center;text-decoration:none;padding:15px;margin-top:16px;font-size:17px;font-weight:bold">Accepter la soumission</a>
-  ${q.openPixelUrl ? `<img src="${escapeText(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">` : ''}
+  ${renderAcceptButton(q.acceptUrl, blue)}
+  ${q.openPixelUrl ? `<img src="${escapeHref(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">` : ''}
   <p style="text-align:center;margin:16px 0 0;font-size:14px;color:${navy}">Pour plus d’information, écrivez-nous à <a href="mailto:${contact}" style="color:${blue};font-weight:bold">${contact}</a> ou répondez à ce courriel.<br><strong>Bluemoon Plumbing</strong></p>
 </td></tr></table></td></tr></table></body></html>`
 }

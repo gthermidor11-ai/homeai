@@ -1,4 +1,4 @@
-import { escapeText } from './quote-email'
+import { escapeHref, escapeText, renderAcceptButton } from './quote-email'
 
 export const SITE_QUOTE_PRICES: Record<string, number> = { '40 Gal': 1499, '60 Gal': 1569 }
 
@@ -57,7 +57,7 @@ export function renderSiteQuote(q: SiteQuote, now = new Date()) {
 <style>@media only screen and (max-width:480px){.pad{padding-left:18px!important;padding-right:18px!important}.outer{padding:0!important}.tile{display:block!important;width:auto!important;padding:0 0 8px!important}.tile>div{padding:12px!important}.qn{display:none!important}.price{font-size:38px!important}.meta td{display:block!important;width:auto!important}}</style></head>
 <body style="margin:0;background:#e9f1f4;font:15px/1.55 Arial,sans-serif;color:${ink};">
 <table ${table} bgcolor="#e9f1f4"><tr><td class="outer" align="center" style="padding:26px 8px">
-<table ${table} bgcolor="#ffffff" style="max-width:620px;border-radius:16px;overflow:hidden;text-align:left;font:15px/1.55 Arial,sans-serif;color:${ink};">
+<table ${table} bgcolor="#ffffff" style="max-width:620px;border-radius:16px;text-align:left;font:15px/1.55 Arial,sans-serif;color:${ink};">
 
 <tr><td class="pad" style="padding:22px 32px;border-bottom:1px solid ${line}">
   <table ${table}><tr>
@@ -97,16 +97,15 @@ export function renderSiteQuote(q: SiteQuote, now = new Date()) {
   </table>
   ${q.details ? `<p style="margin:22px 0 6px;${label}">Vos notes</p><p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:${slate}">${escapeText(q.details)}</p>` : ''}
 
-  <table ${table} style="margin-top:30px"><tr><td align="center">
-    <a href="${escapeText(q.acceptUrl)}" style="display:block;background:${teal};color:#ffffff;border-radius:12px;text-decoration:none;padding:17px;font-size:18px;font-weight:bold">Accepter la soumission</a>
-    ${q.openPixelUrl ? `<img src="${escapeText(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0">` : ''}
-    <p style="margin:10px 0 0;font-size:13px;color:${slate}">Un clic pour confirmer. Nous communiquerons ensuite avec vous pour planifier l’installation.</p>
-  </td></tr></table>
+  ${renderAcceptButton(q.acceptUrl, teal)}
+  <p style="margin:10px 0 0;font-size:13px;color:${slate};text-align:center">Un clic pour confirmer. Nous communiquerons ensuite avec vous pour planifier l’installation.</p>
 </td></tr>
 
 <tr><td bgcolor="${mist}" class="pad" style="padding:20px 32px;text-align:center;font-size:14px;color:${ink}">
   Pour plus d’information, écrivez-nous à <a href="mailto:${contact}" style="color:${teal};font-weight:bold">${contact}</a> ou répondez à ce courriel.
 </td></tr>
 <tr><td bgcolor="${ink}" class="pad" style="padding:16px 32px;text-align:center;font-size:12px;color:#8fb3be">RemplacementChauffeEau.ca · Chauffe-eau électriques résidentiels · Grand Montréal</td></tr>
-</table></td></tr></table></body></html>`
+</table></td></tr></table>
+${q.openPixelUrl ? `<img src="${escapeHref(q.openPixelUrl)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;margin:0">` : ''}
+</body></html>`
 }

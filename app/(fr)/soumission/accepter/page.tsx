@@ -6,7 +6,7 @@ import { verifyAcceptToken } from "@/lib/quote-accept"
 import { recordQuoteEvent } from "@/lib/quote-track"
 
 export const metadata: Metadata = {
-  title: "Accepter la soumission | Bluemoon Plumbing",
+  title: "Accepter la soumission | RemplacementChauffeEau.ca",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 }
