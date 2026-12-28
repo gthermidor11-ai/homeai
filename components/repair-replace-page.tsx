@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect } from "react"
 import {
   AlertTriangle,
   ArrowRight,
@@ -156,11 +157,11 @@ const copy: Record<Locale, PageCopy> = {
   fr: {
     eyebrow: "4 questions · 2 minutes",
     title: "Réparer ou remplacer un chauffe-eau électrique?",
-    lead: "Quatre questions pour trier la demande. Ce n’est pas un diagnostic : un plombier licencié confirme sur place. Ensuite, vous pouvez comparer jusqu’à 3 soumissions gratuites selon les disponibilités dans votre secteur.",
+    lead: "Quatre questions pour trier la situation. Ce n’est pas un diagnostic : un plombier licencié confirme sur place.",
     disclaimer: "RemplacementChauffeEau.ca met en relation. Nous n’intervenons pas sur l’appareil et nous n’ouvrons pas de dossier d’urgence.",
     safety: "N’ouvrez pas le panneau électrique et ne démontez pas les éléments vous-même.",
     heroCta: "Faire le test en 4 questions",
-    heroCtaSecondary: "Comparer jusqu’à 3 soumissions gratuites",
+    heroCtaSecondary: "Voir ce qui compte avant de décider",
     quickTitle: "En bref",
     quickLead: "Ce que le triage donne le plus souvent :",
     quick: [
@@ -179,13 +180,13 @@ const copy: Record<Locale, PageCopy> = {
       {
         tone: "ok",
         icon: "wrench",
-        sign: "Moins de 8 ans, sans fuite",
+        sign: "Moins de 6 ans, sans fuite",
         advice: "Réparation d’abord : élément ou thermostat à vérifier.",
       },
       {
         tone: "warn",
         icon: "refresh",
-        sign: "10 ans ou plus, eau tiède",
+        sign: "Plus de 8 ans, eau tiède",
         advice: "Remplacement à envisager : un plombier confirme sur place.",
       },
     ],
@@ -206,15 +207,15 @@ const copy: Record<Locale, PageCopy> = {
         id: "age",
         icon: "calendar",
         eyebrow: "L’âge du réservoir",
-        title: "À partir d’environ 8 ans, une panne coûte souvent plus cher à réparer qu’à remplacer",
-        scaleLabel: "Durée de vie d’un chauffe-eau électrique à réservoir",
+        title: "Sous 6 ans, on répare souvent; entre 6 et 8 ans, cela dépend de la situation",
+        scaleLabel: "Quand réparer ou remplacer selon l’âge du réservoir",
         scale: [
-          { label: "Moins de 8 ans", detail: "Réparation d’abord", tone: "ok" },
-          { label: "8 à 12 ans", detail: "Réparation ou remplacement", tone: "warn" },
-          { label: "Plus de 12 ans", detail: "Remplacement à prévoir", tone: "danger" },
+          { label: "Moins de 6 ans", detail: "Réparation d’abord", tone: "ok" },
+          { label: "6 à 8 ans", detail: "Selon la situation", tone: "warn" },
+          { label: "Plus de 8 ans", detail: "Remplacement à prévoir", tone: "danger" },
         ],
         bullets: [
-          "Un chauffe-eau électrique à réservoir dure souvent entre 8 et 12 ans.",
+          "Un chauffe-eau électrique à réservoir dure souvent entre 8 et 12 ans, mais on répare surtout un appareil de moins de 6 ans. Entre 6 et 8 ans, cela dépend de l’état du réservoir, du type de panne et du coût de la réparation.",
           "L’année à retenir est celle de la plaque signalétique, sur le côté du réservoir. L’année où vous avez emménagé ne dit rien.",
         ],
       },
@@ -259,7 +260,7 @@ const copy: Record<Locale, PageCopy> = {
           {
             icon: "thermometer",
             title: "Eau tiède, ou froide de plus en plus vite",
-            body: "Une partie du réservoir ne chauffe souvent plus : c’est souvent un élément ou un thermostat. Sur un appareil de moins d’environ 8 ans, sans fuite du réservoir, une réparation est le premier geste raisonnable.",
+            body: "Une partie du réservoir ne chauffe souvent plus : c’est souvent un élément ou un thermostat. Sur un appareil de moins de 6 ans, sans fuite du réservoir, une réparation est le premier geste raisonnable. Entre 6 et 8 ans, cela dépend de l’état du réservoir et de la panne.",
           },
           {
             icon: "zap",
@@ -301,7 +302,7 @@ const copy: Record<Locale, PageCopy> = {
       },
     ],
     citiesTitle: "Votre secteur",
-    citiesLead: "Informations locales et disponibilités des installateurs :",
+    citiesLead: "Informations locales et disponibilités des installateurs.",
     cities: [
       { slug: "montreal", label: "Montréal" },
       { slug: "laval", label: "Laval" },
@@ -317,18 +318,18 @@ const copy: Record<Locale, PageCopy> = {
       { href: opcUrl, label: "Conseils OPC : plombier ou électricien" },
     ],
     newTab: "nouvel onglet",
-    ctaTitle: "Prêt à comparer?",
-    ctaText: "Selon les disponibilités dans votre secteur, comparez jusqu’à 3 soumissions gratuites pour une réparation ou un remplacement.",
-    ctaButton: "Comparer jusqu’à 3 soumissions gratuites",
+    ctaTitle: "Si vous décidez d’aller plus loin",
+    ctaText: "Le formulaire sert à demander une évaluation pour une réparation ou un remplacement. Selon les disponibilités dans votre secteur, jusqu’à 3 soumissions gratuites peuvent suivre, sans engagement.",
+    ctaButton: "Ouvrir le formulaire",
   },
   en: {
     eyebrow: "4 questions · 2 minutes",
     title: "Repair or replace an electric water heater?",
-    lead: "Four questions to sort the request. This is not a diagnosis: a licensed plumber confirms on site. Then you can compare up to 3 free quotes depending on availability in your area.",
+    lead: "Four questions to sort the situation. This is not a diagnosis: a licensed plumber confirms on site.",
     disclaimer: "RemplacementChauffeEau.ca is a matching platform. We do not work on the tank and we do not open emergency tickets.",
     safety: "Do not open the electrical cover or remove heating elements yourself.",
     heroCta: "Take the 4-question check",
-    heroCtaSecondary: "Compare up to 3 free quotes",
+    heroCtaSecondary: "See what matters before deciding",
     quickTitle: "At a glance",
     quickLead: "What the check usually points to:",
     quick: [
@@ -347,13 +348,13 @@ const copy: Record<Locale, PageCopy> = {
       {
         tone: "ok",
         icon: "wrench",
-        sign: "Under 8 years, no leak",
+        sign: "Under 6 years, no leak",
         advice: "Repair first: have the element or thermostat checked.",
       },
       {
         tone: "warn",
         icon: "refresh",
-        sign: "10 years or more, lukewarm water",
+        sign: "Over 8 years, lukewarm water",
         advice: "Consider replacement: a plumber confirms on site.",
       },
     ],
@@ -374,15 +375,15 @@ const copy: Record<Locale, PageCopy> = {
         id: "age",
         icon: "calendar",
         eyebrow: "The year of the tank",
-        title: "From about 8 years on, a fault often costs more to repair than to replace",
-        scaleLabel: "Lifespan of a tank-style electric water heater",
+        title: "Under 6 years, repair is usually worth it; between 6 and 8, it depends on the situation",
+        scaleLabel: "When to repair or replace based on the age of the tank",
         scale: [
-          { label: "Under 8 years", detail: "Repair first", tone: "ok" },
-          { label: "8 to 12 years", detail: "Repair or replace", tone: "warn" },
-          { label: "Over 12 years", detail: "Plan a replacement", tone: "danger" },
+          { label: "Under 6 years", detail: "Repair first", tone: "ok" },
+          { label: "6 to 8 years", detail: "Depends on the situation", tone: "warn" },
+          { label: "Over 8 years", detail: "Plan a replacement", tone: "danger" },
         ],
         bullets: [
-          "A tank-style electric water heater often lasts 8 to 12 years.",
+          "A tank-style electric water heater often lasts 8 to 12 years, but repair is usually worth it mainly under 6 years. Between 6 and 8 years, it depends on the condition of the tank, the type of fault and the cost of the repair.",
           "The year that counts is on the rating plate, on the side of the tank. The year you moved in does not tell you the age.",
         ],
       },
@@ -427,7 +428,7 @@ const copy: Record<Locale, PageCopy> = {
           {
             icon: "thermometer",
             title: "Lukewarm, or cold faster than it used to be",
-            body: "Part of the tank is often no longer heating: that is often an element or a thermostat. On a unit under about 8 years, with no tank leak, a repair is the reasonable first step.",
+            body: "Part of the tank is often no longer heating: that is often an element or a thermostat. On a unit under 6 years, with no tank leak, a repair is the reasonable first step. Between 6 and 8 years, it depends on the condition of the tank and the fault.",
           },
           {
             icon: "zap",
@@ -469,7 +470,7 @@ const copy: Record<Locale, PageCopy> = {
       },
     ],
     citiesTitle: "Your area",
-    citiesLead: "Local information and installer availability:",
+    citiesLead: "Local information and installer availability.",
     cities: [
       { slug: "montreal", label: "Montreal" },
       { slug: "laval", label: "Laval" },
@@ -485,9 +486,9 @@ const copy: Record<Locale, PageCopy> = {
       { href: opcUrl, label: "OPC advice: plumber or electrician" },
     ],
     newTab: "new tab",
-    ctaTitle: "Ready to compare?",
-    ctaText: "Depending on availability in your area, compare up to 3 free quotes for a repair or a replacement.",
-    ctaButton: "Compare up to 3 free quotes",
+    ctaTitle: "If you decide to take the next step",
+    ctaText: "The form is for requesting an evaluation for a repair or a replacement. Depending on availability in your area, up to 3 free quotes may follow, with no obligation.",
+    ctaButton: "Open the form",
   },
 }
 
@@ -497,89 +498,66 @@ export default function RepairReplacePage({ locale }: { locale: Locale }) {
   const path = (url: string) => localizedPath(url, locale)
   const faq = repairReplaceFaq(locale)
 
+  useEffect(() => {
+    const openHashTarget = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      if (!id) return
+      const target = document.getElementById(id)
+      if (target instanceof HTMLDetailsElement && !target.open) target.open = true
+    }
+    openHashTarget()
+    window.addEventListener("hashchange", openHashTarget)
+    return () => window.removeEventListener("hashchange", openHashTarget)
+  }, [])
+
   return (
     <main className="bg-slate-50 text-slate-800">
       <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-8">
         <PageTrail locale={locale} current={{ path: "/reparer-ou-remplacer", name: t.nav.repairReplace }} />
       </div>
 
-      <article className="mx-auto max-w-4xl px-4 pb-14 sm:px-6">
-        <header className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-8">
-          <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-cyan-900">
-              <Clock className="size-3.5" aria-hidden />
-              {text.eyebrow}
-            </p>
-            <h1 className="mt-4 text-balance text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              {text.title}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">{text.lead}</p>
+      <article className="mx-auto max-w-4xl px-4 pb-10 sm:px-6 sm:pb-14">
+        <header>
+          <p className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-cyan-900">
+            <Clock className="size-3.5" aria-hidden />
+            {text.eyebrow}
+          </p>
+          <h1 className="mt-3 text-balance text-3xl font-black leading-tight tracking-tight text-slate-900 sm:mt-4 sm:text-4xl">
+            {text.title}
+          </h1>
+          <p className="mt-2.5 text-base leading-relaxed text-slate-600 sm:mt-3 sm:text-lg">{text.lead}</p>
 
-            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <Button
-                asChild
-                className="h-auto whitespace-normal bg-cyan-800 px-5 py-3 text-center text-base font-bold leading-snug text-white hover:bg-cyan-900"
-              >
-                <a href="#test">
-                  {text.heroCta}
-                  <ArrowRight aria-hidden className="size-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-auto whitespace-normal border-slate-300 bg-white px-5 py-3 text-center text-base font-bold leading-snug text-slate-800 hover:bg-slate-50"
-              >
-                <a href={path("/#soumission")}>{text.heroCtaSecondary}</a>
-              </Button>
-            </div>
-
-            <div className="mt-5 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800">
-                <ShieldAlert className="size-5" aria-hidden />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-amber-950">{text.safety}</p>
-                <p className="mt-1 text-sm leading-relaxed text-amber-900">{text.disclaimer}</p>
-              </div>
-            </div>
+          <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center sm:flex-wrap">
+            <Button
+              asChild
+              className="h-auto w-full whitespace-normal bg-cyan-800 px-5 py-3.5 text-center text-base font-bold leading-snug text-white transition-colors hover:bg-cyan-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-800 sm:w-auto sm:py-3"
+            >
+              <a href="#test">
+                {text.heroCta}
+                <ArrowRight aria-hidden className="size-4" />
+              </a>
+            </Button>
+            <a
+              href="#comprendre"
+              className="inline-flex items-center justify-center gap-1.5 text-center text-sm font-semibold text-cyan-800 underline underline-offset-4 hover:text-cyan-950 sm:justify-start"
+            >
+              {text.heroCtaSecondary}
+              <ArrowRight className="size-4 shrink-0" aria-hidden />
+            </a>
           </div>
 
-          <aside aria-labelledby="en-bref" className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <h2 id="en-bref" className="flex items-center gap-2.5 text-lg font-black tracking-tight text-slate-900">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800">
-                <Gauge className="size-5" aria-hidden />
-              </span>
-              {text.quickTitle}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{text.quickLead}</p>
-            <ul className="mt-4 grid gap-2.5">
-              {text.quick.map((item) => {
-                const QuickIcon = quickIcons[item.icon]
-                return (
-                  <li key={item.sign} className="flex gap-3 rounded-2xl bg-slate-50 p-3">
-                    <span className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${tones[item.tone].tile}`}>
-                      <QuickIcon className="size-5" aria-hidden />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900">{item.sign}</p>
-                      <p className="mt-0.5 text-sm leading-snug text-slate-600">{item.advice}</p>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-            <a
-              href="#test"
-              className="mt-4 inline-flex items-start gap-1.5 text-sm font-semibold text-cyan-800 underline underline-offset-4 hover:text-cyan-900"
-            >
-              {text.quickLink}
-              <ArrowRight className="mt-0.5 size-4 shrink-0" aria-hidden />
-            </a>
-          </aside>
+          <div className="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 sm:mt-5 sm:p-4">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800 sm:size-9">
+              <ShieldAlert className="size-4 sm:size-5" aria-hidden />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-amber-950">{text.safety}</p>
+              <p className="mt-1 text-sm leading-relaxed text-amber-900">{text.disclaimer}</p>
+            </div>
+          </div>
         </header>
 
-        <nav aria-label={text.tocLabel} className="mt-6 flex flex-wrap gap-2">
+        <nav aria-label={text.tocLabel} className="mt-6 hidden flex-wrap gap-2 sm:flex">
           {text.toc.map((item) => (
             <a
               key={item.href}
@@ -591,43 +569,86 @@ export default function RepairReplacePage({ locale }: { locale: Locale }) {
           ))}
         </nav>
 
-        <section id="test" aria-labelledby="test-title" className="mt-10 scroll-mt-24">
+        <section id="test" aria-labelledby="test-title" className="mt-7 scroll-mt-24 sm:mt-10">
           <h2 id="test-title" className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             {text.testTitle}
           </h2>
-          <p className="mt-1.5 text-base text-slate-600">{text.testLead}</p>
-          <div className="mt-4">
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">{text.testLead}</p>
+          <div className="mt-3 sm:mt-4">
             <RepairReplaceQuiz locale={locale} />
           </div>
         </section>
 
-        <section id="comprendre" aria-labelledby="notes-title" className="mt-12 scroll-mt-24">
+        <aside
+          aria-labelledby="en-bref"
+          className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:mt-10 sm:rounded-3xl sm:p-6"
+        >
+          <h2 id="en-bref" className="flex items-center gap-2.5 text-lg font-black tracking-tight text-slate-900">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800 sm:size-9">
+              <Gauge className="size-4 sm:size-5" aria-hidden />
+            </span>
+            {text.quickTitle}
+          </h2>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text.quickLead}</p>
+          <ul className="mt-3 grid gap-2 sm:mt-4 sm:grid-cols-2">
+            {text.quick.map((item) => {
+              const QuickIcon = quickIcons[item.icon]
+              return (
+                <li key={item.sign} className="flex gap-2.5 rounded-xl bg-slate-50 p-3">
+                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${tones[item.tone].tile}`}>
+                    <QuickIcon className="size-4" aria-hidden />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold leading-snug text-slate-900">{item.sign}</p>
+                    <p className="mt-0.5 text-[13px] leading-snug text-slate-600 sm:text-sm">{item.advice}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+          <a
+            href="#test"
+            className="mt-3 inline-flex items-start gap-1.5 text-sm font-semibold text-cyan-800 underline underline-offset-4 hover:text-cyan-950"
+          >
+            {text.quickLink}
+            <ArrowRight className="mt-0.5 size-4 shrink-0" aria-hidden />
+          </a>
+        </aside>
+
+        <section id="comprendre" aria-labelledby="notes-title" className="mt-8 scroll-mt-24 sm:mt-12">
           <h2 id="notes-title" className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             {text.notesTitle}
           </h2>
-          <p className="mt-1.5 text-base text-slate-600">{text.notesLead}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">{text.notesLead}</p>
 
-          <div className="mt-5 grid gap-4">
+          <div className="mt-4 grid gap-2.5 sm:mt-5 sm:gap-3">
             {text.notes.map((note) => {
               const Icon = noteIcons[note.icon]
               return (
-                <article
+                <details
                   key={note.id}
                   id={note.id}
-                  className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                  className="group scroll-mt-24 rounded-2xl border border-slate-200 bg-white shadow-sm open:border-cyan-300"
                 >
-                  <div className="grid gap-4 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-6">
-                    <div>
-                      <span className="flex size-11 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-800">
-                        <Icon className="size-5" aria-hidden />
+                  <summary className="flex cursor-pointer list-none items-center gap-3 p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 sm:p-5 [&::-webkit-details-marker]:hidden">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                        {note.eyebrow}
                       </span>
-                      <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-500">{note.eyebrow}</p>
-                      <h3 className="mt-1.5 text-balance text-lg font-bold leading-snug text-slate-900 sm:text-xl">
+                      <span className="mt-0.5 block text-balance text-[15px] font-bold leading-snug text-slate-900 sm:text-lg">
                         {note.title}
-                      </h3>
-                    </div>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className="size-5 shrink-0 text-cyan-700 transition-transform group-open:rotate-180"
+                      aria-hidden
+                    />
+                  </summary>
 
-                    <div className="min-w-0 border-t border-slate-100 pt-4 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <div className="border-t border-slate-100 p-4 sm:p-5">
                       {note.lead ? (
                         <p className="text-sm leading-relaxed text-slate-700 sm:text-base">{note.lead}</p>
                       ) : null}
@@ -723,32 +744,31 @@ export default function RepairReplacePage({ locale }: { locale: Locale }) {
                           <span>{note.footnote}</span>
                         </p>
                       ) : null}
-                    </div>
                   </div>
-                </article>
+                </details>
               )
             })}
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="mt-12 scroll-mt-24">
+        <section id="faq" aria-labelledby="faq-title" className="mt-8 scroll-mt-24 sm:mt-12">
           <h2 id="faq-title" className="text-balance text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             {text.faqTitle}
           </h2>
-          <div className="mt-5 grid gap-3">
+          <div className="mt-3 grid gap-2 sm:mt-5 sm:gap-3">
             {faq.map((entry) => (
               <details
                 key={entry.question}
                 className="group rounded-2xl border border-slate-200 bg-white shadow-sm open:border-cyan-300"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 text-left text-base font-bold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 sm:p-5 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-3.5 text-left text-[15px] font-bold leading-snug text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 sm:p-4 sm:text-base [&::-webkit-details-marker]:hidden">
                   {entry.question}
                   <ChevronDown
                     className="size-5 shrink-0 text-cyan-700 transition-transform group-open:rotate-180"
                     aria-hidden
                   />
                 </summary>
-                <p className="border-t border-slate-100 px-4 py-4 text-sm leading-relaxed text-slate-600 sm:px-5 sm:text-base">
+                <p className="border-t border-slate-100 px-3.5 py-3.5 text-sm leading-relaxed text-slate-600 sm:px-4 sm:py-4 sm:text-base">
                   {entry.answer}
                 </p>
               </details>
@@ -756,90 +776,97 @@ export default function RepairReplacePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="pour-aller-plus-loin" aria-labelledby="links-title" className="mt-12 scroll-mt-24">
+        <section id="pour-aller-plus-loin" aria-labelledby="links-title" className="mt-8 scroll-mt-24 sm:mt-12">
           <h2 id="links-title" className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
             {text.linksTitle}
           </h2>
-          <p className="mt-1.5 text-base text-slate-600">{text.linksLead}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">{text.linksLead}</p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 sm:mt-5 sm:grid-cols-2 sm:gap-3">
             {text.resources.map((item) => {
               const Icon = resourceIcons[item.icon]
               return (
                 <Link
                   key={item.href}
                   href={path(item.href)}
-                  className="group flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-cyan-300 hover:bg-cyan-50/40"
+                  className="group flex gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition-colors hover:border-cyan-300 hover:bg-cyan-50/40 sm:p-4"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800 group-hover:bg-white">
-                    <Icon className="size-5" aria-hidden />
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800 group-hover:bg-white sm:size-10">
+                    <Icon className="size-4 sm:size-5" aria-hidden />
                   </span>
                   <span className="min-w-0">
-                    <span className="flex items-start gap-1.5 text-base font-bold text-slate-900 group-hover:text-cyan-900">
+                    <span className="flex items-start gap-1.5 text-[15px] font-bold text-slate-900 group-hover:text-cyan-900 sm:text-base">
                       {item.title}
                       <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-cyan-700" aria-hidden />
                     </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-slate-600">{item.text}</span>
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-slate-600 sm:text-sm">
+                      {item.text}
+                    </span>
                   </span>
                 </Link>
               )
             })}
           </div>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-              <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                <MapPin className="size-4 shrink-0 text-cyan-700" aria-hidden />
-                {text.citiesTitle}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">{text.citiesLead}</p>
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-cyan-800">
-                {text.cities.map((city) => (
-                  <li key={city.slug}>
-                    <Link href={path(`/${city.slug}`)} className="underline underline-offset-4 hover:text-cyan-900">
-                      {city.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-2.5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:mt-3 sm:p-5">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+              <div>
+                <h3 className="flex items-center gap-2 text-[15px] font-bold text-slate-900 sm:text-base">
+                  <MapPin className="size-4 shrink-0 text-cyan-700" aria-hidden />
+                  {text.citiesTitle}
+                </h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-600 sm:text-sm">{text.citiesLead}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm font-semibold text-cyan-800">
+                  {text.cities.map((city) => (
+                    <li key={city.slug}>
+                      <Link
+                        href={path(`/${city.slug}`)}
+                        className="inline-block py-0.5 underline underline-offset-4 hover:text-cyan-950"
+                      >
+                        {city.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-              <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                <ExternalLink className="size-4 shrink-0 text-cyan-700" aria-hidden />
-                {text.officialTitle}
-              </h3>
-              <ul className="mt-3 grid gap-2 text-sm">
-                {text.official.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-start gap-1.5 font-semibold text-cyan-800 underline underline-offset-4 hover:text-cyan-900"
-                    >
-                      {item.label}
-                      <ExternalLink className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                      <span className="sr-only"> ({text.newTab})</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <h3 className="flex items-center gap-2 text-[15px] font-bold text-slate-900 sm:text-base">
+                  <ExternalLink className="size-4 shrink-0 text-cyan-700" aria-hidden />
+                  {text.officialTitle}
+                </h3>
+                <ul className="mt-2 grid gap-1.5 text-sm">
+                  {text.official.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-start gap-1.5 py-0.5 font-semibold text-cyan-800 underline underline-offset-4 hover:text-cyan-950"
+                      >
+                        {item.label}
+                        <ExternalLink className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                        <span className="sr-only"> ({text.newTab})</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        <section aria-labelledby="cta-title" className="mt-10 rounded-3xl bg-cyan-900 p-6 sm:p-8">
+        <section aria-labelledby="cta-title" className="mt-8 rounded-2xl bg-cyan-900 p-5 sm:mt-10 sm:rounded-3xl sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
-              <h2 id="cta-title" className="text-2xl font-black tracking-tight text-white">
+              <h2 id="cta-title" className="text-xl font-black tracking-tight text-white sm:text-2xl">
                 {text.ctaTitle}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-cyan-50 sm:text-base">{text.ctaText}</p>
             </div>
             <Button
               asChild
-              className="h-auto shrink-0 whitespace-normal bg-white px-5 py-3 text-center text-base font-bold leading-snug text-cyan-900 hover:bg-cyan-50"
+              className="h-auto w-full shrink-0 whitespace-normal bg-white px-5 py-3 text-center text-base font-bold leading-snug text-cyan-900 transition-colors hover:bg-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
               <a href={path("/#soumission")}>
                 {text.ctaButton}

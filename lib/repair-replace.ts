@@ -1,6 +1,6 @@
 export type LeakAnswer = "yes" | "no" | "unsure"
 export type HeatAnswer = "none" | "lukewarm" | "ok"
-export type AgeAnswer = "under10" | "10plus" | "unknown"
+export type AgeAnswer = "under6" | "6to8" | "over8" | "unknown"
 export type RepairReplaceResult = "emergency" | "replace" | "repair"
 
 export interface RepairReplaceAnswers {
@@ -14,7 +14,7 @@ export function decideRepairReplace(answers: RepairReplaceAnswers): RepairReplac
   if (answers.deformed) return "emergency"
   if (answers.leak === "yes") return "replace"
   if (
-    answers.age === "10plus" &&
+    answers.age === "over8" &&
     (answers.heat === "none" || answers.heat === "lukewarm" || answers.leak === "unsure")
   ) {
     return "replace"
@@ -41,12 +41,12 @@ const faq: Record<RepairReplaceLocale, RepairReplaceFaqEntry[]> = {
     {
       question: "Combien d’années dure un chauffe-eau électrique à réservoir?",
       answer:
-        "Souvent entre 8 et 12 ans. L’âge se lit sur la plaque signalétique, sur le côté du réservoir : c’est cette année qui compte, pas l’année où vous avez emménagé. À partir d’environ 8 ans, une panne coûte souvent plus cher à réparer qu’à remplacer.",
+        "Souvent entre 8 et 12 ans. L’âge se lit sur la plaque signalétique, sur le côté du réservoir : c’est cette année qui compte, pas l’année où vous avez emménagé. En pratique, on répare surtout un appareil de moins de 6 ans. Entre 6 et 8 ans, cela dépend de la situation : l’état du réservoir, le type de panne et le coût de la réparation. Au-delà d’environ 8 ans, un remplacement est souvent à prévoir.",
     },
     {
       question: "Quand faut-il remplacer le chauffe-eau plutôt que le réparer?",
       answer:
-        "Quand le réservoir fuit, quand il est déformé ou gonflé, ou quand un appareil de 10 ans ou plus ne chauffe plus bien. Un réservoir déformé ou gonflé demande un service de plomberie d’urgence : cessez d’utiliser l’appareil et gardez vos distances. Un plombier licencié confirme sur place.",
+        "Quand le réservoir fuit, quand il est déformé ou gonflé, ou quand un appareil de plus de 8 ans ne chauffe plus bien. Entre 6 et 8 ans, la décision dépend de la situation et un plombier confirme sur place. Un réservoir déformé ou gonflé demande un service de plomberie d’urgence : cessez d’utiliser l’appareil et gardez vos distances.",
     },
     {
       question: "La garantie du chauffe-eau couvre-t-elle la main-d’œuvre?",
@@ -68,12 +68,12 @@ const faq: Record<RepairReplaceLocale, RepairReplaceFaqEntry[]> = {
     {
       question: "How long does a tank-style electric water heater last?",
       answer:
-        "Usually 8 to 12 years. The age is on the rating plate on the side of the tank: that is the year that counts, not the year you moved in. From about 8 years on, a fault often costs more to repair than to replace.",
+        "Usually 8 to 12 years. The age is on the rating plate on the side of the tank: that is the year that counts, not the year you moved in. In practice, repair is mainly worth it on a unit under 6 years. Between 6 and 8 years, it depends on the situation: the condition of the tank, the type of fault and the cost of the repair. Past about 8 years, a replacement is often due.",
     },
     {
       question: "When should the water heater be replaced instead of repaired?",
       answer:
-        "When the tank leaks, when it is deformed or swollen, or when a unit 10 years or older no longer heats well. A deformed or swollen tank needs emergency plumbing: stop using the unit and keep your distance. A licensed plumber confirms on site.",
+        "When the tank leaks, when it is deformed or swollen, or when a unit over 8 years old no longer heats well. Between 6 and 8 years, the decision depends on the situation and a plumber confirms on site. A deformed or swollen tank needs emergency plumbing: stop using the unit and keep your distance.",
     },
     {
       question: "Does the water heater warranty cover labour?",

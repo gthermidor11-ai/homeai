@@ -12,7 +12,7 @@ test("a swollen tank is an emergency stop, not a quote sort", () => {
 
 test("a leaking tank points to replacement", () => {
   assert.equal(
-    decideRepairReplace({ deformed: false, leak: "yes", heat: "ok", age: "under10" }),
+    decideRepairReplace({ deformed: false, leak: "yes", heat: "ok", age: "under6" }),
     "replace",
   )
   assert.equal(formTravaux("replace"), "remplacement")
@@ -20,14 +20,14 @@ test("a leaking tank points to replacement", () => {
 
 test("an older tank that no longer heats well points to replacement", () => {
   assert.equal(
-    decideRepairReplace({ deformed: false, leak: "no", heat: "none", age: "10plus" }),
+    decideRepairReplace({ deformed: false, leak: "no", heat: "none", age: "over8" }),
     "replace",
   )
 })
 
 test("a younger tank with no leak points to a repair request", () => {
   assert.equal(
-    decideRepairReplace({ deformed: false, leak: "no", heat: "lukewarm", age: "under10" }),
+    decideRepairReplace({ deformed: false, leak: "no", heat: "lukewarm", age: "under6" }),
     "repair",
   )
   assert.equal(formTravaux("repair"), "reparation")
