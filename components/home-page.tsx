@@ -60,6 +60,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                   <li><a href="#secteurs" className="underline underline-offset-4">{t.footer.regions}</a></li>
                   <li><a href={localizedPath("/faq", locale)} className="underline underline-offset-4">{t.nav.faq}</a></li>
                   <li><a href={localizedPath("/comment-ca-marche", locale)} className="underline underline-offset-4">{t.nav.how}</a></li>
+                  <li><a href={localizedPath("/reparer-ou-remplacer", locale)} className="underline underline-offset-4">{t.nav.repairReplace}</a></li>
                 </ul>
               </div>
               <div>

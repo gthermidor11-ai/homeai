@@ -157,6 +157,7 @@ export default async function CityPage({ params, locale }: CityProps & { locale:
                   <li><a href="#secteurs">{t.footer.regions}</a></li>
                   <li><a href="#soumission">{t.hero.subtitle}</a></li>
                   <li><Link href={localizedPath("/faq", locale)}>{t.nav.faq}</Link></li>
+                  <li><Link href={localizedPath("/reparer-ou-remplacer", locale)}>{t.nav.repairReplace}</Link></li>
                   <li><Link href={localizedPath("/installation-composants", locale)}>{t.nav.installation}</Link></li>
                 </ul>
               </div>

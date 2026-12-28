@@ -27,7 +27,11 @@ export default function FAQClient() {
             <strong>Réparation</strong> : l’eau ne chauffe plus comme avant et vous voulez faire vérifier l’appareil. Vous n’avez pas besoin de savoir quelle pièce est en cause pour faire une demande.
           </p>
           <p>
-            Dans le{" "}
+            Pour trier réparation ou remplacement, ouvrez l’aide{" "}
+            <Link href={localizedPath("/reparer-ou-remplacer", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              Réparer ou remplacer
+            </Link>
+            . Dans le{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               formulaire
             </Link>
@@ -98,7 +102,11 @@ export default function FAQClient() {
             <strong>Repair</strong>: your water isn’t heating as it used to and you’d like someone to check the tank. You don’t need to know which part is at fault.
           </p>
           <p>
-            Pick the option that matches your situation in the{" "}
+            To sort repair or replacement, open{" "}
+            <Link href={localizedPath("/reparer-ou-remplacer", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              Repair or replace
+            </Link>
+            . Pick the option that matches your situation in the{" "}
             <Link href={localizedPath("/#soumission", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
               quote form
             </Link>
@@ -339,6 +347,11 @@ export default function FAQClient() {
           <p className="mb-3"><strong>Quel âge a votre chauffe-eau? Est-ce qu’il coule?</strong> Ce sont les deux premières questions à préparer pour le plombier.</p>
           <p className="mb-3">S’il n’y a pas de fuite visible, notez si l’eau est tiède ou complètement froide et si le problème touche tous les robinets. Si vous ne connaissez pas l’âge du réservoir, une photo de son étiquette peut aider.</p>
           <p>Faites évaluer la situation par un plombier licencié avant de décider entre réparation et remplacement. Ne démontez pas les éléments ni le panneau électrique vous-même.</p>
+          <p className="mt-3">
+            <Link href={localizedPath("/reparer-ou-remplacer", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              Réparer ou remplacer : aide en 4 questions
+            </Link>
+          </p>
         </>
       ),
     },
@@ -388,6 +401,11 @@ export default function FAQClient() {
           <p className="mb-3"><strong>How old is your water heater? Is it leaking?</strong> Start with those two details when you call a plumber.</p>
           <p className="mb-3">If there’s no visible leak, note whether the water is lukewarm or completely cold and whether every tap is affected. If you’re unsure of the tank’s age, a photo of the label can help.</p>
           <p>Have a licensed plumber assess the situation before choosing repair or replacement. Do not open the electrical cover or remove heating elements on your own.</p>
+          <p className="mt-3">
+            <Link href={localizedPath("/reparer-ou-remplacer", locale)} className="text-cyan-600 font-medium underline underline-offset-2 hover:text-cyan-700">
+              Repair or replace: 4-question helper
+            </Link>
+          </p>
         </>
       ),
     },

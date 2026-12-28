@@ -197,6 +197,12 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   const canSubmit = formData.name !== "" && formData.email !== "" && formData.phone !== ""
 
   useEffect(() => {
+    const travaux = new URLSearchParams(window.location.search).get("travaux")
+    if (travaux === "reparation") updateFormData("workType", "Réparation")
+    if (travaux === "remplacement") updateFormData("workType", "Remplacement")
+  }, [])
+
+  useEffect(() => {
     if (!markFormStep(step)) return
     track("Form step", { step: String(step), source: readVisitSource() })
   }, [step])

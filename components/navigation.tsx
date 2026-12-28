@@ -14,6 +14,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
   const navLinks = [
     { href: "/", label: t.nav.home },
     { href: "/comment-ca-marche", label: t.nav.how },
+    { href: "/reparer-ou-remplacer", label: t.nav.repairReplace },
     { href: "/faq", label: t.nav.faq },
     { href: "/installation-composants", label: t.nav.installation },
     { href: "/partenaires", label: t.nav.partners },

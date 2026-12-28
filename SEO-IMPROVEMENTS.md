@@ -90,7 +90,7 @@ indexing and non-brand clicks after release.
 
 ### 5. Sitemap (`app/sitemap.ts`)
 - Automatically generated XML sitemap
-- Homepage, comparison guide, FAQ, partner program and components guide
+- Homepage, comparison guide, repair-or-replace helper, FAQ, partner program and components guide
 - Includes all 15 service areas in each language, for 40 URLs in total
 - No synthetic modification dates
 
@@ -167,4 +167,6 @@ indexing and non-brand clicks after release.
   A regional heading should link only when there is an actual hub page.
 - For a new non-city page, add both route entries, map any translated slug
   in `lib/locale.ts`, and update `app/sitemap.ts` and `tests/seo.mjs`.
+  `/reparer-ou-remplacer` and `/en/repair-or-replace` sort a repair or
+  replacement request; they do not diagnose the tank.
   Use `pageMetadata` for alternates and `localizedPath` for internal links.

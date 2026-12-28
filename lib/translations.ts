@@ -5,6 +5,7 @@ export const translations = {
     nav: {
       home: "Accueil",
       how: "Comment ça marche",
+      repairReplace: "Réparer ou remplacer",
       faq: "FAQ",
       installation: "Installation",
       partners: "Partenaires",
@@ -118,6 +119,7 @@ export const translations = {
     nav: {
       home: "Home",
       how: "How it works",
+      repairReplace: "Repair or replace",
       faq: "FAQ",
       installation: "Installation",
       partners: "Partners",

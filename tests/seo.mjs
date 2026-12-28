@@ -46,6 +46,7 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
   const fixedPairs = {
     "/": "/en",
     "/comment-ca-marche": "/en/how-it-works",
+    "/reparer-ou-remplacer": "/en/repair-or-replace",
     "/faq": "/en/faq",
     "/partenaires": "/en/partners",
     "/installation-composants": "/en/installation-components",
@@ -160,6 +161,14 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(text, lang === "fr" ? /téléphone ou par courriel/i : /phone or email/i)
       assert.match(text, lang === "fr" ? /Prix clé en main : est-il fixe\?.*repartez avec mon ancien chauffe-eau/s : /All-in price: is it fixed\?.*take my old tank away/s)
       assert.match(html, /href="https:\/\/www\.opc\.gouv\.qc\.ca\//)
+      assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
+      continue
+    }
+    if (pair.fr === "/reparer-ou-remplacer") {
+      assert.match(title, lang === "fr" ? /Réparer ou remplacer/ : /Repair or replace/)
+      assert.match(text, lang === "fr" ? /Ce n’est pas un diagnostic/ : /This is not a diagnosis/)
+      assert.match(text, lang === "fr" ? /N’ouvrez pas le panneau électrique/ : /Do not open the electrical cover/)
+      assert.match(text, lang === "fr" ? /Le réservoir est-il déformé ou gonflé/ : /Is the tank deformed or swollen/)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
       continue
     }

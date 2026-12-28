@@ -4,6 +4,7 @@ import type { Locale } from "./translations"
 const englishPaths = new Map([
   ["/", "/en"],
   ["/comment-ca-marche", "/en/how-it-works"],
+  ["/reparer-ou-remplacer", "/en/repair-or-replace"],
   ["/partenaires", "/en/partners"],
   ["/installation-composants", "/en/installation-components"],
   ["/confidentialite", "/en/privacy"],

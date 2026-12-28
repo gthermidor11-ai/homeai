@@ -205,6 +205,7 @@ export default function HowItWorks({ locale }: { locale: Locale }) {
             <a className="underline underline-offset-4" href={path("/#verification")}>{copy.verification}</a>
             <a className="underline underline-offset-4" href="https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/renovation/conseils/electricien-plombier">{copy.consumer}</a>
             <a className="underline underline-offset-4" href={path("/faq")}>{copy.faq}</a>
+            <a className="underline underline-offset-4" href={path("/reparer-ou-remplacer")}>{locale === "fr" ? "Réparer ou remplacer" : "Repair or replace"}</a>
             <a className="underline underline-offset-4" href={path("/#secteurs")}>{copy.areas}</a>
           </div>
         </section>
