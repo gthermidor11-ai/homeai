@@ -14,10 +14,10 @@ test("open pixel token only accepts its own signature", () => {
 })
 
 test("admin session requires the configured password", () => {
-  process.env.ADMIN_PASSWORD = "local-admin-test"
+  process.env.ADMIN_PASSWORD = "local-admin-test-password"
   assert.equal(adminPasswordConfigured(), true)
   assert.equal(passwordMatches("wrong-password"), false)
-  assert.equal(passwordMatches("local-admin-test"), true)
+  assert.equal(passwordMatches("local-admin-test-password"), true)
   const session = createAdminSession()
   assert.equal(adminSessionValid(session), true)
   assert.equal(adminSessionValid("1.bad"), false)

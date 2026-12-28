@@ -1,19 +1,18 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
+import { adminPasswordConfigured as passwordConfigured, adminPasswordRaw } from "./env-status.ts"
 
 export const ADMIN_COOKIE = "rce_admin"
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7
 
 function password() {
-  return process.env.ADMIN_PASSWORD || ""
+  return adminPasswordRaw()
 }
 
 function sign(value: string, secret: string) {
   return createHmac("sha256", secret).update(value).digest("base64url")
 }
 
-export function adminPasswordConfigured() {
-  return password().length >= 8
-}
+export { passwordConfigured as adminPasswordConfigured }
 
 export function passwordMatches(candidate: string) {
   const secret = password()

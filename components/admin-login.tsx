@@ -2,7 +2,9 @@
 
 import { useState } from "react"
 
-export function AdminLogin({ configured }: { configured: boolean }) {
+type SetupHint = "missing_password" | "short_password" | "ok"
+
+export function AdminLogin({ setup }: { setup: SetupHint }) {
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [pending, setPending] = useState(false)
@@ -30,11 +32,34 @@ export function AdminLogin({ configured }: { configured: boolean }) {
     }
   }
 
-  if (!configured) {
+  if (setup !== "ok") {
     return (
-      <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-        Le mot de passe admin n’est pas encore configuré sur le serveur.
-      </p>
+      <div className="max-w-md space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        {setup === "short_password" ? (
+          <p>
+            La variable <strong>ADMIN_PASSWORD</strong> est définie, mais elle doit contenir au moins{" "}
+            <strong>8 caractères</strong> (sans espaces en trop au début ou à la fin).
+          </p>
+        ) : (
+          <p>
+            La variable <strong>ADMIN_PASSWORD</strong> n’est pas visible par le serveur de production (Vercel).
+          </p>
+        )}
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Vercel → le projet lié à <strong>remplacementchauffeeau.ca</strong> → Settings → Environment Variables
+          </li>
+          <li>Nom exact : <strong>ADMIN_PASSWORD</strong> (ou <strong>RCE_ADMIN_PASSWORD</strong>)</li>
+          <li>Cases cochées : <strong>Production</strong></li>
+          <li>Puis redeploy du dernier déploiement Production</li>
+        </ul>
+        <p className="text-xs text-amber-900/80">
+          Diagnostic :{" "}
+          <a href="/api/admin/setup-check" className="font-semibold underline underline-offset-2">
+            /api/admin/setup-check
+          </a>
+        </p>
+      </div>
     )
   }
 

@@ -2,13 +2,16 @@ import type { Metadata } from "next"
 import { cookies } from "next/headers"
 import { AdminLogin } from "@/components/admin-login"
 import { AdminLogout } from "@/components/admin-logout"
-import { ADMIN_COOKIE, adminPasswordConfigured, adminSessionValid } from "@/lib/admin-auth"
+import { ADMIN_COOKIE, adminSessionValid } from "@/lib/admin-auth"
+import { adminPasswordStatus } from "@/lib/env-status"
 import { listQuoteEvents, quoteStoreReady, type StoredQuoteEvent } from "@/lib/quote-track"
 
 export const metadata: Metadata = {
   title: "Admin | RemplacementChauffeEau.ca",
   robots: { index: false, follow: false },
 }
+
+export const dynamic = "force-dynamic"
 
 const LABELS: Record<string, string> = {
   lead_saved: "Demande reçue",
@@ -50,7 +53,15 @@ export default async function AdminPage() {
   if (!signedIn) {
     return (
       <main className="flex min-h-[70vh] items-center justify-center bg-slate-50 px-4 py-12">
-        <AdminLogin configured={adminPasswordConfigured()} />
+        <AdminLogin
+          setup={
+            adminPasswordStatus() === "ok"
+              ? "ok"
+              : adminPasswordStatus() === "too_short"
+                ? "short_password"
+                : "missing_password"
+          }
+        />
       </main>
     )
   }

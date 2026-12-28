@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
+import { quoteStoreReady as storeReady, supabaseKeyRaw, supabaseUrlRaw } from "./env-status.ts"
 
 const SITE_URL = "https://www.remplacementchauffeeau.ca"
 
@@ -34,8 +35,8 @@ export interface QuoteEventInput {
 }
 
 function storeConfig() {
-  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "")
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ""
+  const url = supabaseUrlRaw().replace(/\/$/, "")
+  const key = supabaseKeyRaw()
   if (!url || !key) return null
   return { url, key }
 }
@@ -147,6 +148,4 @@ export async function listQuoteEvents(limit = 400): Promise<StoredQuoteEvent[]> 
   return (await response.json()) as StoredQuoteEvent[]
 }
 
-export function quoteStoreReady() {
-  return storeConfig() !== null
-}
+export { storeReady as quoteStoreReady }
