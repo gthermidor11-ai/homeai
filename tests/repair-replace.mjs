@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { decideRepairReplace, formTravaux } from "../lib/repair-replace.ts"
+import { decideRepairReplace, formTravaux, repairReplaceFaq } from "../lib/repair-replace.ts"
 
 test("a swollen tank is an emergency stop, not a quote sort", () => {
   assert.equal(
@@ -31,4 +31,15 @@ test("a younger tank with no leak points to a repair request", () => {
     "repair",
   )
   assert.equal(formTravaux("repair"), "reparation")
+})
+
+test("each language has FAQ entries for the visible list and the schema", () => {
+  for (const locale of ["fr", "en"]) {
+    const entries = repairReplaceFaq(locale)
+    assert.ok(entries.length >= 4)
+    for (const { question, answer } of entries) {
+      assert.ok(question.length > 10)
+      assert.ok(answer.length > 40)
+    }
+  }
 })

@@ -174,6 +174,10 @@ test("the sitemap lists canonical, discoverable landing pages without placeholde
       assert.match(text, lang === "fr" ? /garantie prolongée de main-d’œuvre/ : /extended labour warranty/)
       assert.match(text, lang === "fr" ? /plus d’eau chaude du tout/ : /no hot water at all/)
       assert.ok(html.includes(`href="${lang === "en" ? "/en" : "/"}#soumission"`))
+      assert.equal(nodes.filter((node) => node["@type"] === "FAQPage").length, 1, pathname)
+      const faqNode = nodes.find((node) => node["@type"] === "FAQPage")
+      assert.ok(faqNode.mainEntity.length >= 4, pathname)
+      assert.ok(html.includes(`href="${lang === "en" ? "/en/how-it-works" : "/comment-ca-marche"}"`), pathname)
       continue
     }
     if (pair.fr === "/") {
