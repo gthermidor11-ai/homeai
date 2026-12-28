@@ -84,8 +84,9 @@ const copy = {
         title: "Quel âge a le réservoir, à peu près?",
         hint: "L’étiquette indique souvent la date de fabrication. Ce n’est pas une règle d’assureur.",
         options: [
-          { id: "under10", label: "Moins d’environ 10 ans" },
-          { id: "10plus", label: "Environ 10 ans ou plus" },
+          { id: "under6", label: "Moins de 6 ans" },
+          { id: "6to8", label: "Entre 6 et 8 ans" },
+          { id: "over8", label: "Plus de 8 ans" },
           { id: "unknown", label: "Je ne sais pas" },
         ],
       },
@@ -100,13 +101,13 @@ const copy = {
       replace: {
         label: "Remplacement",
         title: "Planifiez plutôt un remplacement",
-        body: "Une fuite du réservoir, un doute sur une fuite, ou un appareil d’environ 10 ans et plus qui ne chauffe plus bien mène souvent à un remplacement. Un plombier confirme sur place. Dans le formulaire, l’option Installation / Remplacement sera déjà cochée.",
-        cta: "Comparer jusqu’à 3 soumissions gratuites",
+        body: "Une fuite du réservoir, un doute sur une fuite, ou un appareil de plus de 8 ans qui ne chauffe plus bien mène souvent à un remplacement. Entre 6 et 8 ans, cela dépend de l’état du réservoir et de la panne : un plombier confirme sur place. Dans le formulaire, l’option Installation / Remplacement sera déjà cochée.",
+        cta: "Préparer une demande de remplacement",
       },
       repair: {
         label: "Réparation",
         title: "Commencez par une demande de réparation",
-        body: "Sans fuite du réservoir, une panne de chauffage ou un doute mérite d’abord une vérification. Vous n’avez pas besoin de nommer la pièce. L’option Réparation sera déjà cochée. Une réparation ne déclenche pas la soumission de remplacement envoyée plus tard par courriel.",
+        body: "Sans fuite du réservoir, une panne de chauffage ou un doute mérite d’abord une vérification. Vous n’avez pas besoin de nommer la pièce. Entre 6 et 8 ans, la décision dépend de l’état du réservoir et du type de panne : le plombier confirme sur place. L’option Réparation sera déjà cochée. Une réparation ne déclenche pas la soumission de remplacement envoyée plus tard par courriel.",
         cta: "Demander une réparation",
       },
     },
@@ -150,8 +151,9 @@ const copy = {
         title: "About how old is the tank?",
         hint: "The label often shows the manufacture date. This is not an insurer rule.",
         options: [
-          { id: "under10", label: "Under about 10 years" },
-          { id: "10plus", label: "About 10 years or more" },
+          { id: "under6", label: "Under 6 years" },
+          { id: "6to8", label: "Between 6 and 8 years" },
+          { id: "over8", label: "Over 8 years" },
           { id: "unknown", label: "I don’t know" },
         ],
       },
@@ -166,13 +168,13 @@ const copy = {
       replace: {
         label: "Replacement",
         title: "Plan a replacement",
-        body: "A leaking tank, a doubt about a leak, or a unit about 10 years or older that no longer heats well often leads to replacement. A plumber confirms on site. The Installation / Replacement option will already be selected on the form.",
-        cta: "Compare up to 3 free quotes",
+        body: "A leaking tank, a doubt about a leak, or a unit over 8 years old that no longer heats well often leads to replacement. Between 6 and 8 years, it depends on the tank’s condition and the fault: a plumber confirms on site. The Installation / Replacement option will already be selected on the form.",
+        cta: "Prepare a replacement request",
       },
       repair: {
         label: "Repair",
         title: "Start with a repair request",
-        body: "If the tank is not leaking, a heating fault or a doubt is worth a check first. You do not need to name the part. Repair will already be selected. A repair request does not trigger the later replacement quote email.",
+        body: "If the tank is not leaking, a heating fault or a doubt is worth a check first. You do not need to name the part. Between 6 and 8 years, the decision depends on the tank’s condition and the type of fault: the plumber confirms on site. Repair will already be selected. A repair request does not trigger the later replacement quote email.",
         cta: "Request a repair",
       },
     },
@@ -255,7 +257,7 @@ export default function RepairReplaceQuiz({ locale }: { locale: Locale }) {
   const tone = result ? resultStyles[result] : null
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-6">
       {question ? (
         <>
           <div className="flex items-center gap-3">
