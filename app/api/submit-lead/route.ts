@@ -15,7 +15,7 @@ function getResend() {
 }
 
 const SITE_QUOTE_DELAY_MINUTES = 5
-const BLUEMOON_QUOTE_DELAY_MINUTES = 23
+const BLUEMOON_QUOTE_DELAY_MINUTES = 63
 
 const QUANTITIES = ["1", "2", "3+"]
 const CAPACITIES = ["40 Gal", "60 Gal", "Autre"]
