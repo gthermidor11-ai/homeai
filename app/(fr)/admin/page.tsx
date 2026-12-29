@@ -5,6 +5,7 @@ import { AdminLogout } from "@/components/admin-logout"
 import { ADMIN_COOKIE, adminSessionValid } from "@/lib/admin-auth"
 import { adminPasswordStatus } from "@/lib/env-status"
 import { listQuoteEvents, quoteStoreReady, type StoredQuoteEvent } from "@/lib/quote-track"
+import { QUOTE_STATUS_LABELS, summarizeQuotes, type QuoteStatus } from "@/lib/quote-summary"
 
 export const metadata: Metadata = {
   title: "Admin | RemplacementChauffeEau.ca",
@@ -23,6 +24,15 @@ const LABELS: Record<string, string> = {
   accept_failed: "Acceptation refusée",
   accept_ok: "Soumission acceptée",
   contact_clicked: "Clic courriel",
+}
+
+const STATUS_STYLES: Record<QuoteStatus, string> = {
+  accepted: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  address_started: "border-cyan-200 bg-cyan-50 text-cyan-800",
+  accept_page: "border-cyan-200 bg-cyan-50 text-cyan-800",
+  opened: "border-sky-200 bg-sky-50 text-sky-800",
+  sent: "border-slate-200 bg-slate-100 text-slate-700",
+  no_quote: "border-amber-200 bg-amber-50 text-amber-900",
 }
 
 function when(value: string) {
@@ -68,6 +78,7 @@ export default async function AdminPage() {
 
   const events = quoteStoreReady() ? await listQuoteEvents() : []
   const leads = events.filter((event) => event.action === "lead_saved")
+  const quotes = summarizeQuotes(events)
 
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8">
@@ -100,6 +111,72 @@ export default async function AdminPage() {
               <p className="mt-1 text-3xl font-bold text-slate-900">{value}</p>
             </div>
           ))}
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-4">
+          <h2 className="text-lg font-bold text-slate-900">Soumissions envoyées</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Une ligne par soumission. Le statut indique la dernière étape observée.
+          </p>
+          {quotes.length === 0 ? (
+            <p className="mt-3 text-sm text-slate-600">Aucune soumission pour l’instant.</p>
+          ) : (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="text-slate-500">
+                  <tr>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Client</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Soumission</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Envoyée</th>
+                    <th scope="col" className="py-2 font-semibold">Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {quotes.slice(0, 60).map((quote) => (
+                    <tr key={quote.key} className="border-t border-slate-100 align-top">
+                      <td className="py-2 pr-3">
+                        <p className="font-semibold text-slate-900">{quote.name || "—"}</p>
+                        <p className="text-slate-600">
+                          {[quote.city, quote.capacity, quote.service].filter(Boolean).join(" · ")}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {quote.email ? (
+                            <a href={`mailto:${quote.email}`} className="hover:underline hover:underline-offset-2">
+                              {quote.email}
+                            </a>
+                          ) : null}
+                          {quote.email && quote.phone ? " · " : ""}
+                          {quote.phone ? (
+                            <a href={`tel:${quote.phone}`} className="hover:underline hover:underline-offset-2">
+                              {quote.phone}
+                            </a>
+                          ) : null}
+                        </p>
+                      </td>
+                      <td className="py-2 pr-3">
+                        <p className="font-medium text-slate-900">{quote.quoteNumber || "—"}</p>
+                        <p className="text-slate-600">{issuerLabel(quote.issuer)}</p>
+                      </td>
+                      <td className="py-2 pr-3 text-slate-700">{quote.sentAt ? when(quote.sentAt) : "—"}</td>
+                      <td className="py-2">
+                        <span
+                          className={`inline-block rounded-full border px-2 py-0.5 text-xs font-semibold ${STATUS_STYLES[quote.status]}`}
+                        >
+                          {QUOTE_STATUS_LABELS[quote.status]}
+                        </span>
+                        {quote.statusAt ? (
+                          <p className="mt-1 text-xs text-slate-500">{when(quote.statusAt)}</p>
+                        ) : null}
+                        {quote.openCount > 1 ? (
+                          <p className="text-xs text-slate-500">{quote.openCount} ouvertures</p>
+                        ) : null}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-4">
