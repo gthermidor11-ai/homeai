@@ -82,6 +82,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "RATE_LIMITED" }, { status: 429 })
     }
 
+    if (!process.env.RESEND_API_KEY) {
+      console.error("[v0] Lead email delivery unavailable: RESEND_API_KEY is not configured")
+      return NextResponse.json({ error: "EMAIL_DELIVERY_UNAVAILABLE" }, { status: 503 })
+    }
+
     const resend = getResend()
     // Repairs, 3+ tanks and unspecified capacities need a manual price, not a fixed quote.
     const manualPricing = repairOnly || quantity === "3+" || capacity === "Autre"
@@ -132,7 +137,7 @@ export async function POST(request: Request) {
 
     // Send immediate admin notification
     try {
-      await resend.emails.send({
+      const adminResult = await resend.emails.send({
         from: "Formulaire Client <noreply@remplacementchauffeeau.ca>",
         to: ["chauffeeausos@gmail.com"],
         replyTo: email,
@@ -157,9 +162,14 @@ export async function POST(request: Request) {
           <p style="color:#666;font-size:12px;">Trafic: ${escapeText(visitSource)}</p>
         `,
       })
-      console.log("[v0] Admin notification sent")
+      if (adminResult.error) {
+        console.error("[v0] Admin notification failed:", adminResult.error)
+        return NextResponse.json({ error: "EMAIL_DELIVERY_FAILED" }, { status: 502 })
+      }
+      console.log("[v0] Admin notification accepted by Resend")
     } catch (adminError) {
       console.error("[v0] Admin notification failed:", adminError)
+      return NextResponse.json({ error: "EMAIL_DELIVERY_FAILED" }, { status: 502 })
     }
 
     // Schedule priced quote for installation/replacement only — never for Réparation.
