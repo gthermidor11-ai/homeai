@@ -1,5 +1,6 @@
 import { escapeText, renderQuote } from "@/lib/quote-email"
-import { renderSiteQuote, SITE_QUOTE_PRICES } from "@/lib/site-quote-email"
+import { renderSiteQuote } from "@/lib/site-quote-email"
+import { BLUEMOON_QUOTE_PRICES, SITE_QUOTE_PRICES } from "@/lib/quote-prices"
 import { allowLead } from "@/lib/lead-limit"
 import { acceptUrl, createAcceptToken } from "@/lib/quote-accept"
 import { openPixelUrl, recordQuoteEvent } from "@/lib/quote-track"
@@ -14,7 +15,7 @@ function getResend() {
 }
 
 const SITE_QUOTE_DELAY_MINUTES = 5
-const BLUEMOON_QUOTE_DELAY_MINUTES = 23
+const BLUEMOON_QUOTE_DELAY_MINUTES = 63
 
 const QUANTITIES = ["1", "2", "3+"]
 const CAPACITIES = ["40 Gal", "60 Gal", "Autre"]
@@ -23,10 +24,6 @@ const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
 
 function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : ""
-}
-
-function getUnitPrice(capacity: string) {
-  return capacity === "60 Gal" ? 1615 : 1515
 }
 
 function isRepairRequest(workType: string | undefined) {
@@ -90,7 +87,7 @@ export async function POST(request: Request) {
     const resend = getResend()
     // Repairs, 3+ tanks and unspecified capacities need a manual price, not a fixed quote.
     const manualPricing = repairOnly || quantity === "3+" || capacity === "Autre"
-    const unitPrice = getUnitPrice(capacity)
+    const unitPrice = BLUEMOON_QUOTE_PRICES[capacity] ?? 1515
     const qty = manualPricing ? 0 : Number(quantity)
     const quoteNumber = generateQuoteNumber()
 
@@ -326,6 +323,9 @@ export async function POST(request: Request) {
         source: visitSource,
         capacity: capacityLabel,
         detail: `${BLUEMOON_QUOTE_DELAY_MINUTES} min`,
+        quantity: qty,
+        unitPrice,
+        total: qty * unitPrice,
       })
     }
     if (siteQuoteHtml) {
@@ -338,6 +338,9 @@ export async function POST(request: Request) {
         source: visitSource,
         capacity: capacityLabel,
         detail: `${SITE_QUOTE_DELAY_MINUTES} min`,
+        quantity: qty,
+        unitPrice: sitePrice,
+        total: qty * sitePrice,
       })
     }
 

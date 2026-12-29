@@ -131,6 +131,7 @@ export async function POST(request: Request) {
     phone: quote.phone,
     city: address.city,
     detail: address.postalCode,
+    total: quote.total,
   })
   return NextResponse.json({ success: true })
 }

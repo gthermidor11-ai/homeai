@@ -5,7 +5,7 @@ import { AdminLogout } from "@/components/admin-logout"
 import { ADMIN_COOKIE, adminSessionValid } from "@/lib/admin-auth"
 import { adminPasswordStatus } from "@/lib/env-status"
 import { listQuoteEvents, quoteStoreReady, type StoredQuoteEvent } from "@/lib/quote-track"
-import { QUOTE_STATUS_LABELS, summarizeQuotes, type QuoteStatus } from "@/lib/quote-summary"
+import { QUOTE_STATUS_LABELS, summarizeQuotes, type QuoteStatus, type QuoteSummary } from "@/lib/quote-summary"
 
 export const metadata: Metadata = {
   title: "Admin | RemplacementChauffeEau.ca",
@@ -43,6 +43,21 @@ function issuerLabel(value: string) {
   if (value === "site") return "RemplacementChauffeEau.ca"
   if (value === "bluemoon") return "Bluemoon Plumbing"
   return ""
+}
+
+function money(amount: number) {
+  return amount.toLocaleString("fr-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 })
+}
+
+function priceText(quote: QuoteSummary) {
+  if (quote.total !== null) {
+    const base = quote.quantity && quote.quantity > 1 && quote.unitPrice ? `${quote.quantity} × ${money(quote.unitPrice)} · ` : ""
+    return { main: money(quote.total), note: `${base}avant taxes` }
+  }
+  if (quote.unitPrice !== null) {
+    return { main: `${money(quote.unitPrice)} / unité`, note: "quantité non enregistrée" }
+  }
+  return { main: "—", note: quote.status === "no_quote" ? "soumission manuelle" : "" }
 }
 
 function uniqueCount(events: StoredQuoteEvent[], action: string, issuer?: string) {
@@ -122,17 +137,20 @@ export default async function AdminPage() {
             <p className="mt-3 text-sm text-slate-600">Aucune soumission pour l’instant.</p>
           ) : (
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[640px] text-left text-sm">
+              <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="text-slate-500">
                   <tr>
                     <th scope="col" className="py-2 pr-3 font-semibold">Client</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Soumission</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Prix</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Envoyée</th>
                     <th scope="col" className="py-2 font-semibold">Statut</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {quotes.slice(0, 60).map((quote) => (
+                  {quotes.slice(0, 60).map((quote) => {
+                    const price = priceText(quote)
+                    return (
                     <tr key={quote.key} className="border-t border-slate-100 align-top">
                       <td className="py-2 pr-3">
                         <p className="font-semibold text-slate-900">{quote.name || "—"}</p>
@@ -157,6 +175,10 @@ export default async function AdminPage() {
                         <p className="font-medium text-slate-900">{quote.quoteNumber || "—"}</p>
                         <p className="text-slate-600">{issuerLabel(quote.issuer)}</p>
                       </td>
+                      <td className="py-2 pr-3">
+                        <p className="font-semibold text-slate-900">{price.main}</p>
+                        <p className="text-xs text-slate-500">{price.note}</p>
+                      </td>
                       <td className="py-2 pr-3 text-slate-700">{quote.sentAt ? when(quote.sentAt) : "—"}</td>
                       <td className="py-2">
                         <span
@@ -172,7 +194,8 @@ export default async function AdminPage() {
                         ) : null}
                       </td>
                     </tr>
-                  ))}
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
@@ -217,6 +240,11 @@ export default async function AdminPage() {
             <ul className="mt-3 divide-y divide-slate-100">
               {events.slice(0, 80).map((event) => {
                 const meta = event.metadata || {}
+                const eventTotal = Number(meta.total)
+                const eventUnits = Number(meta.quantity)
+                const eventPrice = Number.isFinite(eventTotal) && eventTotal > 0
+                  ? `${eventUnits > 1 ? `${eventUnits} unités · ` : ""}${money(eventTotal)}`
+                  : ""
                 return (
                   <li key={event.id} className="py-3 text-sm">
                     <p className="font-semibold text-slate-900">
@@ -224,7 +252,7 @@ export default async function AdminPage() {
                       {meta.quoteNumber ? ` · ${meta.quoteNumber}` : ""}
                     </p>
                     <p className="text-slate-600">
-                      {[meta.name, meta.city, issuerLabel(meta.issuer || ""), meta.source, meta.detail].filter(Boolean).join(" · ")}
+                      {[meta.name, meta.city, issuerLabel(meta.issuer || ""), meta.source, meta.detail, eventPrice].filter(Boolean).join(" · ")}
                     </p>
                     <p className="text-xs text-slate-500">{when(event.created_at)}</p>
                   </li>

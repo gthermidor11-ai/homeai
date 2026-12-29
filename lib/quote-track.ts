@@ -32,6 +32,13 @@ export interface QuoteEventInput {
   source?: string
   capacity?: string
   detail?: string
+  quantity?: number
+  unitPrice?: number
+  total?: number
+}
+
+function amountText(value: number | undefined) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 ? String(value) : ""
 }
 
 function storeConfig() {
@@ -89,6 +96,9 @@ export async function recordQuoteEvent(event: QuoteEventInput) {
     source: event.source || "",
     capacity: event.capacity || "",
     detail: event.detail || "",
+    quantity: amountText(event.quantity),
+    unitPrice: amountText(event.unitPrice),
+    total: amountText(event.total),
   }
   try {
     const response = await fetch(`${store.url}/rest/v1/site_events`, {

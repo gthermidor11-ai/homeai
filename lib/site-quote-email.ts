@@ -1,7 +1,5 @@
 import { escapeHref, escapeText, renderAcceptButton } from './quote-email'
 
-export const SITE_QUOTE_PRICES: Record<string, number> = { '40 Gal': 1499, '60 Gal': 1569 }
-
 interface SiteQuote {
   name: string
   phone: string
