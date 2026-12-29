@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     phone: quote.phone,
     city: quote.city,
     pageUrl: "https://www.remplacementchauffeeau.ca/soumission/accepter",
+    total: quote.total,
   })
   return NextResponse.json({ success: true })
 }

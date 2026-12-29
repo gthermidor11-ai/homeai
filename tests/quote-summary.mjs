@@ -62,6 +62,52 @@ test("lead without a scheduled quote is flagged as not sent and sorted by latest
   )
 })
 
+test("quote prices come from stored amounts and fall back to the issuer unit price", () => {
+  const events = [
+    event("1", "lead_saved", "2026-01-01T10:00:00Z", { quoteNumber: "RC-300", capacity: "60 Gal", detail: "Remplacement" }),
+    event("2", "quote_scheduled", "2026-01-01T10:01:00Z", {
+      quoteNumber: "RC-300",
+      issuer: "bluemoon",
+      capacity: "60 Gal",
+      quantity: "2",
+      unitPrice: "1615",
+      total: "3230",
+    }),
+    // Legacy event stored before prices were recorded: only issuer and capacity are known.
+    event("3", "quote_scheduled", "2026-01-01T10:02:00Z", {
+      quoteNumber: "RCE-301",
+      issuer: "site",
+      capacity: "60 Gal",
+    }),
+    // Accepted legacy quote carries the signed total from the accept token.
+    event("4", "accept_ok", "2026-01-01T11:00:00Z", {
+      quoteNumber: "RCE-302",
+      issuer: "site",
+      capacity: "40 Gal",
+      total: "2998",
+    }),
+    // Manual pricing rows have no automatic price.
+    event("5", "lead_saved", "2026-01-01T09:00:00Z", { quoteNumber: "RC-303", capacity: "Autre", detail: "Réparation" }),
+  ]
+
+  const quotes = summarizeQuotes(events)
+  const byNumber = Object.fromEntries(quotes.map((quote) => [quote.quoteNumber, quote]))
+
+  assert.equal(byNumber["RC-300"].total, 3230)
+  assert.equal(byNumber["RC-300"].unitPrice, 1615)
+  assert.equal(byNumber["RC-300"].quantity, 2)
+
+  assert.equal(byNumber["RCE-301"].unitPrice, 1569)
+  assert.equal(byNumber["RCE-301"].total, null)
+  assert.equal(byNumber["RCE-301"].quantity, null)
+
+  assert.equal(byNumber["RCE-302"].total, 2998)
+  assert.equal(byNumber["RCE-302"].unitPrice, 1499)
+
+  assert.equal(byNumber["RC-303"].total, null)
+  assert.equal(byNumber["RC-303"].unitPrice, null)
+})
+
 test("events without a quote number fall back to email and anonymous noise is ignored", () => {
   const events = [
     event("1", "lead_saved", "2026-01-01T09:00:00Z", { email: "Luc@Example.com", name: "Luc" }),

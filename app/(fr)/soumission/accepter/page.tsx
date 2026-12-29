@@ -27,6 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       phone: result.quote.phone,
       city: result.quote.city,
       pageUrl: "https://www.remplacementchauffeeau.ca/soumission/accepter",
+      total: result.quote.total,
     })
   }
 

@@ -1,4 +1,5 @@
 import type { StoredQuoteEvent } from "./quote-track.ts"
+import { quoteUnitPrice } from "./quote-prices.ts"
 
 export type QuoteStatus = "accepted" | "address_started" | "accept_page" | "opened" | "sent" | "no_quote"
 
@@ -12,6 +13,9 @@ export interface QuoteSummary {
   city: string
   capacity: string
   service: string
+  quantity: number | null
+  unitPrice: number | null
+  total: number | null
   sentAt: string | null
   openedAt: string | null
   openCount: number
@@ -38,6 +42,19 @@ function groupKey(metadata: Record<string, string>) {
   const email = (metadata.email || "").trim().toLowerCase()
   if (email) return `email:${email}`
   return null
+}
+
+function toAmount(value: string | undefined) {
+  if (!value) return null
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null
+}
+
+function withPrice(row: Omit<QuoteSummary, "status" | "statusAt">) {
+  // Older events did not store the price, so fall back to the unit price tied to the issuer and capacity.
+  const unitPrice = row.unitPrice ?? (row.issuer ? quoteUnitPrice(row.issuer, row.capacity) : null)
+  const total = row.total ?? (unitPrice !== null && row.quantity !== null ? unitPrice * row.quantity : null)
+  return { ...row, unitPrice, total }
 }
 
 function withStatus(row: Omit<QuoteSummary, "status" | "statusAt">): QuoteSummary {
@@ -70,6 +87,9 @@ export function summarizeQuotes(events: StoredQuoteEvent[]): QuoteSummary[] {
         city: "",
         capacity: "",
         service: "",
+        quantity: null,
+        unitPrice: null,
+        total: null,
         sentAt: null,
         openedAt: null,
         openCount: 0,
@@ -88,6 +108,9 @@ export function summarizeQuotes(events: StoredQuoteEvent[]): QuoteSummary[] {
     row.phone ||= metadata.phone || ""
     row.city ||= metadata.city || ""
     row.capacity ||= metadata.capacity || ""
+    row.quantity ??= toAmount(metadata.quantity)
+    row.unitPrice ??= toAmount(metadata.unitPrice)
+    row.total ??= toAmount(metadata.total)
     if (event.action === "lead_saved" && metadata.detail) row.service ||= metadata.detail
     if (event.created_at > row.lastEventAt) row.lastEventAt = event.created_at
 
@@ -102,6 +125,7 @@ export function summarizeQuotes(events: StoredQuoteEvent[]): QuoteSummary[] {
   }
 
   return [...rows.values()]
+    .map(withPrice)
     .map(withStatus)
     .sort((a, b) => b.lastEventAt.localeCompare(a.lastEventAt))
 }
