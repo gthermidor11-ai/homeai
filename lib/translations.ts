@@ -69,7 +69,7 @@ export const translations = {
     },
     workTypes: {
       installationGroup: "Installation / Remplacement",
-      newInstallation: "Nouvelle installation",
+      newInstallation: "Nouvelle construction",
       repair: "Réparation",
     },
     capacities: {
@@ -183,7 +183,7 @@ export const translations = {
     },
     workTypes: {
       installationGroup: "Installation / Replacement",
-      newInstallation: "New installation",
+      newInstallation: "New construction",
       repair: "Repair",
     },
     capacities: {
