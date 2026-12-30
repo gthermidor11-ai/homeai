@@ -25,7 +25,7 @@ import {
 } from "lucide-react"
 
 interface FormData {
-  workType: "Nouvelle installation" | "Remplacement" | "Réparation" | ""
+  workType: "Nouvelle construction" | "Remplacement" | "Réparation" | ""
   quantity: string
   capacity: string
   brand: string
@@ -115,7 +115,7 @@ export default function LeadForm({ regions, current }: { regions: ServiceAreas; 
   const choices = [
     { value: "Remplacement", label: t.workTypes.installationGroup, icon: TankIcon },
     { value: "Réparation", label: t.workTypes.repair, icon: Wrench },
-    { value: "Nouvelle installation", label: t.workTypes.newInstallation, icon: Home },
+    { value: "Nouvelle construction", label: t.workTypes.newInstallation, icon: Home },
   ] as const
 
   const updateFormData = <K extends keyof FormData>(field: K, value: FormData[K]) => {

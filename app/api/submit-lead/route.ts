@@ -19,7 +19,8 @@ const BLUEMOON_QUOTE_DELAY_MINUTES = 63
 
 const QUANTITIES = ["1", "2", "3+"]
 const CAPACITIES = ["40 Gal", "60 Gal", "Autre"]
-const WORK_TYPES = ["Nouvelle installation", "Remplacement", "Réparation", "Installation", "Urgence", "Repair"]
+// "Nouvelle installation" kept for cached forms still open in a browser tab.
+const WORK_TYPES = ["Nouvelle construction", "Nouvelle installation", "Remplacement", "Réparation", "Installation", "Urgence", "Repair"]
 const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
 
 function clean(value: unknown, max: number) {
@@ -94,7 +95,7 @@ export async function POST(request: Request) {
     const capacityLabel = capacity || "Non spécifiée"
     const brandLabel = brand || "Non spécifiée"
     // Older forms may still submit "Installation" or "Urgence".
-    const service = workType === "Nouvelle installation" || workType === "Remplacement" || workType === "Réparation"
+    const service = ["Nouvelle construction", "Nouvelle installation", "Remplacement", "Réparation"].includes(workType)
       ? workType
       : "Installation"
     const quoteService = workType === "Urgence" ? "Installation urgente" : service
@@ -216,6 +217,7 @@ export async function POST(request: Request) {
           : locale === "fr" ? "Non précisé" : "Not specified"
       }
       const englishService = workType === "Réparation" ? "Repair"
+        : workType === "Nouvelle construction" ? "New construction"
         : workType === "Nouvelle installation" ? "New installation"
         : workType === "Remplacement" ? "Replacement"
         : workType === "Urgence" ? "Urgent request" : "Installation"
